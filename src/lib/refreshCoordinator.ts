@@ -1,4 +1,10 @@
-import { createCipheriv, createDecipheriv, hkdfSync, randomBytes, randomUUID } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  hkdfSync,
+  randomBytes,
+  randomUUID,
+} from "node:crypto";
 import { createClient } from "redis";
 import { logger } from "../_core/logger.js";
 
@@ -66,30 +72,52 @@ function sleep(ms: number): Promise<void> {
 function cacheKey(): Buffer | null {
   const secret = process.env.COOKIE_SECRET ?? process.env.JWT_SECRET ?? "";
   if (Buffer.byteLength(secret) < 32) return null;
-  return Buffer.from(hkdfSync("sha256", secret, "", "appforge:auth-refresh-cache:v1", 32));
+  return Buffer.from(
+    hkdfSync("sha256", secret, "", "appforge:auth-refresh-cache:v1", 32),
+  );
 }
 
 function sealCached(value: JsonObject, key: Buffer, context: string): string {
   const nonce = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key, nonce);
   cipher.setAAD(Buffer.from(context));
-  const encrypted = Buffer.concat([cipher.update(JSON.stringify(value), "utf8"), cipher.final()]);
-  return ["v1", nonce.toString("base64url"), cipher.getAuthTag().toString("base64url"), encrypted.toString("base64url")].join(".");
+  const encrypted = Buffer.concat([
+    cipher.update(JSON.stringify(value), "utf8"),
+    cipher.final(),
+  ]);
+  return [
+    "v1",
+    nonce.toString("base64url"),
+    cipher.getAuthTag().toString("base64url"),
+    encrypted.toString("base64url"),
+  ].join(".");
 }
 
-function parseCached<T extends JsonObject>(raw: string | null, key: Buffer, context: string): T | null {
+function parseCached<T extends JsonObject>(
+  raw: string | null,
+  key: Buffer,
+  context: string,
+): T | null {
   if (!raw) return null;
   try {
     const [version, nonce, tag, ciphertext, ...extra] = raw.split(".");
-    if (version !== "v1" || !nonce || !tag || !ciphertext || extra.length) return null;
+    if (version !== "v1" || !nonce || !tag || !ciphertext || extra.length)
+      return null;
     const iv = Buffer.from(nonce, "base64url");
     const authTag = Buffer.from(tag, "base64url");
     if (iv.length !== 12 || authTag.length !== 16) return null;
     const decipher = createDecipheriv("aes-256-gcm", key, iv);
     decipher.setAAD(Buffer.from(context));
     decipher.setAuthTag(authTag);
-    const result: unknown = JSON.parse(Buffer.concat([decipher.update(Buffer.from(ciphertext, "base64url")), decipher.final()]).toString("utf8"));
-    return result && typeof result === "object" && !Array.isArray(result) ? result as T : null;
+    const result: unknown = JSON.parse(
+      Buffer.concat([
+        decipher.update(Buffer.from(ciphertext, "base64url")),
+        decipher.final(),
+      ]).toString("utf8"),
+    );
+    return result && typeof result === "object" && !Array.isArray(result)
+      ? (result as T)
+      : null;
   } catch {
     return null;
   }
