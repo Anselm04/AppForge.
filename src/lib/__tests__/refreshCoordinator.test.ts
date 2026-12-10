@@ -86,12 +86,10 @@ describe("cross-machine refresh coordination", () => {
 
   it("stores no plaintext rotated credentials and rejects a substituted cache entry", async () => {
     const store = new MemoryRefreshStore();
-    const rotate = vi
-      .fn()
-      .mockResolvedValue({
-        accessToken: "private-access",
-        refreshToken: "private-refresh",
-      });
+    const rotate = vi.fn().mockResolvedValue({
+      accessToken: "private-access",
+      refreshToken: "private-refresh",
+    });
     await coordinateRefreshAcrossMachines("first", rotate, store);
     const raw = await store.get("appforge:auth-refresh:result:first");
     expect(raw).toMatch(/^v1\./);
