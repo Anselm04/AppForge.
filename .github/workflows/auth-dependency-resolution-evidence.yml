@@ -19,7 +19,18 @@ jobs:
       - name: Resolve minimal patched dependency versions
         run: |
           set -euo pipefail
-          npm pkg set 'dependencies.react-router-dom=7.18.7' 'overrides.dompurify=3.4.19' 'overrides.ws=8.22.3'
+          npm view dompurify versions --json > /tmp/dompurify-versions.json
+          npm view react-router-dom versions --json > /tmp/router-versions.json
+          npm view ws versions --json > /tmp/ws-versions.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for (const name of ['dompurify', 'router', 'ws']) {
+            const versions = JSON.parse(fs.readFileSync('/tmp/' + name + '-versions.json', 'utf8'));
+            console.log(name, versions.filter(v => /^\d+\.\d+\.\d+$/.test(v)).slice(-12));
+          }
+          NODE
+          # Resolve only published stable versions in the existing major version.
+          npm pkg set 'dependencies.react-router-dom=^7.18.5' 'overrides.dompurify=^3.4.19' 'overrides.ws=^8.22.3'
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           echo 'BEGIN VERIFIED LOCK DIFF'
           git diff -- package.json package-lock.json
