@@ -1,0 +1,27 @@
+name: Resolve auth dependency security candidate
+on:
+  push:
+    branches: [engineering/auth-dependency-resolution-evidence]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Resolve minimal patched dependency versions
+        run: |
+          set -euo pipefail
+          npm pkg set 'dependencies.react-router-dom=7.18.7' 'overrides.dompurify=3.4.19' 'overrides.ws=8.22.3'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          echo 'BEGIN VERIFIED LOCK DIFF'
+          git diff -- package.json package-lock.json
+          echo 'END VERIFIED LOCK DIFF'
+          npm audit --omit=dev --audit-level=moderate
