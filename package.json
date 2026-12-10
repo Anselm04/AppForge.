@@ -89,7 +89,7 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "minimatch": "11.0.1",
+    "minimatch": "^11.0.8",
     "qs": "6.16.1",
     "dompurify": "^3.4.19",
     "@esbuild-kit/core-utils": {
@@ -97,7 +97,8 @@
     },
     "source-map-js": "1.2.2",
     "postcss-selector-parser": "7.1.6",
-    "ws": "^8.22.3"
+    "ws": "^8.22.3",
+    "cross-spawn": "^7.1.1"
   },
   "devDependencies": {
     "@eslint/js": "8.57.1",
