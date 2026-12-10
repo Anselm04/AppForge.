@@ -1,0 +1,38 @@
+name: Resolve development dependency security candidate
+on:
+  push:
+    branches: [engineering/auth-dev-dependency-evidence]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Resolve published patched development dependencies
+        run: |
+          set -euo pipefail
+          npm view 'cross-spawn@^7.1.1' version --json
+          npm view 'minimatch@^11.0.8' version --json
+          npm pkg set 'overrides.cross-spawn=^7.1.1' 'overrides.minimatch=^11.0.8'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const lock = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          for (const [key, value] of Object.entries(lock.packages)) {
+            if (/node_modules\/(cross-spawn|minimatch)$/.test(key)) console.log(key, value.version);
+          }
+          NODE
+          echo 'BEGIN VERIFIED LOCK DIFF'
+          git diff -- package.json package-lock.json
+          echo 'END VERIFIED LOCK DIFF'
+          npm audit --audit-level=moderate
+      - name: Verify clean install
+        run: npm ci --ignore-scripts --no-audit --no-fund
