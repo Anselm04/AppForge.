@@ -101,3 +101,10 @@ The reference illustration contains demonstration content and **unapproved illus
 - Launch claims must be backed by actual checks. Work on the underlying system continues while a specific unverified external payment or deployment action awaits its real prerequisite.
 
 **Priorities:** Working product first, customer autonomy and transparent costs, no vendor traps, real deployment and aftercare. The current implementation backlog is not a prohibition on completing it.
+
+
+## Reusable component qualification
+
+Reusable software components must have explicit versioned interfaces, dependency compatibility and regression evidence. Reuse reduces duplicated implementation work; application-specific composition still requires independent end-to-end testing. Specification-based comparison verifies behavior when replacing components. Actual resource consumption and costs must be measured, not inferred. Remote development and model integrations require separate compatibility and security qualification.
+
+Qualification is tracked through the [TestLab independent testing requirements](https://github.com/Anselm04/TrillionAI-TestLab/blob/main/docs/TECHNOLOGY_INTELLIGENCE_QUALIFICATION.md). Existing implementation and test evidence must be reconciled before claiming completion.
