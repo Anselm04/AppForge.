@@ -121,7 +121,7 @@ Develop design implementation only when AppForge development is expressly resume
 
 ## Isolation and integration restrictions
 
-AppForge runtime work and integration with TrillionAI Identity, Observability, Manager, Secure or Ecosystem Core are **on hold**. This design lock does not authorise connecting, changing, or deploying any of those systems.
+AppForge runtime work and integration with TrillionAI Identity, Observability, Manager, TrillionOS-Security or Ecosystem Core are **on hold**. This design lock does not authorise connecting, changing, or deploying any of those systems.
 
 TrillionAI's internal ecosystem intelligence, company revenue and privileged agent infrastructure must not be displayed to AppForge customers.
 
