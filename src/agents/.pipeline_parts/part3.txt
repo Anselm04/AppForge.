@@ -60,6 +60,7 @@
           requirementManifest.assuranceApplicability,
         );
       }
+      applyRuntimeBehaviorNotice(generatedFiles, productContract);
       validationResult = await validateGeneratedBuild(generatedFiles, techStack, {
         testsBlocking,
         validateBilling: mergeSubscriptionScaffold && billingScaffoldSupported(techStack),

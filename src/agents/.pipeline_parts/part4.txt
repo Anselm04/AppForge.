@@ -130,6 +130,15 @@
         "Safeguard applicability was not recorded for this artifact.",
       );
     }
+    applyRuntimeBehaviorNotice(generatedFiles, productContract);
+    const vulnerabilityRow = await db.query.projects.findFirst({
+      where: eq(schema.projects.id, projectId),
+      columns: { researchRecord: true },
+    });
+    generatedFiles = applyVulnerabilityNotice(
+      generatedFiles,
+      vulnerabilityRow?.researchRecord?.vulnerabilityFacts ?? [],
+    );
     if (!matchesValidationSource(validationResult, { files: generatedFiles, techStack })) {
       validationResult = await validateGeneratedBuild(generatedFiles, techStack, {
         testsBlocking: validationMode === "full",

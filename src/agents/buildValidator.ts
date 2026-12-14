@@ -3,6 +3,7 @@ import {
   assuranceRecordMismatch,
   deriveAssuranceApplicability,
 } from "../lib/assuranceApplicability.js";
+import { runtimeBehaviorMismatch } from "../lib/runtimeBehaviorNotice.js";
 import { runnerSourceSha256 } from "../lib/runnerSourceDigest.js";
 // src/agents/buildValidator.ts
 // ── Build Validation Agent ──────────────────────────────────────────────
@@ -356,6 +357,20 @@ async function validateBuild(
           fileCount: Object.keys(files).length,
           warning:
             "Safeguard review record is not the current applicability decision.",
+        };
+      }
+    }
+    const runtimeNotice = files["compliance/RUNTIME_BEHAVIOR.md"];
+    if (typeof runtimeNotice === "string") {
+      const mismatch = runtimeBehaviorMismatch(runtimeNotice, files, contract);
+      if (mismatch) {
+        return {
+          passed: false,
+          stage: "assurance",
+          errors: [mismatch],
+          durationMs: Date.now() - start,
+          fileCount: Object.keys(files).length,
+          warning: "Runtime behavior notice does not match the saved source.",
         };
       }
     }
