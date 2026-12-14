@@ -97,9 +97,6 @@
           : validationSummary)
       : `# ${appTitle}\n${validationSummary}`;
 
-    if (validationResult?.passed && complianceScaffoldingAllowed(techStack)) {
-      injectComplianceScaffolding(generatedFiles, { reactComponents: false });
-    }
     generatedFiles = hardenGeneratedProject(generatedFiles, techStack);
     if (!requirementManifest) {
       throw new Error("Requirement manifest was not initialized by the Planner");

@@ -43,7 +43,6 @@ import {
 } from "../services/saasBillingScaffold.js";
 import {
   appliesGoldenWebLimits,
-  complianceScaffoldingAllowed,
   goldenCoderRules,
   hardenGeneratedProject,
   hardeningProfileForStack,

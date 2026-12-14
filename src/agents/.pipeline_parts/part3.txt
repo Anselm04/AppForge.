@@ -54,6 +54,12 @@
 
       await updateProjectBuildStage(projectId, "validating");
       emit("Validator", "start", { message: "Compiling and testing generated code in sandbox…" });
+      if (requirementManifest?.assuranceApplicability) {
+        injectComplianceScaffolding(
+          generatedFiles,
+          requirementManifest.assuranceApplicability,
+        );
+      }
       validationResult = await validateGeneratedBuild(generatedFiles, techStack, {
         testsBlocking,
         validateBilling: mergeSubscriptionScaffold && billingScaffoldSupported(techStack),
