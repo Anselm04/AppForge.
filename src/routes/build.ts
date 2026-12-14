@@ -63,10 +63,10 @@ router.get("/:projectId", async (req: Request, res: Response) => {
     try {
       const artifact = await getCurrentArtifact(projectId);
       if (artifact) {
-        executionVerified = assessFactoryExecution(
-          artifact.validationResult,
-          { files: artifact.files, techStack: project.techStack ?? "" },
-        ).verified;
+        executionVerified = assessFactoryExecution(artifact.validationResult, {
+          files: artifact.files,
+          techStack: project.techStack ?? "",
+        }).verified;
         verificationSnapshotId = artifact.snapshotId;
         verificationArtifactSha256 = artifact.integrity.sha256;
       }
