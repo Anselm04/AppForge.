@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { injectComplianceScaffolding } from "../../services/compliance-template.js";
 import type { ProductPlan } from "../productPlan.js";
 import {
   validateProductContract,
@@ -377,4 +378,82 @@ describe("requirements system", () => {
       ),
     ).toEqual(manifest);
   });
+});
+
+describe("mandatory assurance applicability", () => {
+  it("records mandatory and unresolved assessments separately from functional IDs", () => {
+    const manifest = createRequirementManifest({
+      productContract: contract(),
+      productPlan: plan(),
+    });
+
+    expect(manifest.requirements.map(({ id }) => id)).toEqual([
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+    ]);
+    expect(manifest.assuranceApplicability).toMatchObject({
+      policyVersion: "gen1-2026-12-14",
+      baselineSecurity: { status: "required" },
+      accessibility: { status: "required" },
+      deploymentMarkets: { status: "unresolved" },
+      userAges: { status: "unresolved" },
+    });
+  });
+
+  it("reassesses historical manifests and revises only when applicability changes", () => {
+    const productPlan = plan();
+    const productContract = contract();
+    const initial = createRequirementManifest({ productContract, productPlan });
+    const historical = validateRequirementManifest({
+      ...initial,
+      assuranceApplicability: undefined,
+    });
+    const upgraded = createRequirementManifest({
+      productContract,
+      productPlan,
+      previous: historical,
+    });
+    const unchanged = createRequirementManifest({
+      productContract,
+      productPlan,
+      previous: upgraded,
+    });
+    const changed = createRequirementManifest({
+      productContract: contract({ monetizationRequirements: ["Paid plans"] }),
+      productPlan,
+      previous: unchanged,
+    });
+
+    expect(historical.assuranceApplicability).toBeUndefined();
+    expect(upgraded.revision).toBe(historical.revision + 1);
+    expect(unchanged.revision).toBe(upgraded.revision);
+    expect(changed.revision).toBe(upgraded.revision + 1);
+    expect(
+      changed.assuranceApplicability?.paymentsAndConsumerRights.status,
+    ).toBe("required");
+  });
+});
+
+it("generates stack-neutral review notes without modifying customer policies or asserting a pass", () => {
+  const manifest = createRequirementManifest({
+    productContract: contract(),
+    productPlan: plan(),
+  });
+  const customerNotice = "Policy maintained by the product operator.";
+  const files: Record<string, string> = {
+    "compliance/privacy-policy.md": customerNotice,
+    "main.py": "print('hello')",
+  };
+  injectComplianceScaffolding(files, manifest.assuranceApplicability!);
+  expect(files).toEqual({
+    "compliance/privacy-policy.md": customerNotice,
+    "main.py": "print('hello')",
+    "compliance/APPFORGE_ASSURANCE.md": expect.stringContaining(
+      "Deployment markets (unresolved)",
+    ),
+  });
+  expect(files["compliance/APPFORGE_ASSURANCE.md"]).not.toMatch(
+    /\[x\]|certified|compliant/i,
+  );
 });
