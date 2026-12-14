@@ -1,3 +1,4 @@
+import { matchesValidationSource } from "../lib/factoryExecutionGate.js";
 import {
   appendAgentLog,
   markAgentLogComplete,
