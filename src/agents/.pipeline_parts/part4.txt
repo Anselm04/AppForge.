@@ -86,7 +86,7 @@
       "## AppForge validation",
       "",
       `- Stack: ${techStack}`,
-      `- Validation: ${validationResult?.passed ? "Passed" : "FAILED"}`,
+      `- Initial validation: ${validationResult?.passed ? "Passed" : "FAILED"}`,
       `- Validation stage: ${validationResult?.stage ?? "unknown"}`,
       "",
     ].join("\n");
@@ -120,6 +120,28 @@
       productContract,
       productPlan: coordinationContext?.productPlan,
     });
+    if (!matchesValidationSource(validationResult, { files: generatedFiles, techStack })) {
+      validationResult = await validateGeneratedBuild(generatedFiles, techStack, {
+        testsBlocking: validationMode === "full",
+        validateBilling: mergeSubscriptionScaffold && billingScaffoldSupported(techStack),
+        productContract,
+        productPlan: coordinationContext?.productPlan,
+        researchDecisions: coordinationContext?.researchDecisions,
+      });
+    }
+    if (await pauseUnavailableValidation({ projectId, files: generatedFiles, result: validationResult, write })) {
+      return;
+    }
+    if (!validationResult.passed || !matchesValidationSource(validationResult, { files: generatedFiles, techStack })) {
+      await updateProjectFiles(projectId, generatedFiles);
+      throw new Error("Final artifact validation failed: " + validationResult.errors.join("; "));
+    }
+    const { runTripleAudit } = await import("./tripleAudit.js");
+    lastAuditResult = await runTripleAudit(generatedFiles);
+    if (lastAuditResult.security.findings.some((finding) => finding.severity === "critical")) {
+      await updateProjectFiles(projectId, generatedFiles);
+      throw new Error("Final artifact audit identified a critical security finding.");
+    }
     await recordCoordinationEvent({
       agent: "Validator",
       type: "complete",
@@ -218,7 +240,7 @@
           path.endsWith(".spec.ts") ||
           path.endsWith(".spec.tsx"),
       ).length,
-      manualReviewRequired: false,
+      manualReviewRequired: true,
       goldenStack: isGoldenStack(techStack),
       liveUrl,
       outerAttempt,

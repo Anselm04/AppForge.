@@ -1,3 +1,5 @@
+import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "../lib/requirementManifest.js";
+import { runnerSourceSha256 } from "../lib/runnerSourceDigest.js";
 // src/agents/buildValidator.ts
 // ── Build Validation Agent ──────────────────────────────────────────────
 // This is the most critical production-readiness piece. It takes the raw
@@ -46,6 +48,7 @@ export interface ValidationResult {
   durationMs: number;
   fileCount: number;
   warning: string;
+  sourceBinding?: { sha256: string; techStack: string; policyVersion: string };
   nativeEvidence?: {
     runnerArtifactSha256: string;
     flutterAnalyzePassed: boolean;
@@ -262,6 +265,24 @@ export async function validateGeneratedBuild(
   files: Record<string, string>,
   techStack: string,
   options: ValidateOptions = {},
+): Promise<ValidationResult> {
+  const result = await validateBuild(files, techStack, options);
+  return result.passed
+    ? {
+        ...result,
+        sourceBinding: {
+          sha256: runnerSourceSha256(files),
+          techStack,
+          policyVersion: GENERATED_PRODUCT_ASSURANCE_POLICY,
+        },
+      }
+    : result;
+}
+
+async function validateBuild(
+  files: Record<string, string>,
+  techStack: string,
+  options: ValidateOptions,
 ): Promise<ValidationResult> {
   const tmpDir = join(tmpdir(), `appforge-build-${randomUUID()}`);
   const start = Date.now();

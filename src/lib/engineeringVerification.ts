@@ -40,6 +40,7 @@ type CurrentSnapshot = {
   artifactIntegrity?: unknown;
   validationResult?: unknown;
   files?: unknown;
+  techStack?: string;
 };
 
 type Event = {
@@ -145,7 +146,18 @@ export function buildEngineeringVerificationRecord(input: {
   );
 
   const validator = object(snapshot.validationResult);
-  const execution = assessFactoryExecution(validator);
+  const snapshotFiles = object(snapshot.files);
+  const files = Object.values(snapshotFiles).every(
+    (value) => typeof value === "string",
+  )
+    ? (snapshotFiles as Record<string, string>)
+    : {};
+  const execution = assessFactoryExecution(
+    validator,
+    snapshot.techStack === undefined
+      ? undefined
+      : { files, techStack: snapshot.techStack },
+  );
   const nativeEvent = latestMatchingEvent(
     input.events,
     "validation",
@@ -154,7 +166,6 @@ export function buildEngineeringVerificationRecord(input: {
   );
   // Native execution receipts must identify exactly the persisted source.
   const snapshotNativeProof = object(validator.nativeEvidence);
-  const snapshotFiles = object(snapshot.files);
   const sourceProofMatches =
     Object.keys(snapshotFiles).length > 0 &&
     Object.values(snapshotFiles).every((value) => typeof value === "string") &&
