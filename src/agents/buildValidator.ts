@@ -1,4 +1,8 @@
 import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "../lib/requirementManifest.js";
+import {
+  assuranceRecordMismatch,
+  deriveAssuranceApplicability,
+} from "../lib/assuranceApplicability.js";
 import { runnerSourceSha256 } from "../lib/runnerSourceDigest.js";
 // src/agents/buildValidator.ts
 // ── Build Validation Agent ──────────────────────────────────────────────
@@ -27,10 +31,7 @@ import {
   isolatedBuildConfigured,
   validateWithIsolatedBuildRunner,
 } from "../services/isolatedBuildRunner.js";
-import {
-  validateProductContract,
-  type ProductContract,
-} from "../lib/productContract.js";
+import { validateProductContract, type ProductContract } from "../lib/productContract.js";
 import { validateMonetizationArtifact } from "../lib/monetizationImplementation.js";
 import type { ProductPlan } from "../lib/productPlan.js";
 import type { ResearchDecision } from "../lib/researchRecord.js";
@@ -95,14 +96,12 @@ export function validateRequirementTestCoverage(
     return ["Requirement acceptance contract is empty or unsupported."];
   }
 
-  const scopeText =
-    "Do not invent monetization; the prompt did not request payments";
+  const scopeText = "Do not invent monetization; the prompt did not request payments";
   const canonicalScope =
     contract?.monetizationRequirements.length === 0
       ? contract.functionalRequirements.find(
           (requirement) =>
-            requirement.category === "monetization" &&
-            requirement.text === scopeText,
+            requirement.category === "monetization" && requirement.text === scopeText,
         )
       : undefined;
   const scopeErrors = canonicalScope
@@ -115,10 +114,7 @@ export function validateRequirementTestCoverage(
         !/^REQ-\d{3}$/.test(requirement.id) ||
         !requirement.text?.trim() ||
         (!testSource.includes(`// requirement: ${requirement.id}`) &&
-          !(
-            canonicalScope?.id === requirement.id &&
-            requirement.text === scopeText
-          )),
+          !(canonicalScope?.id === requirement.id && requirement.text === scopeText)),
     )
     .map(
       (requirement) =>
@@ -192,15 +188,7 @@ async function verifyViteRuntime(cwd: string): Promise<{
   const port = await getFreePort();
   const child = spawn(
     "npx",
-    [
-      "vite",
-      "preview",
-      "--host",
-      "127.0.0.1",
-      "--port",
-      String(port),
-      "--strictPort",
-    ],
+    ["vite", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
     {
       cwd,
       shell: false,
@@ -294,24 +282,17 @@ async function validateBuild(
         return {
           passed: false,
           stage: "coordination",
-          errors: [
-            "Validator product plan product type disagrees with canonical contract.",
-          ],
+          errors: ["Validator product plan product type disagrees with canonical contract."],
           durationMs: Date.now() - start,
           fileCount: Object.keys(files).length,
           warning: "Agent coordination context is inconsistent.",
         };
       }
-      if (
-        options.productPlan.selectedTechnologyStack !==
-        contract.selectedTechnologyStack
-      ) {
+      if (options.productPlan.selectedTechnologyStack !== contract.selectedTechnologyStack) {
         return {
           passed: false,
           stage: "coordination",
-          errors: [
-            "Validator product plan stack disagrees with canonical contract.",
-          ],
+          errors: ["Validator product plan stack disagrees with canonical contract."],
           durationMs: Date.now() - start,
           fileCount: Object.keys(files).length,
           warning: "Agent coordination context is inconsistent.",
@@ -322,28 +303,36 @@ async function validateBuild(
       options.researchDecisions &&
       options.productPlan &&
       options.productPlan.researchDecisionIds.some(
-        (id) =>
-          !options.researchDecisions?.some((decision) => decision.id === id),
+        (id) => !options.researchDecisions?.some((decision) => decision.id === id),
       )
     ) {
       return {
         passed: false,
         stage: "coordination",
-        errors: [
-          "Validator is missing research decisions referenced by the validated plan.",
-        ],
+        errors: ["Validator is missing research decisions referenced by the validated plan."],
         durationMs: Date.now() - start,
         fileCount: Object.keys(files).length,
         warning: "Agent coordination context is incomplete.",
       };
     }
+    const assurance = files["compliance/APPFORGE_ASSURANCE.md"];
+    if (typeof assurance === "string") {
+      const mismatch = assuranceRecordMismatch(assurance, deriveAssuranceApplicability(contract));
+      if (mismatch) {
+        return {
+          passed: false,
+          stage: "assurance",
+          errors: [mismatch],
+          durationMs: Date.now() - start,
+          fileCount: Object.keys(files).length,
+          warning: "Safeguard review record is not the current applicability decision.",
+        };
+      }
+    }
   }
 
   try {
-    const structureProblems = validateGeneratedProjectStructure(
-      files,
-      techStack,
-    );
+    const structureProblems = validateGeneratedProjectStructure(files, techStack);
     if (structureProblems.length > 0) {
       return {
         passed: false,
@@ -364,8 +353,7 @@ async function validateBuild(
         errors: runtimeProblems,
         durationMs: Date.now() - start,
         fileCount: Object.keys(files).length,
-        warning:
-          "Generated runtime behavior does not satisfy the selected stack runtime contract.",
+        warning: "Generated runtime behavior does not satisfy the selected stack runtime contract.",
       };
     }
 
@@ -377,8 +365,7 @@ async function validateBuild(
     );
     const blockingSecurityFindings = [
       ...securityScan.findings.filter(
-        (finding) =>
-          finding.severity === "critical" || finding.severity === "high",
+        (finding) => finding.severity === "critical" || finding.severity === "high",
       ),
       ...securityPosture,
     ];
@@ -387,26 +374,20 @@ async function validateBuild(
         passed: false,
         stage: "security",
         errors: blockingSecurityFindings.map(
-          (finding) =>
-            `${finding.ruleId} (${finding.path}:${finding.line}): ${finding.message}`,
+          (finding) => `${finding.ruleId} (${finding.path}:${finding.line}): ${finding.message}`,
         ),
         durationMs: Date.now() - start,
         fileCount: Object.keys(files).length,
-        warning:
-          "Generated project failed mandatory security scanning before execution.",
+        warning: "Generated project failed mandatory security scanning before execution.",
       };
     }
 
     // Acceptance coverage must pass before either local or isolated execution.
     const generatedTestFiles = Object.keys(files).filter((file) =>
-      /(?:^|\/)(?:__tests__\/.*|.*\.(?:test|spec))\.(?:[cm]?js|jsx|ts|tsx)$/i.test(
-        file,
-      ),
+      /(?:^|\/)(?:__tests__\/.*|.*\.(?:test|spec))\.(?:[cm]?js|jsx|ts|tsx)$/i.test(file),
     );
     if (options.testsBlocking && generatedTestFiles.length === 0) {
-      errors.push(
-        "Full-validation build generated no executable unit/integration tests.",
-      );
+      errors.push("Full-validation build generated no executable unit/integration tests.");
       return {
         passed: false,
         stage: "tests",
@@ -441,10 +422,7 @@ async function validateBuild(
     // Run every stack through an isolated runtime boundary before any
     // local syntax, package, build, or runtime command can execute.
     if (process.env.NODE_ENV === "production") {
-      const remoteIsolatedResult = await validateWithIsolatedBuildRunner(
-        files,
-        techStack,
-      );
+      const remoteIsolatedResult = await validateWithIsolatedBuildRunner(files, techStack);
       if (remoteIsolatedResult) {
         return {
           passed: remoteIsolatedResult.passed,
@@ -529,10 +507,7 @@ async function validateBuild(
       techStack.includes("autogen");
     if (isPython && !hasPackageJson) {
       const entry =
-        files["main.py"] ||
-        files["src/main.py"] ||
-        files["app/main.py"] ||
-        files["agent.py"];
+        files["main.py"] || files["src/main.py"] || files["app/main.py"] || files["agent.py"];
       if (!entry) {
         errors.push("Python scaffold missing main.py entrypoint");
         return {
@@ -541,8 +516,7 @@ async function validateBuild(
           errors,
           durationMs: Date.now() - start,
           fileCount: Object.keys(files).length,
-          warning:
-            "Python agent requires main.py (or set package.json for Node validation).",
+          warning: "Python agent requires main.py (or set package.json for Node validation).",
         };
       }
       const entryPath = files["main.py"]
@@ -552,16 +526,9 @@ async function validateBuild(
           : files["app/main.py"]
             ? "app/main.py"
             : "agent.py";
-      const pyCheck = await runCommand(
-        "python3",
-        ["-m", "py_compile", entryPath],
-        tmpDir,
-        30_000,
-      );
+      const pyCheck = await runCommand("python3", ["-m", "py_compile", entryPath], tmpDir, 30_000);
       if (pyCheck.exitCode !== 0) {
-        errors.push(
-          `Python syntax check failed: ${pyCheck.stderr.slice(0, 300)}`,
-        );
+        errors.push(`Python syntax check failed: ${pyCheck.stderr.slice(0, 300)}`);
         return {
           passed: false,
           stage: "python_syntax",
@@ -586,10 +553,7 @@ async function validateBuild(
       // Prefer actual Flutter compilation and runtime proof when an isolated
       // runner is available. Source scaffolding alone is never executable
       // evidence and must remain explicitly marked structural.
-      const nativeResult = await validateWithIsolatedBuildRunner(
-        files,
-        techStack,
-      );
+      const nativeResult = await validateWithIsolatedBuildRunner(files, techStack);
       if (nativeResult) {
         return {
           passed: nativeResult.passed,
@@ -597,9 +561,7 @@ async function validateBuild(
           errors: nativeResult.errors,
           durationMs: nativeResult.durationMs,
           fileCount: Object.keys(files).length,
-          ...(nativeResult.nativeEvidence
-            ? { nativeEvidence: nativeResult.nativeEvidence }
-            : {}),
+          ...(nativeResult.nativeEvidence ? { nativeEvidence: nativeResult.nativeEvidence } : {}),
           warning: nativeResult.passed
             ? "Isolated native validation completed. Store signing and release remain separate."
             : "Isolated native validation failed; inspect actual toolchain errors.",
@@ -636,8 +598,7 @@ async function validateBuild(
         errors: [],
         durationMs: Date.now() - start,
         fileCount: Object.keys(files).length,
-        warning:
-          "Browser extension: structural checks only. Load unpacked locally to verify.",
+        warning: "Browser extension: structural checks only. Load unpacked locally to verify.",
       };
     }
     if (files["extension.js"] && files["package.json"]) {
@@ -650,8 +611,7 @@ async function validateBuild(
             errors: [],
             durationMs: Date.now() - start,
             fileCount: Object.keys(files).length,
-            warning:
-              "VS Code extension: structural checks only. Run vsce package locally.",
+            warning: "VS Code extension: structural checks only. Run vsce package locally.",
           };
         }
       } catch {
@@ -659,10 +619,7 @@ async function validateBuild(
       }
     }
 
-    const remoteIsolatedResult = await validateWithIsolatedBuildRunner(
-      files,
-      techStack,
-    );
+    const remoteIsolatedResult = await validateWithIsolatedBuildRunner(files, techStack);
     if (remoteIsolatedResult) {
       return {
         passed: remoteIsolatedResult.passed,
@@ -718,9 +675,7 @@ async function validateBuild(
     const hasNpm = await npmAvailable();
     if (!hasNpm) {
       const isProd = process.env.NODE_ENV === "production";
-      errors.push(
-        "npm not available in this environment — cannot verify install.",
-      );
+      errors.push("npm not available in this environment — cannot verify install.");
       return {
         passed: !isProd,
         stage: "install",
@@ -733,20 +688,12 @@ async function validateBuild(
       };
     }
 
-    await runCommand("npm", ["cache", "verify"], tmpDir, 30_000).catch(
-      () => {},
-    );
+    await runCommand("npm", ["cache", "verify"], tmpDir, 30_000).catch(() => {});
 
     const cacheEnv = await npmCacheEnv();
     const installResult = await runCommand(
       "npm",
-      [
-        "install",
-        "--prefer-offline",
-        "--no-audit",
-        "--no-fund",
-        "--loglevel=error",
-      ],
+      ["install", "--prefer-offline", "--no-audit", "--no-fund", "--loglevel=error"],
       tmpDir,
       120_000,
       { NODE_OPTIONS: "--max-old-space-size=512", ...cacheEnv },
@@ -754,39 +701,27 @@ async function validateBuild(
     if (installResult.exitCode !== 0) {
       const cacheless = await runCommand(
         "npm",
-        [
-          "install",
-          "--prefer-offline",
-          "--no-audit",
-          "--no-fund",
-          "--loglevel=error",
-        ],
+        ["install", "--prefer-offline", "--no-audit", "--no-fund", "--loglevel=error"],
         tmpDir,
         120_000,
         { npm_config_cache: "/tmp/npm-cache-af" },
       );
       if (cacheless.exitCode !== 0) {
-        errors.push(
-          `Dependency install failed: ${installResult.stderr.slice(0, 500)}`,
-        );
+        errors.push(`Dependency install failed: ${installResult.stderr.slice(0, 500)}`);
         return {
           passed: false,
           stage: "install",
           errors,
           durationMs: Date.now() - start,
           fileCount: Object.keys(files).length,
-          warning:
-            "LLM generated invalid dependencies or no package.json. Manual review required.",
+          warning: "LLM generated invalid dependencies or no package.json. Manual review required.",
         };
       }
     }
 
     if (files["package.json"]) {
       try {
-        const generatedLock = await readFile(
-          join(tmpDir, "package-lock.json"),
-          "utf-8",
-        );
+        const generatedLock = await readFile(join(tmpDir, "package-lock.json"), "utf-8");
         if (generatedLock.trim()) {
           files["package-lock.json"] = generatedLock;
         }
@@ -796,10 +731,7 @@ async function validateBuild(
       }
     }
 
-    const postInstallStructureProblems = validateGeneratedProjectStructure(
-      files,
-      techStack,
-    );
+    const postInstallStructureProblems = validateGeneratedProjectStructure(files, techStack);
     if (postInstallStructureProblems.length > 0) {
       return {
         passed: false,
@@ -807,14 +739,11 @@ async function validateBuild(
         errors: postInstallStructureProblems,
         durationMs: Date.now() - start,
         fileCount: Object.keys(files).length,
-        warning:
-          "Generated project structure became inconsistent after dependency installation.",
+        warning: "Generated project structure became inconsistent after dependency installation.",
       };
     }
 
-    const tsFiles = Object.keys(files).filter(
-      (f) => f.endsWith(".ts") || f.endsWith(".tsx"),
-    );
+    const tsFiles = Object.keys(files).filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"));
     if (tsFiles.length > 0) {
       const hasTsconfig = files["tsconfig.json"] || files["src/tsconfig.json"];
       if (!hasTsconfig) {
@@ -843,12 +772,7 @@ async function validateBuild(
         );
       }
 
-      const tscResult = await runCommand(
-        "npx",
-        ["tsc", "--noEmit"],
-        tmpDir,
-        60_000,
-      );
+      const tscResult = await runCommand("npx", ["tsc", "--noEmit"], tmpDir, 60_000);
       if (tscResult.exitCode !== 0) {
         const combined = `${tscResult.stdout}\n${tscResult.stderr}`;
         const tscErrors = combined
@@ -865,8 +789,7 @@ async function validateBuild(
           errors,
           durationMs: Date.now() - start,
           fileCount: Object.keys(files).length,
-          warning:
-            "TypeScript compilation failed. Errors will be fed back to LLM for auto-fix.",
+          warning: "TypeScript compilation failed. Errors will be fed back to LLM for auto-fix.",
         };
       }
     }
@@ -880,12 +803,7 @@ async function validateBuild(
       files["vitest.config.mjs"] ||
       files["jest.config.js"]
     ) {
-      const testResult = await runCommand(
-        "npx",
-        ["vitest", "run"],
-        tmpDir,
-        60_000,
-      );
+      const testResult = await runCommand("npx", ["vitest", "run"], tmpDir, 60_000);
       if (testResult.exitCode !== 0) {
         const testErr = `Tests failed: ${testResult.stderr.slice(0, 300)}`;
         errors.push(testErr);
@@ -896,17 +814,14 @@ async function validateBuild(
             errors,
             durationMs: Date.now() - start,
             fileCount: Object.keys(files).length,
-            warning:
-              "Generated tests failed. Errors will be fed back to the Coder for auto-fix.",
+            warning: "Generated tests failed. Errors will be fed back to the Coder for auto-fix.",
           };
         }
       }
     }
 
     const shouldRunVite =
-      !!files["vite.config.ts"] ||
-      !!files["vite.config.js"] ||
-      !!files["index.html"];
+      !!files["vite.config.ts"] || !!files["vite.config.js"] || !!files["index.html"];
     // A package.json only proves the presence of metadata. It does NOT mean
     // the generated project has a Vite browser entry point, and it cannot
     // authorize a successful runtime claim for a backend-only service.
@@ -922,17 +837,9 @@ async function validateBuild(
       };
     }
     if (shouldRunVite) {
-      const buildResult = await runCommand(
-        "npx",
-        ["vite", "build"],
-        tmpDir,
-        60_000,
-      );
+      const buildResult = await runCommand("npx", ["vite", "build"], tmpDir, 60_000);
       if (buildResult.exitCode !== 0) {
-        const buildLog = `${buildResult.stderr}\n${buildResult.stdout}`.slice(
-          0,
-          500,
-        );
+        const buildLog = `${buildResult.stderr}\n${buildResult.stdout}`.slice(0, 500);
         errors.push(`Build failed: ${buildLog}`);
         return {
           passed: false,
@@ -946,9 +853,7 @@ async function validateBuild(
 
       const runtime = await verifyViteRuntime(tmpDir);
       if (!runtime.passed) {
-        errors.push(
-          runtime.error || "Generated app failed runtime verification",
-        );
+        errors.push(runtime.error || "Generated app failed runtime verification");
         return {
           passed: false,
           stage: "runtime",
@@ -965,8 +870,7 @@ async function validateBuild(
       "LLM-generated code passed install, typecheck, tests, build, and runtime boot validation. Review business logic before production use.";
 
     if (options.validateBilling) {
-      const { validateBillingScaffold } =
-        await import("../services/saasBillingScaffold.js");
+      const { validateBillingScaffold } = await import("../services/saasBillingScaffold.js");
       const billing = validateBillingScaffold(files);
       if (!billing.passed) {
         warning += ` Billing scaffold gaps: ${billing.missing.join(", ")}. Configure Stripe env vars before go-live.`;

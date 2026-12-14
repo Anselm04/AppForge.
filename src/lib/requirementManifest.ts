@@ -1,21 +1,25 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import {
-  ADAPTER_CAPABILITY_STATES,
-  isAtLeast,
-  type AdapterCapabilityState,
-} from "./adapterSdk.js";
+import { ADAPTER_CAPABILITY_STATES, isAtLeast, type AdapterCapabilityState } from "./adapterSdk.js";
 import { deriveRequestedProductCapabilities } from "./nativeCapabilitySelection.js";
 import {
   getProductCapabilityAdapter,
   PRODUCT_CAPABILITY_IDS,
 } from "./productCapabilityAdapters.js";
 import {
+  assertAssuranceControlsPresent,
+  assuranceApplicabilitySchema,
+  deriveAssuranceApplicability,
+  GENERATED_PRODUCT_ASSURANCE_POLICY,
+} from "./assuranceApplicability.js";
+import {
   validateProductContract,
   type ProductContract,
   type ProductRequirement,
 } from "./productContract.js";
 import type { ProductPlan } from "./productPlan.js";
+
+export { GENERATED_PRODUCT_ASSURANCE_POLICY };
 
 export const requirementStatusSchema = z.enum([
   "pending",
@@ -64,13 +68,7 @@ export const requirementManifestEntrySchema = z.object({
   id: z.string().regex(/^REQ-\d{3}$/),
   text: z.string().min(1),
   priority: z.enum(["must", "should", "could"]),
-  category: z.enum([
-    "workflow",
-    "quality",
-    "security",
-    "monetization",
-    "operations",
-  ]),
+  category: z.enum(["workflow", "quality", "security", "monetization", "operations"]),
   source: z.literal("canonical_product_contract"),
   sourceField: z.literal("functionalRequirements"),
   taskIds: z.array(z.string().min(1)),
@@ -87,105 +85,6 @@ export const requirementManifestEntrySchema = z.object({
   unresolvedReason: z.string().min(1).nullable(),
 });
 
-export const GENERATED_PRODUCT_ASSURANCE_POLICY = "gen1-2026-12-14";
-
-const applicabilitySchema = z.object({
-  status: z.enum(["required", "unresolved"]),
-  rationale: z.string().min(1),
-});
-
-const assuranceApplicabilitySchema = z.object({
-  policyVersion: z.string().min(1),
-  intendedUse: z.string().min(1),
-  intendedUsers: z.array(z.string().min(1)).min(1),
-  operatorResponsibilities: applicabilitySchema,
-  deploymentMarkets: applicabilitySchema,
-  userAges: applicabilitySchema,
-  physicalAndRegulatedUse: applicabilitySchema,
-  baselineSecurity: applicabilitySchema,
-  supplyChainAndRelease: applicabilitySchema,
-  privacyAndDataRights: applicabilitySchema,
-  accessibility: applicabilitySchema,
-  paymentsAndConsumerRights: applicabilitySchema,
-  aiTransparencyAndOversight: applicabilitySchema,
-});
-
-function deriveAssuranceApplicability(
-  contract: ProductContract,
-): z.infer<typeof assuranceApplicabilitySchema> {
-  const dataHandling =
-    contract.dataModels.length > 0 ||
-    contract.productFamilies.includes("auth") ||
-    contract.productFamilies.includes("analytics");
-  const userInterface = contract.productFamilies.some((family) =>
-    ["frontend", "interactive", "mobile", "desktop"].includes(family),
-  );
-  const payments =
-    contract.monetizationRequirements.length > 0 ||
-    contract.productFamilies.includes("billing");
-  const ai = contract.productFamilies.includes("ai");
-
-  return {
-    policyVersion: GENERATED_PRODUCT_ASSURANCE_POLICY,
-    intendedUse: contract.canonicalInterpretation,
-    intendedUsers: contract.targetUsers,
-    operatorResponsibilities: {
-      status: "unresolved",
-      rationale:
-        "Confirm who operates the product and their responsibilities for data, vendors and customers.",
-    },
-    deploymentMarkets: {
-      status: "unresolved",
-      rationale:
-        "Confirm deployment and customer markets before selecting jurisdiction-specific requirements.",
-    },
-    userAges: {
-      status: "unresolved",
-      rationale:
-        "Confirm whether children may use the product before determining age-related obligations.",
-    },
-    physicalAndRegulatedUse: {
-      status: "unresolved",
-      rationale:
-        "Confirm physical consequences and regulated use before determining specialist review obligations.",
-    },
-    baselineSecurity: {
-      status: "required",
-      rationale:
-        "Generation 1.0 requires stack-appropriate security and isolation for all products.",
-    },
-    supplyChainAndRelease: {
-      status: "required",
-      rationale:
-        "Generation 1.0 requires artifact evidence and explicit release authority for all products.",
-    },
-    privacyAndDataRights: {
-      status: dataHandling ? "required" : "unresolved",
-      rationale: dataHandling
-        ? "The contract includes data handling. Confirm data categories, flows and operator obligations."
-        : "Confirm actual data handling, including telemetry, before deciding privacy obligations.",
-    },
-    accessibility: {
-      status: userInterface ? "required" : "unresolved",
-      rationale: userInterface
-        ? "The contract includes a user interface requiring accessible behavior."
-        : "Confirm the delivered user interfaces and applicable accessibility obligations.",
-    },
-    paymentsAndConsumerRights: {
-      status: payments ? "required" : "unresolved",
-      rationale: payments
-        ? "The contract includes payments or billing. Verify the price, payment and cancellation behavior."
-        : "Confirm whether the product offers payments, subscriptions or other consumer transactions.",
-    },
-    aiTransparencyAndOversight: {
-      status: ai ? "required" : "unresolved",
-      rationale: ai
-        ? "The contract includes AI. Confirm its use, permissions, disclosures and oversight."
-        : "Confirm the delivered integrations and behavior before deciding AI obligations.",
-    },
-  };
-}
-
 export const requirementManifestSchema = z.object({
   version: z.literal(1),
   revision: z.number().int().positive(),
@@ -195,18 +94,14 @@ export const requirementManifestSchema = z.object({
   createdAt: z.string().min(1),
   updatedAt: z.string().min(1),
   requirements: z.array(requirementManifestEntrySchema).min(1),
-  capabilityDependencies: z
-    .array(productCapabilityDependencySchema)
-    .default([]),
+  capabilityDependencies: z.array(productCapabilityDependencySchema).default([]),
   assuranceApplicability: assuranceApplicabilitySchema.optional(),
   changes: z.array(requirementChangeSchema),
   unresolvedMustHaveIds: z.array(z.string().regex(/^REQ-\d{3}$/)),
 });
 
 export type RequirementManifest = z.infer<typeof requirementManifestSchema>;
-export type RequirementManifestEntry = z.infer<
-  typeof requirementManifestEntrySchema
->;
+export type RequirementManifestEntry = z.infer<typeof requirementManifestEntrySchema>;
 
 type ValidationEvidenceInput = {
   passed: boolean;
@@ -269,9 +164,7 @@ function buildCapabilityDependencies(
   });
 }
 
-function unresolvedMustHaveIds(
-  requirements: RequirementManifestEntry[],
-): string[] {
+function unresolvedMustHaveIds(requirements: RequirementManifestEntry[]): string[] {
   return requirements
     .filter(
       (requirement) =>
@@ -312,19 +205,13 @@ function compareRequirements(
   const previousById = new Map(
     previous.requirements.map((requirement) => [requirement.id, requirement]),
   );
-  const currentIds = new Set(
-    contract.functionalRequirements.map((requirement) => requirement.id),
-  );
+  const currentIds = new Set(contract.functionalRequirements.map((requirement) => requirement.id));
 
   for (const requirement of contract.functionalRequirements) {
     const prior = previousById.get(requirement.id);
     const taskIds = plan.requirementToTasks[requirement.id] ?? [];
-    const files = unique(
-      taskIds.flatMap((taskId) => plan.taskToFiles[taskId] ?? []),
-    );
-    const validations = unique(
-      taskIds.flatMap((taskId) => plan.taskToValidation[taskId] ?? []),
-    );
+    const files = unique(taskIds.flatMap((taskId) => plan.taskToFiles[taskId] ?? []));
+    const validations = unique(taskIds.flatMap((taskId) => plan.taskToValidation[taskId] ?? []));
 
     if (!prior) {
       changes.push({
@@ -388,18 +275,12 @@ export function createRequirementManifest(input: {
   now?: string;
 }): RequirementManifest {
   const contract = validateProductContract(input.productContract);
-  const previous = input.previous
-    ? requirementManifestSchema.parse(input.previous)
-    : undefined;
+  const previous = input.previous ? requirementManifestSchema.parse(input.previous) : undefined;
   const now = input.now ?? new Date().toISOString();
 
-  const ids = contract.functionalRequirements.map(
-    (requirement) => requirement.id,
-  );
+  const ids = contract.functionalRequirements.map((requirement) => requirement.id);
   if (new Set(ids).size !== ids.length) {
-    throw new Error(
-      "Requirement IDs must be unique in the canonical product contract",
-    );
+    throw new Error("Requirement IDs must be unique in the canonical product contract");
   }
 
   const provisionalRevision = (previous?.revision ?? 0) + 1;
@@ -411,35 +292,26 @@ export function createRequirementManifest(input: {
     now,
   );
   const assuranceApplicability = deriveAssuranceApplicability(contract);
+  assertAssuranceControlsPresent(assuranceApplicability);
   const applicabilityChanged =
-    JSON.stringify(previous?.assuranceApplicability) !==
-    JSON.stringify(assuranceApplicability);
+    JSON.stringify(previous?.assuranceApplicability) !== JSON.stringify(assuranceApplicability);
   const revision =
     previous && changes.length === 0 && !applicabilityChanged
       ? previous.revision
       : provisionalRevision;
 
   const previousById = new Map(
-    previous?.requirements.map((requirement) => [
-      requirement.id,
-      requirement,
-    ]) ?? [],
+    previous?.requirements.map((requirement) => [requirement.id, requirement]) ?? [],
   );
 
-  const requirements: RequirementManifestEntry[] =
-    contract.functionalRequirements.map((requirement) => {
-      const taskIds = unique(
-        input.productPlan.requirementToTasks[requirement.id] ?? [],
-      );
+  const requirements: RequirementManifestEntry[] = contract.functionalRequirements.map(
+    (requirement) => {
+      const taskIds = unique(input.productPlan.requirementToTasks[requirement.id] ?? []);
       const files = unique(
-        taskIds.flatMap(
-          (taskId) => input.productPlan.taskToFiles[taskId] ?? [],
-        ),
+        taskIds.flatMap((taskId) => input.productPlan.taskToFiles[taskId] ?? []),
       );
       const validations = unique(
-        taskIds.flatMap(
-          (taskId) => input.productPlan.taskToValidation[taskId] ?? [],
-        ),
+        taskIds.flatMap((taskId) => input.productPlan.taskToValidation[taskId] ?? []),
       );
       const prior = previousById.get(requirement.id);
       const mapped = taskIds.length > 0 && files.length > 0;
@@ -463,7 +335,8 @@ export function createRequirementManifest(input: {
           ? (prior?.unresolvedReason ?? null)
           : "Requirement has no planner task/file mapping.",
       };
-    });
+    },
+  );
 
   return withUnresolvedState({
     version: 1,
@@ -476,10 +349,7 @@ export function createRequirementManifest(input: {
     requirements,
     capabilityDependencies: buildCapabilityDependencies(contract),
     assuranceApplicability,
-    changes: [
-      ...(previous?.changes ?? []),
-      ...changes.map((change) => ({ ...change, revision })),
-    ],
+    changes: [...(previous?.changes ?? []), ...changes.map((change) => ({ ...change, revision }))],
   });
 }
 
@@ -499,16 +369,14 @@ export function markRequirementImplementation(
     }
 
     const existingFiles = requirement.files.filter(
-      (path) =>
-        typeof files[path] === "string" && files[path].trim().length > 0,
+      (path) => typeof files[path] === "string" && files[path].trim().length > 0,
     );
     const evidenceMarker = `requirement: ${requirement.id}`;
     const hasImplementationMarker = existingFiles.some((path) =>
       files[path].includes(evidenceMarker),
     );
     const implemented =
-      existingFiles.length === requirement.files.length &&
-      hasImplementationMarker;
+      existingFiles.length === requirement.files.length && hasImplementationMarker;
 
     if (!implemented) {
       return {
@@ -531,8 +399,7 @@ export function markRequirementImplementation(
           .join(""),
       )
       .digest("hex");
-    const implementationChanged =
-      requirement.implementationHash !== implementationHash;
+    const implementationChanged = requirement.implementationHash !== implementationHash;
 
     return {
       ...requirement,
@@ -562,25 +429,18 @@ export function markRequirementTests(
 ): RequirementManifest {
   const manifest = requirementManifestSchema.parse(manifestInput);
   const testPaths = Object.keys(files).filter((path) =>
-    /(?:^|\/)(?:__tests__\/.*|.*\.(?:test|spec))\.(?:js|jsx|ts|tsx)$/i.test(
-      path,
-    ),
+    /(?:^|\/)(?:__tests__\/.*|.*\.(?:test|spec))\.(?:js|jsx|ts|tsx)$/i.test(path),
   );
 
   const requirements = manifest.requirements.map((requirement) => {
     const marker = `requirement: ${requirement.id}`;
-    const tests = unique(
-      testPaths.filter((path) => (files[path] ?? "").includes(marker)),
-    );
+    const tests = unique(testPaths.filter((path) => (files[path] ?? "").includes(marker)));
 
     if (tests.length === 0) {
       return { ...requirement, tests };
     }
 
-    if (
-      requirement.status === "implemented" ||
-      requirement.status === "tested"
-    ) {
+    if (requirement.status === "implemented" || requirement.status === "tested") {
       return {
         ...requirement,
         tests,
@@ -653,10 +513,7 @@ export function markRequirementValidation(
     return {
       ...requirement,
       validationEvidence,
-      status:
-        requirement.status === "deployed"
-          ? ("deployed" as const)
-          : ("validated" as const),
+      status: requirement.status === "deployed" ? ("deployed" as const) : ("validated" as const),
       unresolvedReason: null,
     };
   });
@@ -682,10 +539,7 @@ export function markRequirementDeployment(
   };
 
   const requirements = manifest.requirements.map((requirement) => {
-    if (
-      requirement.status !== "validated" &&
-      requirement.status !== "deployed"
-    ) {
+    if (requirement.status !== "validated" && requirement.status !== "deployed") {
       return requirement;
     }
     return {
@@ -702,29 +556,20 @@ export function markRequirementDeployment(
   });
 }
 
-export function validateRequirementManifest(
-  input: unknown,
-): RequirementManifest {
+export function validateRequirementManifest(input: unknown): RequirementManifest {
   const manifest = requirementManifestSchema.parse(input);
   const ids = manifest.requirements.map((requirement) => requirement.id);
   if (new Set(ids).size !== ids.length) {
     throw new Error("Requirement manifest contains duplicate requirement IDs");
   }
 
-  const capabilityIds = manifest.capabilityDependencies.map(
-    (dependency) => dependency.id,
-  );
+  const capabilityIds = manifest.capabilityDependencies.map((dependency) => dependency.id);
   if (new Set(capabilityIds).size !== capabilityIds.length) {
-    throw new Error(
-      "Requirement manifest contains duplicate capability dependencies",
-    );
+    throw new Error("Requirement manifest contains duplicate capability dependencies");
   }
 
   const calculated = unresolvedMustHaveIds(manifest.requirements);
-  if (
-    JSON.stringify(calculated) !==
-    JSON.stringify(manifest.unresolvedMustHaveIds)
-  ) {
+  if (JSON.stringify(calculated) !== JSON.stringify(manifest.unresolvedMustHaveIds)) {
     throw new Error("Requirement manifest unresolved must-have index is stale");
   }
   return manifest;
@@ -748,9 +593,7 @@ export function assertProductCapabilityDependenciesReady(
   return manifest;
 }
 
-export function assertMustHaveRequirementsResolved(
-  input: unknown,
-): RequirementManifest {
+export function assertMustHaveRequirementsResolved(input: unknown): RequirementManifest {
   const manifest = validateRequirementManifest(input);
   if (manifest.unresolvedMustHaveIds.length > 0) {
     throw new Error(
@@ -760,8 +603,6 @@ export function assertMustHaveRequirementsResolved(
   return assertProductCapabilityDependenciesReady(manifest);
 }
 
-export function serializeRequirementManifest(
-  manifest: RequirementManifest,
-): string {
+export function serializeRequirementManifest(manifest: RequirementManifest): string {
   return JSON.stringify(validateRequirementManifest(manifest), null, 2);
 }
