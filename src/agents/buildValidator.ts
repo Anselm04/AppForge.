@@ -1,4 +1,8 @@
 import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "../lib/requirementManifest.js";
+import {
+  assuranceRecordMismatch,
+  deriveAssuranceApplicability,
+} from "../lib/assuranceApplicability.js";
 import { runnerSourceSha256 } from "../lib/runnerSourceDigest.js";
 // src/agents/buildValidator.ts
 // ── Build Validation Agent ──────────────────────────────────────────────
@@ -336,6 +340,24 @@ async function validateBuild(
         fileCount: Object.keys(files).length,
         warning: "Agent coordination context is incomplete.",
       };
+    }
+    const assurance = files["compliance/APPFORGE_ASSURANCE.md"];
+    if (typeof assurance === "string") {
+      const mismatch = assuranceRecordMismatch(
+        assurance,
+        deriveAssuranceApplicability(contract),
+      );
+      if (mismatch) {
+        return {
+          passed: false,
+          stage: "assurance",
+          errors: [mismatch],
+          durationMs: Date.now() - start,
+          fileCount: Object.keys(files).length,
+          warning:
+            "Safeguard review record is not the current applicability decision.",
+        };
+      }
     }
   }
 

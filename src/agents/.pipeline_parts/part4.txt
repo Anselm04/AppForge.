@@ -120,6 +120,16 @@
       productContract,
       productPlan: coordinationContext?.productPlan,
     });
+    if (requirementManifest.assuranceApplicability) {
+      injectComplianceScaffolding(
+        generatedFiles,
+        requirementManifest.assuranceApplicability,
+      );
+    } else {
+      throw new Error(
+        "Safeguard applicability was not recorded for this artifact.",
+      );
+    }
     if (!matchesValidationSource(validationResult, { files: generatedFiles, techStack })) {
       validationResult = await validateGeneratedBuild(generatedFiles, techStack, {
         testsBlocking: validationMode === "full",

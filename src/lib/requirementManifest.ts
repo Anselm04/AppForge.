@@ -11,11 +11,19 @@ import {
   PRODUCT_CAPABILITY_IDS,
 } from "./productCapabilityAdapters.js";
 import {
+  assertAssuranceControlsPresent,
+  assuranceApplicabilitySchema,
+  deriveAssuranceApplicability,
+  GENERATED_PRODUCT_ASSURANCE_POLICY,
+} from "./assuranceApplicability.js";
+import {
   validateProductContract,
   type ProductContract,
   type ProductRequirement,
 } from "./productContract.js";
 import type { ProductPlan } from "./productPlan.js";
+
+export { GENERATED_PRODUCT_ASSURANCE_POLICY };
 
 export const requirementStatusSchema = z.enum([
   "pending",
@@ -86,105 +94,6 @@ export const requirementManifestEntrySchema = z.object({
   status: requirementStatusSchema,
   unresolvedReason: z.string().min(1).nullable(),
 });
-
-export const GENERATED_PRODUCT_ASSURANCE_POLICY = "gen1-2026-12-14";
-
-const applicabilitySchema = z.object({
-  status: z.enum(["required", "unresolved"]),
-  rationale: z.string().min(1),
-});
-
-const assuranceApplicabilitySchema = z.object({
-  policyVersion: z.string().min(1),
-  intendedUse: z.string().min(1),
-  intendedUsers: z.array(z.string().min(1)).min(1),
-  operatorResponsibilities: applicabilitySchema,
-  deploymentMarkets: applicabilitySchema,
-  userAges: applicabilitySchema,
-  physicalAndRegulatedUse: applicabilitySchema,
-  baselineSecurity: applicabilitySchema,
-  supplyChainAndRelease: applicabilitySchema,
-  privacyAndDataRights: applicabilitySchema,
-  accessibility: applicabilitySchema,
-  paymentsAndConsumerRights: applicabilitySchema,
-  aiTransparencyAndOversight: applicabilitySchema,
-});
-
-function deriveAssuranceApplicability(
-  contract: ProductContract,
-): z.infer<typeof assuranceApplicabilitySchema> {
-  const dataHandling =
-    contract.dataModels.length > 0 ||
-    contract.productFamilies.includes("auth") ||
-    contract.productFamilies.includes("analytics");
-  const userInterface = contract.productFamilies.some((family) =>
-    ["frontend", "interactive", "mobile", "desktop"].includes(family),
-  );
-  const payments =
-    contract.monetizationRequirements.length > 0 ||
-    contract.productFamilies.includes("billing");
-  const ai = contract.productFamilies.includes("ai");
-
-  return {
-    policyVersion: GENERATED_PRODUCT_ASSURANCE_POLICY,
-    intendedUse: contract.canonicalInterpretation,
-    intendedUsers: contract.targetUsers,
-    operatorResponsibilities: {
-      status: "unresolved",
-      rationale:
-        "Confirm who operates the product and their responsibilities for data, vendors and customers.",
-    },
-    deploymentMarkets: {
-      status: "unresolved",
-      rationale:
-        "Confirm deployment and customer markets before selecting jurisdiction-specific requirements.",
-    },
-    userAges: {
-      status: "unresolved",
-      rationale:
-        "Confirm whether children may use the product before determining age-related obligations.",
-    },
-    physicalAndRegulatedUse: {
-      status: "unresolved",
-      rationale:
-        "Confirm physical consequences and regulated use before determining specialist review obligations.",
-    },
-    baselineSecurity: {
-      status: "required",
-      rationale:
-        "Generation 1.0 requires stack-appropriate security and isolation for all products.",
-    },
-    supplyChainAndRelease: {
-      status: "required",
-      rationale:
-        "Generation 1.0 requires artifact evidence and explicit release authority for all products.",
-    },
-    privacyAndDataRights: {
-      status: dataHandling ? "required" : "unresolved",
-      rationale: dataHandling
-        ? "The contract includes data handling. Confirm data categories, flows and operator obligations."
-        : "Confirm actual data handling, including telemetry, before deciding privacy obligations.",
-    },
-    accessibility: {
-      status: userInterface ? "required" : "unresolved",
-      rationale: userInterface
-        ? "The contract includes a user interface requiring accessible behavior."
-        : "Confirm the delivered user interfaces and applicable accessibility obligations.",
-    },
-    paymentsAndConsumerRights: {
-      status: payments ? "required" : "unresolved",
-      rationale: payments
-        ? "The contract includes payments or billing. Verify the price, payment and cancellation behavior."
-        : "Confirm whether the product offers payments, subscriptions or other consumer transactions.",
-    },
-    aiTransparencyAndOversight: {
-      status: ai ? "required" : "unresolved",
-      rationale: ai
-        ? "The contract includes AI. Confirm its use, permissions, disclosures and oversight."
-        : "Confirm the delivered integrations and behavior before deciding AI obligations.",
-    },
-  };
-}
 
 export const requirementManifestSchema = z.object({
   version: z.literal(1),
@@ -411,6 +320,7 @@ export function createRequirementManifest(input: {
     now,
   );
   const assuranceApplicability = deriveAssuranceApplicability(contract);
+  assertAssuranceControlsPresent(assuranceApplicability);
   const applicabilityChanged =
     JSON.stringify(previous?.assuranceApplicability) !==
     JSON.stringify(assuranceApplicability);
