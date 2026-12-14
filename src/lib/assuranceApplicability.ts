@@ -52,7 +52,9 @@ export const assuranceApplicabilitySchema = z.object({
   aiTransparencyAndOversight: decisionSchema,
 });
 
-export type AssuranceApplicability = z.infer<typeof assuranceApplicabilitySchema>;
+export type AssuranceApplicability = z.infer<
+  typeof assuranceApplicabilitySchema
+>;
 type Decision = AssuranceApplicability["baselineSecurity"];
 type Obligation = Decision["obligations"][number];
 
@@ -110,7 +112,9 @@ function corpus(contract: ProductContract): string {
   ].join("\n");
 }
 
-function uniqueJurisdictions(values: AssuranceJurisdiction[]): AssuranceJurisdiction[] {
+function uniqueJurisdictions(
+  values: AssuranceJurisdiction[],
+): AssuranceJurisdiction[] {
   return JURISDICTIONS.filter((id) => values.includes(id));
 }
 
@@ -122,7 +126,9 @@ export function recognizeJurisdictions(text: string): AssuranceJurisdiction[] {
   if (/\b(new zealand|aotearoa|nz)\b/i.test(text)) add("NZ");
   if (/\b(australia|australian)\b/i.test(text)) add("AU");
   if (
-    /\b(united kingdom|great britain|uk|england|scotland|wales|northern ireland)\b/i.test(text) ||
+    /\b(united kingdom|great britain|uk|england|scotland|wales|northern ireland)\b/i.test(
+      text,
+    ) ||
     /\buk gdpr\b/i.test(text)
   ) {
     add("UK");
@@ -142,7 +148,11 @@ export function recognizeJurisdictions(text: string): AssuranceJurisdiction[] {
   return uniqueJurisdictions(found);
 }
 
-function obligation(id: string, jurisdiction: string, review: string): Obligation {
+function obligation(
+  id: string,
+  jurisdiction: string,
+  review: string,
+): Obligation {
   return { id, jurisdiction, review };
 }
 
@@ -155,7 +165,9 @@ function decision(
   return { id, status, rationale, obligations };
 }
 
-function privacyObligations(jurisdictions: AssuranceJurisdiction[]): Obligation[] {
+function privacyObligations(
+  jurisdictions: AssuranceJurisdiction[],
+): Obligation[] {
   const reviews: Record<AssuranceJurisdiction, Obligation> = {
     NZ: obligation(
       "NZ-PRIVACY-ACT-2020",
@@ -246,7 +258,9 @@ function ageObligations(jurisdictions: AssuranceJurisdiction[]): Obligation[] {
   return selected;
 }
 
-function accessibilityObligations(jurisdictions: AssuranceJurisdiction[]): Obligation[] {
+function accessibilityObligations(
+  jurisdictions: AssuranceJurisdiction[],
+): Obligation[] {
   const obligations = [
     obligation(
       "WCAG-2.2-AA-REVIEW",
@@ -311,7 +325,9 @@ function accessibilityObligations(jurisdictions: AssuranceJurisdiction[]): Oblig
   return obligations;
 }
 
-function paymentObligations(jurisdictions: AssuranceJurisdiction[]): Obligation[] {
+function paymentObligations(
+  jurisdictions: AssuranceJurisdiction[],
+): Obligation[] {
   const obligations = [
     obligation(
       "GEN1-PAYMENT-INTEGRITY",
@@ -345,12 +361,15 @@ function contradictory(required: boolean, negated: boolean): boolean {
   return required && negated;
 }
 
-export function deriveAssuranceApplicability(contract: ProductContract): AssuranceApplicability {
+export function deriveAssuranceApplicability(
+  contract: ProductContract,
+): AssuranceApplicability {
   const text = corpus(contract);
   const jurisdictions = recognizeJurisdictions(text);
-  const worldwideClaim = /\b(worldwide|world-wide|all countries|every country|globally)\b/i.test(
-    text,
-  );
+  const worldwideClaim =
+    /\b(worldwide|world-wide|all countries|every country|globally)\b/i.test(
+      text,
+    );
   const dataHandling =
     contract.dataModels.length > 0 ||
     contract.productFamilies.includes("auth") ||
@@ -374,9 +393,13 @@ export function deriveAssuranceApplicability(contract: ProductContract): Assuran
     .replace(/\bno children\b/gi, "")
     .replace(/\bno minors\b/gi, "");
   const childrenSignal =
-    /\b(children|child|kids|minors|under 13|coppa|pupils|school students)\b/i.test(ageText);
+    /\b(children|child|kids|minors|under 13|coppa|pupils|school students)\b/i.test(
+      ageText,
+    );
   const adultsOnly =
-    /\b(adults only|18\+|aged 18|over 18|not for children|no children|no minors)\b/i.test(text);
+    /\b(adults only|18\+|aged 18|over 18|not for children|no children|no minors)\b/i.test(
+      text,
+    );
   const regulatedText = text
     .replace(/\bnot financial advice\b/gi, "")
     .replace(/\bnot a medical\b/gi, "")
@@ -399,17 +422,24 @@ export function deriveAssuranceApplicability(contract: ProductContract): Assuran
     /\b(no payments|no checkout|no billing|free forever|not monetized|no subscriptions)\b/i.test(
       text,
     );
-  const aiNegated = /\b(no ai|without ai|not an ai|no artificial intelligence)\b/i.test(text);
+  const aiNegated =
+    /\b(no ai|without ai|not an ai|no artificial intelligence)\b/i.test(text);
   const headless =
     !userInterface &&
-    /\b(no user interface|no ui|headless only|machine-to-machine|api only)\b/i.test(text);
+    /\b(no user interface|no ui|headless only|machine-to-machine|api only)\b/i.test(
+      text,
+    );
   const operatorNamed =
-    /\b(data controller|data processor|operated by|we are the controller)\b/i.test(text);
+    /\b(data controller|data processor|operated by|we are the controller)\b/i.test(
+      text,
+    );
 
   const marketRationale =
     jurisdictions.length > 0
       ? `Recognized markets: ${jurisdictions.join(", ")}.${
-          worldwideClaim ? " A worldwide claim was also seen and is not treated as coverage." : ""
+          worldwideClaim
+            ? " A worldwide claim was also seen and is not treated as coverage."
+            : ""
         } Select only these markets' review duties. Do not assume any other jurisdiction.`
       : worldwideClaim
         ? "The contract claims broad or worldwide coverage, but no specific market was identified. Jurisdiction-specific duties stay unresolved."
@@ -635,15 +665,19 @@ export function deriveAssuranceApplicability(contract: ProductContract): Assuran
   });
 }
 
-export function assertAssuranceControlsPresent(applicability: AssuranceApplicability): void {
+export function assertAssuranceControlsPresent(
+  applicability: AssuranceApplicability,
+): void {
   const present = new Set(
-    CONTROL_FIELDS.map(([field]) => applicability[field].id).filter((id): id is string =>
-      Boolean(id),
+    CONTROL_FIELDS.map(([field]) => applicability[field].id).filter(
+      (id): id is string => Boolean(id),
     ),
   );
   const missing = ASSURANCE_CONTROL_IDS.filter((id) => !present.has(id));
   if (missing.length > 0) {
-    throw new Error(`Safeguard applicability dropped mandatory controls: ${missing.join(", ")}`);
+    throw new Error(
+      `Safeguard applicability dropped mandatory controls: ${missing.join(", ")}`,
+    );
   }
 }
 
@@ -651,9 +685,9 @@ function controlsByStatus(
   applicability: AssuranceApplicability,
   status: Decision["status"],
 ): string[] {
-  return CONTROL_FIELDS.filter(([field]) => applicability[field].status === status).map(
-    ([, label]) => label,
-  );
+  return CONTROL_FIELDS.filter(
+    ([field]) => applicability[field].status === status,
+  ).map(([, label]) => label);
 }
 
 export function assessReleaseAuthorization(input: {
@@ -680,7 +714,10 @@ export function assessReleaseAuthorization(input: {
 
   const unresolvedControls = controlsByStatus(applicability, "unresolved");
   const requiredControls = controlsByStatus(applicability, "required");
-  const notApplicableControls = controlsByStatus(applicability, "not_applicable");
+  const notApplicableControls = controlsByStatus(
+    applicability,
+    "not_applicable",
+  );
   const base = {
     policyVersion: applicability.policyVersion,
     unresolvedControls,
@@ -716,10 +753,13 @@ export function assessReleaseAuthorization(input: {
     evidence !== undefined &&
     evidence.policyVersion === applicability.policyVersion &&
     /^[a-f0-9]{64}$/i.test(evidence.artifactSha256) &&
-    evidence.artifactSha256.toLowerCase() === (input.artifactSha256 ?? "").toLowerCase() &&
+    evidence.artifactSha256.toLowerCase() ===
+      (input.artifactSha256 ?? "").toLowerCase() &&
     evidence.reviewer.trim().length > 0 &&
     evidence.reviewedAt.trim().length > 0 &&
-    requiredIds.every((id) => id.length > 0 && evidence.controlIds.includes(id));
+    requiredIds.every(
+      (id) => id.length > 0 && evidence.controlIds.includes(id),
+    );
 
   if (!evidenceCovers) {
     return {
@@ -738,7 +778,9 @@ export function assessReleaseAuthorization(input: {
   };
 }
 
-export function renderAssuranceRecord(applicability: AssuranceApplicability): string {
+export function renderAssuranceRecord(
+  applicability: AssuranceApplicability,
+): string {
   const release = assessReleaseAuthorization({ applicability });
   const markets =
     applicability.recognizedJurisdictions.length > 0

@@ -6,7 +6,10 @@ import {
   renderAssuranceRecord,
 } from "../assuranceApplicability.js";
 import { injectComplianceScaffolding } from "../../services/compliance-template.js";
-import { validateProductContract, type ProductContract } from "../productContract.js";
+import {
+  validateProductContract,
+  type ProductContract,
+} from "../productContract.js";
 import { createRequirementManifest } from "../requirementManifest.js";
 import type { ProductPlan } from "../productPlan.js";
 
@@ -120,13 +123,13 @@ describe("jurisdiction-specific safeguard applicability", () => {
     expect(applicability.recognizedJurisdictions).toEqual(["NZ"]);
     expect(applicability.deploymentMarkets.status).toBe("required");
     expect(applicability.privacyAndDataRights.status).toBe("required");
-    expect(applicability.privacyAndDataRights.obligations.map((item) => item.id)).toEqual([
-      "NZ-PRIVACY-ACT-2020",
-    ]);
+    expect(
+      applicability.privacyAndDataRights.obligations.map((item) => item.id),
+    ).toEqual(["NZ-PRIVACY-ACT-2020"]);
     expect(applicability.userAges.status).toBe("not_applicable");
-    expect(applicability.accessibility.obligations.map((item) => item.id)).toContain(
-      "WCAG-2.2-AA-REVIEW",
-    );
+    expect(
+      applicability.accessibility.obligations.map((item) => item.id),
+    ).toContain("WCAG-2.2-AA-REVIEW");
     const record = renderAssuranceRecord(applicability);
     expect(record).toContain("NZ-PRIVACY-ACT-2020");
     expect(record).not.toMatch(/\[x\]|certified|compliant/i);
@@ -136,7 +139,8 @@ describe("jurisdiction-specific safeguard applicability", () => {
   it("keeps California payments and privacy duties distinct from other US states", () => {
     const applicability = deriveAssuranceApplicability(
       contract({
-        originalPrompt: "Sell subscriptions to customers in California with Stripe checkout.",
+        originalPrompt:
+          "Sell subscriptions to customers in California with Stripe checkout.",
         productType: "ecommerce_product",
         productFamilies: ["frontend", "billing", "deployment"],
         monetizationRequirements: ["Monthly subscription"],
@@ -146,11 +150,14 @@ describe("jurisdiction-specific safeguard applicability", () => {
     );
 
     expect(applicability.recognizedJurisdictions).toEqual(["US", "US-CA"]);
-    expect(applicability.privacyAndDataRights.obligations.map((item) => item.id)).toEqual([
-      "US-PRIVACY-STATE-UNRESOLVED",
-      "US-CA-CPRA",
-    ]);
-    expect(applicability.paymentsAndConsumerRights.obligations.map((item) => item.id)).toEqual([
+    expect(
+      applicability.privacyAndDataRights.obligations.map((item) => item.id),
+    ).toEqual(["US-PRIVACY-STATE-UNRESOLVED", "US-CA-CPRA"]);
+    expect(
+      applicability.paymentsAndConsumerRights.obligations.map(
+        (item) => item.id,
+      ),
+    ).toEqual([
       "GEN1-PAYMENT-INTEGRITY",
       "CONSUMER-RIGHTS-US",
       "CONSUMER-RIGHTS-US-CA",
@@ -169,8 +176,12 @@ describe("jurisdiction-specific safeguard applicability", () => {
       }),
     );
 
-    expect(applicability.paymentsAndConsumerRights.status).toBe("not_applicable");
-    expect(applicability.aiTransparencyAndOversight.status).toBe("not_applicable");
+    expect(applicability.paymentsAndConsumerRights.status).toBe(
+      "not_applicable",
+    );
+    expect(applicability.aiTransparencyAndOversight.status).toBe(
+      "not_applicable",
+    );
     expect(applicability.privacyAndDataRights.status).toBe("not_applicable");
     expect(applicability.accessibility.status).toBe("not_applicable");
   });
@@ -178,7 +189,8 @@ describe("jurisdiction-specific safeguard applicability", () => {
   it("requires specialist review for clinical use and does not authorize release", () => {
     const applicability = deriveAssuranceApplicability(
       contract({
-        originalPrompt: "Build a clinical diagnosis assistant for patients in the United Kingdom.",
+        originalPrompt:
+          "Build a clinical diagnosis assistant for patients in the United Kingdom.",
         productFamilies: ["frontend", "ai", "deployment"],
         secondaryCapabilities: ["ai", "deployment"],
       }),
@@ -269,10 +281,16 @@ describe("jurisdiction-specific safeguard applicability", () => {
     injectComplianceScaffolding(files, applicability);
     expect(files["compliance/privacy-policy.md"]).toBe("Operator notice");
     expect(
-      assuranceRecordMismatch(files["compliance/APPFORGE_ASSURANCE.md"] ?? "", applicability),
+      assuranceRecordMismatch(
+        files["compliance/APPFORGE_ASSURANCE.md"] ?? "",
+        applicability,
+      ),
     ).toBeNull();
     expect(
-      assuranceRecordMismatch("This product is certified compliant worldwide.", applicability),
+      assuranceRecordMismatch(
+        "This product is certified compliant worldwide.",
+        applicability,
+      ),
     ).toMatch(/does not match/);
   });
 
@@ -308,8 +326,12 @@ describe("jurisdiction-specific safeguard applicability", () => {
       "REQ-001",
       "REQ-002",
     ]);
-    expect(changed.assuranceApplicability?.baselineSecurity.id).toBe("AF-CTL-SECURITY");
-    expect(changed.assuranceApplicability?.recognizedJurisdictions).toEqual(["AU"]);
+    expect(changed.assuranceApplicability?.baselineSecurity.id).toBe(
+      "AF-CTL-SECURITY",
+    );
+    expect(changed.assuranceApplicability?.recognizedJurisdictions).toEqual([
+      "AU",
+    ]);
     expect(changed.revision).toBeGreaterThan(initial.revision);
   });
 });
