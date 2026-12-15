@@ -13,6 +13,13 @@ vi.mock("../services/buildExecutionLease.js", () => ({
 vi.mock("../services/build-event-store.js", () => ({
   appendBuildEvent: mock.write,
 }));
+vi.mock("../services/llmProviderSpend.js", () => ({
+  dispatchCostedLlmAttempt: (
+    _options: unknown,
+    dispatch: () => Promise<Response>,
+  ) => dispatch(),
+}));
+import { invokeLLM } from "../_core/llm.js";
 import { recordProviderUsageForCurrentBuild } from "../services/buildProviderUsage.js";
 
 beforeEach(() => {
@@ -59,24 +66,29 @@ describe("per-build provider telemetry is evidence, not fabricated billing", () 
     );
   });
 
-  it("records failed HTTP provider attempts as unknown costs", () => {
-    const code = readFileSync(
-      resolve(process.cwd(), "src/_core/llm.ts"),
-      "utf8",
+  it("records failed HTTP provider attempts as unknown costs", async () => {
+    mock.lease = { projectId: 13, userId: 8, executionId: 2 };
+    vi.stubEnv("BUILT_IN_FORGE_API_KEY", "fixture-only");
+    vi.stubEnv("APPFORGE_LLM_RUNTIME_MAX_CENTS", "1");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("private detail", { status: 400 })),
     );
-    const path = code.slice(
-      code.indexOf(
-        "const errorText = await response.text();",
-        code.indexOf("export async function invokeLLM("),
-      ),
-      code.indexOf(
-        "const detail =",
-        code.indexOf("export async function invokeLLM("),
-      ),
+
+    await expect(
+      invokeLLM({ messages: [], preferredProviderId: "forge" }),
+    ).rejects.toThrow(/forge HTTP 400/);
+    expect(mock.write).toHaveBeenCalledOnce();
+    expect(mock.write).toHaveBeenCalledWith(
+      13,
+      "provider_usage",
+      expect.objectContaining({
+        provider: "forge",
+        succeeded: false,
+        costUsdCents: null,
+        costVerified: false,
+      }),
     );
-    expect(path).toContain("recordProviderUsageForCurrentBuild");
-    expect(path).toContain("succeeded: false");
-    expect(path).not.toContain("costUsdCents: 0");
   });
 
   it("records cost-unknown evidence for every retryable transport attempt", () => {
@@ -103,27 +115,39 @@ describe("per-build provider telemetry is evidence, not fabricated billing", () 
     expect(invoke).toContain("succeeded: false");
   });
 
-  it("preserves cost evidence when an in-flight provider request is aborted", () => {
-    const code = readFileSync(
-      resolve(process.cwd(), "src/_core/llm.ts"),
-      "utf8",
+  it("preserves cost evidence when an in-flight provider request is aborted", async () => {
+    mock.lease = { projectId: 13, userId: 8, executionId: 2 };
+    vi.stubEnv("BUILT_IN_FORGE_API_KEY", "fixture-only");
+    vi.stubEnv("APPFORGE_LLM_RUNTIME_MAX_CENTS", "1");
+    const abort = new AbortController();
+    const fetchMock = vi.fn(async () => {
+      abort.abort(new Error("private cancellation detail"));
+      throw abort.signal.reason;
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      invokeLLM({
+        messages: [],
+        preferredProviderId: "forge",
+        signal: abort.signal,
+      }),
+    ).rejects.toMatchObject({
+      name: "AbortError",
+      message: "The operation was aborted",
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(mock.write).toHaveBeenCalledOnce();
+    expect(mock.write).toHaveBeenCalledWith(
+      13,
+      "provider_usage",
+      expect.objectContaining({
+        provider: "forge",
+        succeeded: false,
+        costUsdCents: null,
+        costVerified: false,
+      }),
     );
-    const invoke = code.slice(code.indexOf("export async function invokeLLM("));
-    const abort = invoke.slice(
-      invoke.indexOf("if (\n        requestSignal.aborted ||"),
-    );
-    const end = abort.indexOf("const msg = err instanceof Error");
-    expect(end).toBeGreaterThan(0);
-    const abortedRequest = abort.slice(0, end);
-    expect(abortedRequest).toContain("Aborting a request does not prove");
-    expect(abortedRequest).toContain(
-      "LLM request exceeded its configured deadline",
-    );
-    expect(abortedRequest).toContain("recordProviderUsageForCurrentBuild({");
-    expect(abortedRequest).toContain("succeeded: false");
-    expect(
-      abortedRequest.indexOf("recordProviderUsageForCurrentBuild({"),
-    ).toBeLessThan(abortedRequest.indexOf("throw err;"));
   });
 
   it("records missing usage as unknown rather than zero-cost proof", async () => {
