@@ -8,7 +8,7 @@ import {
   updateProjectRequirementManifest,
   updateProjectStatus,
 } from "../db.js";
-import { invokeLLM } from "../_core/llm.js";
+import { invokeLLM, LlmProviderError, mustStopAgentRetries, type InvokeResult } from "../_core/llm.js";
 import {
   cleanupPipelineTraces,
   recordPipelineTraceEvent,
@@ -162,6 +162,7 @@ type StreamOpts = {
   modelOverride?: string;
   startProviderIndex?: number;
   preferredProviderId?: string;
+  onCompletion?: (result: InvokeResult) => void;
 };
 
 async function streamLLM(
@@ -187,6 +188,7 @@ async function streamLLM(
     preferredProviderId: normalized.preferredProviderId,
     signal: normalized.signal,
   });
+  normalized.onCompletion?.(result);
   let fullText = "";
   if (result.choices[0]?.message?.content) {
     fullText =

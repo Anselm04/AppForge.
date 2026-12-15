@@ -110,6 +110,7 @@ export type ToolCall = {
 };
 
 export type InvokeResult = {
+  providerId?: LlmProvider["id"];
   id: string;
   created: number;
   model: string;
@@ -498,6 +499,24 @@ class ProviderUsagePersistenceError extends Error {
   }
 }
 
+export class LlmProviderError extends Error {
+  constructor(
+    message: string,
+    readonly quotaExhausted = false,
+  ) {
+    super(message);
+    this.name = "LlmProviderError";
+  }
+}
+
+export function mustStopAgentRetries(error: unknown): boolean {
+  return (
+    error instanceof RetryUsageEvidenceError ||
+    error instanceof ProviderUsagePersistenceError ||
+    (error instanceof LlmProviderError && error.quotaExhausted)
+  );
+}
+
 // prettier-ignore
 export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   assertCustomerComputeLaunchCertified(false);
@@ -507,22 +526,30 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     throw new Error("A project-scoped spending reservation is required for live AI requests");
   }
   const configuredProviders = assertAnyLlmProviderConfigured();
-  const eligibleProviders =
-    process.env.NODE_ENV === "production"
-      ? selectRatedLlmProviders(
-          configuredProviders,
-          trustedRates(),
-          params.model ?? "",
-        )
-      : configuredProviders;
-  if (eligibleProviders.length === 0) {
-    throw new Error("No reviewed provider/model price is available for this request");
-  }
-  const providers = orderProviders(
-    eligibleProviders,
+  const explicitModel = params.model?.trim() || "";
+  const allowModelFallback = params.allowModelFallback === true;
+  const rates = process.env.NODE_ENV === "production" ? trustedRates() : null;
+  const orderedProviders = orderProviders(
+    configuredProviders,
     params.preferredProviderId,
     params.startProviderIndex,
   );
+  const isEligible = (provider: LlmProvider, model: string) =>
+    !rates || selectRatedLlmProviders([provider], rates, model).length > 0;
+  const routes = orderedProviders.flatMap((provider, index) => {
+    const defaultModel = provider.defaultModel || DEFAULT_CHAT_MODEL;
+    const model = !allowModelFallback || index === 0
+      ? explicitModel || defaultModel
+      : defaultModel;
+    if (isEligible(provider, model)) return [{ provider, model }];
+    if (allowModelFallback && model !== defaultModel && isEligible(provider, defaultModel)) {
+      return [{ provider, model: defaultModel }];
+    }
+    return [];
+  });
+  if (routes.length === 0) {
+    throw new Error("No reviewed provider/model price is available for this request");
+  }
 
   const {
     messages,
@@ -533,7 +560,6 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     output_schema,
     responseFormat,
     response_format,
-    model,
     thinking,
     reasoning,
     maxTokens,
@@ -583,21 +609,15 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     basePayload.response_format = normalizedResponseFormat;
   }
 
-  const explicitModel = (model && model.trim()) || "";
   const errors: string[] = [];
-  const freeFallbacks = new Set<LlmProvider>();
-  const attemptedModels = new Set<string>();
+  const attemptedGeminiModels = new Set<string>();
+  let quotaExhausted = false;
+  if (requestSignal.aborted) throw abortError();
 
-  for (let i = 0; i < providers.length; i++) {
-    const provider = providers[i];
-    const payload: Record<string, unknown> = {
-      ...basePayload,
-      model:
-        (freeFallbacks.has(provider) ? "" : explicitModel) ||
-        provider.defaultModel ||
-        DEFAULT_CHAT_MODEL,
-    };
-    attemptedModels.add(String(payload.model));
+  for (let i = 0; i < routes.length; i++) {
+    const { provider, model } = routes[i];
+    const payload = { ...basePayload, model } as Record<string, unknown>;
+    if (provider.id === "gemini") attemptedGeminiModels.add(model);
     const url = chatCompletionsUrl(provider.baseUrl);
     const requestStartedAt = Date.now();
     try {
@@ -605,6 +625,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
         url,
         {
           method: "POST",
+          redirect: "manual",
           headers: {
             "content-type": "application/json",
             authorization: `Bearer ${provider.apiKey}`,
@@ -676,6 +697,9 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
           console.warn(`LLM failover succeeded with provider=${provider.id}`);
         }
         const result = (await response.json()) as InvokeResult;
+        if (!result?.choices?.[0]?.message) {
+          throw new Error("Provider returned no completion message");
+        }
         recordModelUsage({
           provider: provider.id,
           model: result.model || String(payload.model),
@@ -738,10 +762,10 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
             firstChoice.finish_reason = "tool_calls";
           }
         }
-        return result;
+        return { ...result, providerId: provider.id };
       }
 
-      const errorText = await response.text();
+      await response.body?.cancel().catch(() => undefined);
       recordModelUsage({
         provider: provider.id,
         model: String(payload.model),
@@ -763,54 +787,35 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
           throw new ProviderUsagePersistenceError(meteringError);
         }
       }
-      const detail = `${provider.id} ${response.status} ${response.statusText} – ${errorText.slice(0, 400)}`;
+      const { status } = response;
+      const detail = `${provider.id} HTTP ${status}`;
       errors.push(detail);
-
-      // Each free model is selected at most once using the existing account.
-      // An explicit caller model stays binding; no keys or billing are added.
+      quotaExhausted ||= status === 429;
+      const transient = status === 408 || status === 429 || (status >= 500 && status <= 599);
+      const modelUnavailable = status === 404 && allowModelFallback;
       if (
-        (response.status === 408 ||
-          response.status === 429 ||
-          (response.status >= 500 && response.status <= 599)) &&
+        (transient || modelUnavailable) &&
         provider.id === "gemini" &&
-        (!explicitModel || params.allowModelFallback === true)
+        (!explicitModel || allowModelFallback)
       ) {
-        const fallback = [
-          "gemini-3.1-flash-lite",
-          "gemini-3.5-flash-lite",
-        ].find(
-          (model) =>
-            !attemptedModels.has(model) &&
-            (process.env.NODE_ENV !== "production" ||
-              trustedRates().some(
-                (rate) =>
-                  rate.provider === "gemini" &&
-                  rate.model === model &&
-                  Date.parse(rate.validUntil) > Date.now(),
-              )) &&
-            !providers.some(
-              (candidate) =>
-                candidate.id === "gemini" && candidate.defaultModel === model,
-            ),
+        const fallback = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"].find(
+          (candidate) => !attemptedGeminiModels.has(candidate) && isEligible(provider, candidate),
         );
-        if (fallback) {
-          const candidate = { ...provider, defaultModel: fallback };
-          freeFallbacks.add(candidate);
-          providers.splice(i + 1, 0, candidate);
-        }
+        if (fallback) routes.splice(i + 1, 0, { provider, model: fallback });
       }
 
-      if (
-        (response.status === 408 || shouldFailoverStatus(response.status)) &&
-        i < providers.length - 1
-      ) {
-        console.warn(
-          `LLM provider ${provider.id} failed (${response.status}); trying next`,
-        );
+      if (modelUnavailable && provider.id !== "gemini" && model !== provider.defaultModel &&
+          isEligible(provider, provider.defaultModel)) {
+        routes.splice(i + 1, 0, { provider, model: provider.defaultModel });
+      }
+
+      if (transient || modelUnavailable || shouldFailoverStatus(status)) {
+        if (i < routes.length - 1) {
+          console.warn(`LLM provider ${provider.id} failed (${status}); trying next`);
+        }
         continue;
       }
-
-      throw new Error(`LLM invoke failed: ${detail}`);
+      throw new LlmProviderError(`LLM invoke failed: ${detail}`);
     } catch (err) {
       // Never route an unaccounted retry to another provider: this is a
       // monetary integrity failure, not a recoverable network outage.
@@ -840,44 +845,38 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
             "LLM request exceeded its configured deadline; provider usage may still require reconciliation",
           );
         }
-        throw err;
+        throw abortError();
       }
-      const msg = err instanceof Error ? err.message : String(err);
-      if (!msg.startsWith("LLM invoke failed:")) {
-        if (currentBuildExecutionLease()) {
-          try {
-            const { recordProviderUsageForCurrentBuild } =
-              await import("../services/buildProviderUsage.js");
-            await recordProviderUsageForCurrentBuild({
-              provider: provider.id,
-              model: String(payload.model),
-              succeeded: false,
-            });
-          } catch (meteringError) {
-            throw new ProviderUsagePersistenceError(meteringError);
-          }
+      if (err instanceof LlmProviderError) throw err;
+      if (currentBuildExecutionLease()) {
+        try {
+          const { recordProviderUsageForCurrentBuild } =
+            await import("../services/buildProviderUsage.js");
+          await recordProviderUsageForCurrentBuild({
+            provider: provider.id,
+            model,
+            succeeded: false,
+          });
+        } catch (meteringError) {
+          throw new ProviderUsagePersistenceError(meteringError);
         }
-        recordModelUsage({
-          provider: provider.id,
-          model: String(payload.model),
-          durationMs: Date.now() - requestStartedAt,
-          ok: false,
-        });
       }
-      if (msg.startsWith("LLM invoke failed:")) throw err;
-      errors.push(`${provider.id} network: ${msg}`);
-      if (i < providers.length - 1) {
-        console.warn(`LLM provider ${provider.id} network error; trying next`);
-        continue;
+      recordModelUsage({
+        provider: provider.id,
+        model,
+        durationMs: Date.now() - requestStartedAt,
+        ok: false,
+      });
+      errors.push(`${provider.id} transport or response error`);
+      if (i < routes.length - 1) {
+        console.warn(`LLM provider ${provider.id} transport or response error; trying next`);
       }
-      throw new Error(
-        `LLM invoke failed after all providers: ${errors.join(" | ")}`,
-      );
     }
   }
 
-  throw new Error(
-    `LLM invoke failed after all providers: ${errors.join(" | ") || "unknown"}`,
+  throw new LlmProviderError(
+    `LLM invoke failed after all providers: ${errors.join(" | ")}`,
+    quotaExhausted,
   );
 }
 
@@ -896,40 +895,35 @@ export type ModelsResponse = {
 export async function listLLMModels(): Promise<ModelsResponse> {
   const providers = assertAnyLlmProviderConfigured();
   const errors: string[] = [];
+  const signal = llmDeadlineSignal();
 
-  for (let i = 0; i < providers.length; i++) {
-    const provider = providers[i];
-    const url = modelsUrl(provider.baseUrl);
+  for (const provider of providers) {
+    let response: Response;
     try {
-      const response = await fetchWithBackoff(url, {
+      response = await fetchWithBackoff(modelsUrl(provider.baseUrl), {
+        redirect: "manual",
+        signal,
         headers: {
           authorization: `Bearer ${provider.apiKey}`,
           ...(provider.headers ?? {}),
         },
       });
-      if (response.ok) {
-        return (await response.json()) as ModelsResponse;
-      }
-      const errorText = await response.text();
-      errors.push(
-        `${provider.id} ${response.status}: ${errorText.slice(0, 200)}`,
-      );
-      if (shouldFailoverStatus(response.status) && i < providers.length - 1) {
-        continue;
-      }
-      throw new Error(
-        `List LLM models failed: ${response.status} ${response.statusText} – ${errorText}`,
-      );
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.startsWith("List LLM models failed:")) throw err;
-      errors.push(`${provider.id}: ${msg}`);
-      if (i < providers.length - 1) continue;
-      throw new Error(`List LLM models failed: ${errors.join(" | ")}`);
+      if (response.ok) return (await response.json()) as ModelsResponse;
+    } catch {
+      if (signal.aborted)
+        throw new Error("List LLM models exceeded its deadline");
+      errors.push(`${provider.id} transport or response error`);
+      continue;
     }
+    await response.body?.cancel().catch(() => undefined);
+    const detail = `${provider.id} HTTP ${response.status}`;
+    if (!shouldFailoverStatus(response.status) && response.status !== 408) {
+      throw new Error(`List LLM models failed: ${detail}`);
+    }
+    errors.push(detail);
   }
 
-  throw new Error(`List LLM models failed: ${errors.join(" | ") || "unknown"}`);
+  throw new Error(`List LLM models failed: ${errors.join(" | ")}`);
 }
 
 /** Expose configured providers for diagnostics (ids only — no keys). */

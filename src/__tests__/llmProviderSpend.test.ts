@@ -13,6 +13,18 @@ vi.mock("../services/guardedProviderOperation.js", () => ({
   runReservedProviderOperation: state.operation,
 }));
 
+vi.mock("../services/buildExecutionLease.js", () => ({
+  currentBuildExecutionLease: () => ({
+    projectId: 1,
+    userId: 2,
+    executionId: 3,
+  }),
+}));
+vi.mock("../services/buildProviderUsage.js", () => ({
+  recordProviderUsageForCurrentBuild: vi.fn(),
+}));
+
+import { invokeLLM, mustStopAgentRetries } from "../_core/llm.js";
 import { dispatchCostedLlmAttempt } from "../services/llmProviderSpend.js";
 
 const originalCatalog = process.env.APPFORGE_PROVIDER_PRICE_CATALOG_JSON;
@@ -94,6 +106,12 @@ describe("real LLM attempt monetary reservations", () => {
     ).rejects.toThrow(/usage missing/);
   });
 
+  it("keeps invalid usage JSON and any echoed secret out of diagnostics", async () => {
+    await expect(dispatchCostedLlmAttempt(input(), async () =>
+      new Response("private-provider-secret", { status: 200 }),
+    )).rejects.toThrow(/^Provider usage response could not be decoded; charge remains reserved for reconciliation$/);
+  });
+
   it("keeps non-success HTTP attempts reserved for a separately authorised retry", async () => {
     const response = await dispatchCostedLlmAttempt(
       input(),
@@ -114,6 +132,50 @@ describe("real LLM attempt monetary reservations", () => {
       ),
     ).rejects.toThrow(/ceiling/);
     expect(state.operation).not.toHaveBeenCalled();
+  });
+
+  it("uses a distinct reservation for each eligible portable route", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("APPFORGE_LLM_RUNTIME_MAX_CENTS", "1");
+    vi.stubEnv("GROQ_API_KEY", "fixture-groq");
+    vi.stubEnv("DEEPSEEK_API_KEY", "fixture-unpriced");
+    vi.stubEnv("BUILT_IN_FORGE_API_KEY", "fixture-forge");
+    vi.stubEnv("LLM_MODEL_DEFAULT", "fixture-forge-model");
+    vi.stubEnv("APPFORGE_PROVIDER_PRICE_CATALOG_JSON", JSON.stringify([
+      { ...rate, provider: "groq", model: "fixture-groq-model" },
+      { ...rate, provider: "forge", model: "fixture-forge-model" },
+    ]));
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response("quota", { status: 429, headers: { "retry-after": "60" } }))
+      .mockResolvedValueOnce(Response.json({
+        choices: [{ message: { content: "done" } }],
+        usage: { prompt_tokens: 5, completion_tokens: 1 },
+      }));
+    vi.stubGlobal("fetch", fetchMock);
+    const input = {
+      model: "fixture-groq-model",
+      allowModelFallback: true,
+      preferredProviderId: "groq",
+      messages: [{ role: "user" as const, content: "Continue" }],
+    };
+    await expect(invokeLLM(input)).resolves.toMatchObject({ providerId: "forge" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const attempts = state.operation.mock.calls.map(([options]) => options as {
+      operationId: string;
+      envelope: { attempts: Array<{ provider: string; model: string }> };
+    });
+    expect(attempts.map(({ envelope }) => envelope.attempts[0])).toMatchObject([
+      { provider: "groq", model: "fixture-groq-model" },
+      { provider: "forge", model: "fixture-forge-model" },
+    ]);
+    expect(attempts[0].operationId).not.toBe(attempts[1].operationId);
+
+    state.operation.mockClear().mockRejectedValueOnce(new Error("Ledger unavailable"));
+    fetchMock.mockClear();
+    const error = await invokeLLM(input).catch((failure: unknown) => failure);
+    expect(mustStopAgentRetries(error)).toBe(true);
+    expect(state.operation).toHaveBeenCalledOnce();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("ensures the build LLM transport routes guarded requests through the reserved dispatcher", () => {

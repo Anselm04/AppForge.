@@ -351,6 +351,29 @@
       await updateProjectStatus(projectId, "paused", "missing_ai_keys");
       return;
     }
+    if (err instanceof LlmProviderError && err.quotaExhausted) {
+      if (coordinationRecord) {
+        for (const [taskId, state] of Object.entries(coordinationRecord.taskStates)) {
+          if (state.status === "running" || state.status === "retrying") {
+            coordinationRecord = updateTaskCoordinationState(coordinationRecord, taskId, {
+              status: "paused",
+              lastError: "Provider capacity exhausted",
+            });
+          }
+        }
+        await recordCoordinationEvent({
+          agent: "System",
+          type: "pause",
+          detail: "Provider capacity exhausted. Coordination state was saved for resume.",
+        });
+      }
+      await updateProjectStatus(projectId, "paused", "retry_after_error");
+      write("pause", {
+        reason: "retry_after_error",
+        message: "Provider capacity exhausted. Progress is saved. Use retry to continue.",
+      });
+      return;
+    }
     const message = err instanceof Error ? err.message : "Unknown error";
     // Preserve transient failures for an explicit retry; reconnect only replays events.
     if (isNeverGiveUpEnabled() && !signal?.aborted) {

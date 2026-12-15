@@ -5,6 +5,7 @@ vi.mock("../_core/env.js", () => ({
 }));
 
 import { invokeLLM, listLLMModels } from "../_core/llm.js";
+import { modelForAgent } from "../lib/llmModels.js";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -177,7 +178,7 @@ describe("LLM invokeLLM", () => {
 
     await expect(
       invokeLLM({ messages: [{ role: "user", content: "hi" }] }),
-    ).rejects.toThrow(/429 Too Many Requests/);
+    ).rejects.toThrow(/forge HTTP 429/);
   }, 20_000);
 
   it("does not repeat permanent failures or retry before a long cooldown", async () => {
@@ -393,6 +394,112 @@ describe("LLM invokeLLM", () => {
       ]);
     },
   );
+
+  it("uses the selected provider default when an agent has no operator model override", async () => {
+    vi.stubEnv("LLM_MODEL_CODER", undefined);
+    vi.stubEnv("LLM_MODEL_DEFAULT", undefined);
+    process.env.GROQ_API_KEY = "fixture-groq";
+    const fetchMock = vi.fn(async (_url, init) =>
+      Response.json({
+        model: JSON.parse(init.body).model,
+        choices: [{ message: { content: "done" } }],
+      }),
+    );
+    global.fetch = fetchMock;
+    const result = await invokeLLM({
+      model: modelForAgent("coder"),
+      messages: [],
+    });
+    expect(result).toMatchObject({
+      providerId: "groq",
+      model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("uses a fallback provider's own default only for portable model selections", async () => {
+    process.env.GROQ_API_KEY = "primary-key";
+    const calls: Array<{ url: string; model: string; authorization: string }> =
+      [];
+    global.fetch = vi.fn(async (url, init) => {
+      calls.push({
+        url: String(url),
+        model: JSON.parse(init.body).model,
+        authorization: init.headers.authorization,
+      });
+      return calls.length === 1
+        ? new Response("primary-key", { status: 401 })
+        : Response.json({
+            model: calls[1].model,
+            choices: [{ message: { content: "ok" } }],
+          });
+    });
+    const input = {
+      model: "groq-specific",
+      messages: [{ role: "user" as const, content: "Build" }],
+    };
+    const result = await invokeLLM({ ...input, allowModelFallback: true });
+    expect(calls).toEqual([
+      {
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        model: "groq-specific",
+        authorization: "Bearer primary-key",
+      },
+      {
+        url: "https://forge.manus.im/v1/chat/completions",
+        model: "gpt-4o-mini",
+        authorization: "Bearer test-api-key",
+      },
+    ]);
+    expect(result.providerId).toBe("forge");
+    calls.length = 0;
+    await invokeLLM(input);
+    expect(calls[1].model).toBe("groq-specific");
+  });
+
+  it("returns a safe quota error when all eligible routes are exhausted", async () => {
+    global.fetch = vi.fn(
+      async () =>
+        new Response("credential and native transcript", {
+          status: 429,
+          statusText: "private detail",
+          headers: { "retry-after": "60" },
+        }),
+    );
+    const error = await invokeLLM({ messages: [] }).catch(
+      (failure: unknown) => failure,
+    );
+    expect(error).toMatchObject({
+      quotaExhausted: true,
+      message: "LLM invoke failed after all providers: forge HTTP 429",
+    });
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects provider redirects without forwarding credentials or exposing error contents", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response("Bearer test-api-key", {
+          status: 307,
+          headers: { location: "https://example.com/" },
+        }),
+    );
+    global.fetch = fetchMock;
+    await expect(invokeLLM({ messages: [] })).rejects.toThrow(
+      /^LLM invoke failed: forge HTTP 307$/,
+    );
+    await expect(listLLMModels()).rejects.toThrow(
+      /^List LLM models failed: forge HTTP 307$/,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const call of fetchMock.mock.calls as unknown as [
+      string,
+      RequestInit,
+    ][]) {
+      expect(call[1].redirect).toBe("manual");
+      expect(call[0]).toMatch(/^https:\/\/forge\.manus\.im\//);
+    }
+  });
 
   it("should apply tool choice 'required' only when single tool present", async () => {
     global.fetch = vi.fn().mockResolvedValue({

@@ -230,6 +230,7 @@
             });
 
             let fileContent = "";
+            let completion: InvokeResult | undefined;
             try {
               await streamLLM(
                 [
@@ -257,6 +258,7 @@
                   modelOverride: coderModel,
                   startProviderIndex: attemptProviderIndex,
                   preferredProviderId: attemptProvider.id,
+                  onCompletion: (result) => { completion = result; },
                 },
               );
 
@@ -305,8 +307,8 @@
                 agent: task.agent,
                 type: "output",
                 taskId: task.id,
-                provider: attemptProvider.id,
-                model: coderModel || attemptProvider.defaultModel,
+                provider: completion?.providerId,
+                model: completion?.model,
                 detail:
                   `Task completed with owned files: ${outputFiles.join(", ")}`,
               });
@@ -342,6 +344,7 @@
               taskSucceeded = true;
               break;
             } catch (taskError) {
+              if (signal?.aborted || mustStopAgentRetries(taskError)) throw taskError;
               taskLastError =
                 taskError instanceof Error
                   ? taskError.message
@@ -367,8 +370,8 @@
                 agent: task.agent,
                 type: taskAttempt < 3 ? "retry" : "failure",
                 taskId: task.id,
-                provider: attemptProvider.id,
-                model: coderModel || attemptProvider.defaultModel,
+                provider: completion?.providerId,
+                model: completion?.model,
                 detail: taskLastError,
               });
               emit("Coder", "coordination_status", {
