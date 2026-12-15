@@ -14,6 +14,8 @@ import {
   recordPipelineTraceEvent,
 } from "../lib/operationsObservability.js";
 import { injectComplianceScaffolding } from "../services/compliance-template.js";
+import { applyRuntimeBehaviorNotice } from "../lib/runtimeBehaviorNotice.js";
+import { applyVulnerabilityNotice } from "../lib/vulnerabilityNotification.js";
 import {
   parseGeneratedFiles,
   ensureEssentialFiles,

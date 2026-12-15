@@ -53,4 +53,11 @@ export type ResearchRecord = {
   decisions: ResearchDecision[];
   briefMarkdown: string;
   searchedAt: string;
+  /** Advisory facts recorded during research. Absent on older records. */
+  vulnerabilityFacts?: {
+    ecosystem: "npm" | "PyPI" | "crates.io" | "Pub";
+    name: string;
+    version: string;
+    advisoryIds: string[];
+  }[];
 };

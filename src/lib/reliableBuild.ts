@@ -14,6 +14,7 @@
 
 import { getStackAdapter, type StackAdapter } from "./stackAdapters.js";
 import { repairNativeNodeImports } from "./nativeNodeImports.js";
+import { applyStackNativeSafeguards } from "./stackNativeSafeguards.js";
 
 /** Stacks that get full sandbox validation and this reliability pass. */
 export const GOLDEN_STACKS = [
@@ -515,6 +516,7 @@ export function hardenGeneratedProject(
 
   if (!files["README.md"]) files["README.md"] = stackReadme(adapter);
   if (!files[".gitignore"]) files[".gitignore"] = stackGitignore(adapter);
+  applyStackNativeSafeguards(files, adapter.id);
 
   return files;
 }

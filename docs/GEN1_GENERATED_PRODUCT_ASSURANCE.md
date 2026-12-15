@@ -57,7 +57,15 @@ Batch completed in source, not as an independent qualification. Resume from this
 - The safeguard review file is regenerated on the final artifact and must match the current decision during validation. A mismatched or stale record fails closed before release evidence can be reused.
 - `assessReleaseAuthorization` stays `not_authorized` until every required control has independent evidence bound to the same artifact digest and policy version. The pipeline does not invent that evidence. Production qualification remains separate.
 - Focused verification: `src/lib/__tests__/assuranceApplicability.test.ts` and `src/lib/__tests__/requirementManifest.test.ts`.
-- Still open inside AF-SA-02, AF-SA-03 and AF-SA-06 through AF-SA-08: stack-native control behavior beyond this applicability record, customer-specific notice wording tied to verified runtime facts, vulnerability notification, and load qualification. Do not treat this checkpoint as legal certification or production qualification.
+- Still open inside AF-SA-06 through AF-SA-08 after the safeguard batch: shared-component notification beyond recorded advisories, and load qualification. Do not treat this checkpoint as legal certification or production qualification.
+
+### Engineering checkpoint — stack safeguards, runtime notices, vulnerability notices
+
+- `src/lib/stackNativeSafeguards.ts` inserts the existing Express helmet/rate-limit/body-limit and FastAPI slowapi/header controls only when that generated service already uses the matching stack. It does not add authentication or rewrite qualified scaffolds.
+- `src/lib/runtimeBehaviorNotice.ts` writes `compliance/RUNTIME_BEHAVIOR.md` from behaviors found in the saved source and compares them with the applicability record. It does not replace the operator's own policy.
+- `src/lib/vulnerabilityNotification.ts` records pinned advisory matches and unpinned reviews. The notice states that production was not modified. Research facts are stored on the existing research record and applied to the final artifact.
+- Focused verification: `src/lib/__tests__/stackSafeguardsAndNotices.test.ts`.
+- Load and independent production qualification remain separate.
 
 ### Completion evidence
 
