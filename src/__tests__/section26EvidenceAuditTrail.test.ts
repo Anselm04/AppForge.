@@ -139,6 +139,23 @@ describe("Section 26 evidence and audit trail", () => {
     );
   });
 
+  it("records shared component inventory without changing production or charging the customer", () => {
+    const pipeline = source("src/agents/.pipeline_parts/part4.txt");
+    const impact = source("src/lib/componentImpact.ts");
+
+    expect(pipeline).toContain("componentInventoryEvidence({");
+    expect(pipeline).toContain('kind: "component_inventory"');
+    expect(pipeline).toContain(
+      "advisories: vulnerabilityRow?.researchRecord?.vulnerabilityFacts ?? []",
+    );
+    expect(pipeline).toContain("productionChange: notice.productionChange");
+    expect(pipeline).toContain("customerCost: notice.customerCost");
+    expect(pipeline).not.toContain("verifiedFixes:");
+    expect(impact).toContain('productionChange: "none"');
+    expect(impact).toContain('customerCost: "none"');
+    expect(impact).toContain("This notice does not apply it.");
+  });
+
   it("persists unresolved risks and certification status", () => {
     const db = source("src/db.ts");
     const worker = source("src/services/build-worker.ts");

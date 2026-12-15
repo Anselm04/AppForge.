@@ -75,6 +75,32 @@ Batch completed in source, not as an independent qualification. Resume from this
 - Focused verification: `src/lib/__tests__/componentImpact.test.ts`.
 - Load qualification and independent production qualification remain separate.
 
+### Engineering freeze — Generation 1.0 source scope
+
+Frozen at `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` plus the inventory-evidence contract on this change. This freezes further Generation 1.0 feature engineering. It is not legal certification, capacity qualification, or production acceptance.
+
+Reconciled against source, not reopened:
+
+- AF-SA-01–08 refinements are implemented through `src/lib/assuranceApplicability.ts`, `src/lib/requirementManifest.ts`, `src/services/compliance-template.ts`, `src/lib/stackNativeSafeguards.ts`, `src/lib/runtimeBehaviorNotice.ts`, `src/lib/vulnerabilityNotification.ts`, `src/lib/componentImpact.ts`, `src/agents/buildValidator.ts`, and `src/agents/.pipeline_parts/part3.txt` / `part4.txt`.
+- Final pipeline injects the safeguard record and runtime notice, applies only recorded vulnerability facts, revalidates the exact artifact, and stores `component_inventory` evidence. Notices do not edit production or create a charge. A fix is proposed only when separate verified-fix evidence is supplied; the pipeline does not invent that evidence.
+- Customer evidence remains visible on the project evidence view. Ordinary customer signup does not require phone verification. Shared hosting credentials are not used for customer deployment. Autonomous Fly recovery stays disconnected unless both owner flags and a token are set.
+- Open Dependabot security alerts on this revision: none. Open version-bump pull requests were not merged. They are not defect fixes.
+- GitHub CI on `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` was green for lint, typecheck, tests, product-factory validation, production build, security, CodeQL, npm audit, and release gate. The external Vercel status was still pending and is not treated as a source pass or fail.
+
+### External exceptions — not AppForge source work
+
+Recorded separately for TrillionAI-TestLab. Do not loop these inside AppForge engineering:
+
+- Independent mathematical verification.
+- Multi-tenant capacity qualification and any million-customer or scale claim.
+- Full production qualification, including live email, payments, store submission, assistive-technology review, legal review, and AF-001–AF-019 execution.
+- GitHub `main` ruleset administration (the connected app cannot change it).
+- Owner-locked issue #439 (existing-repository modernisation). Do not start it.
+- Sentry SDK major migration, issue #247. Current audit is green; do not block this freeze on that migration.
+- No paid infrastructure, Identity integration, or production deployment. The security repository name remains TrillionOS-Security.
+
+Handover: `docs/GEN1_TESTLAB_QUALIFICATION_HANDOVER.md`.
+
 ### Completion evidence
 
 For every applicable control record stable requirement ID, authoritative policy source/version, applicability decision, component/source revision, exact artifact digest, target environment, test/proof evidence, independent reviewer, unresolved risks and release decision. Record unknown, failed and not executed separately. No aggregate score can override an unresolved mandatory control. Reopen affected evidence after material changes. Review current laws with qualified counsel where necessary; software alone cannot satisfy every operator obligation.
