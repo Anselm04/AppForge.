@@ -15,16 +15,16 @@ This document records **implemented behavior**, **local simulation evidence**, a
 
 ## Eight requirements — acceptance evidence
 
-| Requirement | Implementation/evidence | Verification |
-| --- | --- | --- |
-| 1. Real-time customer journey | `livingWorkflowCustomerJourney.test.ts` drives the production SSE parser with explicitly mocked local agent events | **Simulated**; no funded generation |
-| 2. Smooth truthful arrows | `LiveSpecialistFlow.tsx` connects actual IDs; active handoffs pulse; reduced-motion fallback is present | **Source-verified**, visual-device QA outstanding |
-| 3. Full engineering journey | Planning/build stages and `productPlan.tasks` appear as actual stage/task cards, including parallel dependencies | **Source-verified**, product-specific plan coverage varies |
-| 4. Live preview | Existing authenticated preview displays validated generated artifacts and supports refresh | **Component tested**, true provider previews unverified |
-| 5. Inspectable boxes | Task ID, agent, module, status, attempts, dependencies and generated filenames are inspectable | **Source-verified** |
-| 6. Voice instructions | `BuildPromptComposer.tsx` uses supported browser recognition and requires the customer to submit the edited/transcribed text explicitly | **Component tested**, browser microphone hardware QA outstanding |
-| 7. Light responsive design | Calm light theme, keyboard-scrollable/touch-scrollable layered canvas and compact layout control | **Source-verified**, device screenshot review outstanding |
-| 8. Recovery | Duplicate-event handling, task milestone retention and persisted completed-build replay | **Mocked SSE and contract tests**, live DB recovery drill outstanding |
+| Requirement                   | Implementation/evidence                                                                                                                 | Verification                                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 1. Real-time customer journey | `livingWorkflowCustomerJourney.test.ts` drives the production SSE parser with explicitly mocked local agent events                      | **Simulated**; no funded generation                                                             |
+| 2. Smooth truthful arrows     | `LiveSpecialistFlow.tsx` connects actual IDs; active handoffs pulse; reduced-motion fallback is present                                 | **Source-verified**, visual-device QA outstanding                                               |
+| 3. Full engineering journey   | Planning/build stages and `productPlan.tasks` appear as actual stage/task cards, including parallel dependencies                        | **Source-verified**, product-specific plan coverage varies                                      |
+| 4. Live preview               | Existing authenticated preview displays validated generated artifacts and supports refresh                                              | **Component tested**, true provider previews unverified                                         |
+| 5. Inspectable boxes          | Task ID, agent, module, status, attempts, dependencies and generated filenames are inspectable                                          | **Source-verified**                                                                             |
+| 6. Voice instructions         | `BuildPromptComposer.tsx` uses supported browser recognition and requires the customer to submit the edited/transcribed text explicitly | **Component tested**, browser microphone hardware QA outstanding                                |
+| 7. Light responsive design    | Calm light theme, keyboard-scrollable/touch-scrollable layered canvas and compact layout control                                        | **Source-verified**, device screenshot review outstanding                                       |
+| 8. Recovery                   | Duplicate-event handling, task milestone retention and persisted completed-build replay                                                 | **Loopback HTTP and disposable PostgreSQL verified**; live customer recovery remains unverified |
 
 ## Security and commercial invariants
 
@@ -39,7 +39,7 @@ This document records **implemented behavior**, **local simulation evidence**, a
 
 1. Execute real provider generation when a funded key is explicitly supplied, inspect event-to-graph correspondence and validate artifact output.
 2. Perform real browser/mobile visual QA for arrow geometry, keyboard/touch navigation, reduced motion, contrast and Safari microphone permissions.
-3. Exercise a real local database disconnect/reconnect and completed-session replay with a genuine persisted build.
+3. Exercise production completed-session replay on an authorized customer-safe fixture. The local regression covers stored milestones, database disconnect/reconnect and ten concurrent owner reopens, while confirming an unrelated account receives no history.
 4. Verify live generated-product preview, modifications, export and customer-owned deployment against a real artifact before claiming the end-to-end product factory is production ready.
 
 These limitations are **test evidence gaps**, not synthetic success states or blanket restrictions placed on AppForge.
