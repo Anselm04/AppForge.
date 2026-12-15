@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: read
+  checks: read
 
 concurrency:
   group: fly-production-runtime
@@ -80,6 +81,7 @@ jobs:
           }
           require_workflow_success "ci.yml" "CI Pipeline"
           require_workflow_success "security.yml" "Security Scanning"
+          bash scripts/verify-supabase-release-check.sh "$RELEASE_SHA"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
@@ -233,6 +235,11 @@ jobs:
             echo "Main advanced to $MAIN_SHA; refusing stale deploy $RELEASE_SHA."
             exit 1
           }
+
+      - name: Reconfirm exact-SHA Supabase Preview evidence before deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/verify-supabase-release-check.sh "$RELEASE_SHA"
 
       - name: Deploy to Fly.io
         timeout-minutes: 20

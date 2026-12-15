@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 jobs:
   deploy-vercel-manual:
@@ -24,6 +25,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Require exact-SHA Supabase Preview evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/verify-supabase-release-check.sh "$GITHUB_SHA"
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -42,6 +48,11 @@ jobs:
 
       - name: Build project
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Reconfirm exact-SHA Supabase Preview evidence before deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/verify-supabase-release-check.sh "$GITHUB_SHA"
 
       - name: Deploy to Vercel production
         run: vercel deploy --prod --prebuilt --token=${{ secrets.VERCEL_TOKEN }}
