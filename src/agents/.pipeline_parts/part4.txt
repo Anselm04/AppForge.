@@ -220,6 +220,40 @@
         requirementManifestRevision: requirementManifest.revision,
       },
     });
+    const componentInventory = componentInventoryEvidence({
+      artifactSha256: finalizedSnapshot.integrity.sha256,
+      files: generatedFiles,
+    });
+    const componentNotices = componentImpactNotices({
+      records: [
+        {
+          projectId,
+          artifactSha256: componentInventory.artifactSha256,
+          components: componentInventory.components,
+        },
+      ],
+      advisories: vulnerabilityRow?.researchRecord?.vulnerabilityFacts ?? [],
+    });
+    await recordProjectEvidence({
+      projectId,
+      kind: "component_inventory",
+      attempt: outerAttempt,
+      artifactVersion: nextVersion,
+      payload: {
+        artifactSha256: componentInventory.artifactSha256,
+        components: componentInventory.components,
+        notices: componentNotices.map((notice) => ({
+          advisoryIds: notice.advisoryIds,
+          name: notice.name,
+          version: notice.version,
+          confirmed: notice.confirmed,
+          productionChange: notice.productionChange,
+          customerCost: notice.customerCost,
+          proposal: notice.proposal,
+          text: notice.text,
+        })),
+      },
+    });
     const finalStackAdapter = getStackAdapter(techStack);
     await updateProjectBuildStage(
       projectId,

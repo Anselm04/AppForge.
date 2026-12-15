@@ -16,6 +16,7 @@ import {
 import { injectComplianceScaffolding } from "../services/compliance-template.js";
 import { applyRuntimeBehaviorNotice } from "../lib/runtimeBehaviorNotice.js";
 import { applyVulnerabilityNotice } from "../lib/vulnerabilityNotification.js";
+import { componentImpactNotices, componentInventoryEvidence } from "../lib/componentImpact.js";
 import {
   parseGeneratedFiles,
   ensureEssentialFiles,
