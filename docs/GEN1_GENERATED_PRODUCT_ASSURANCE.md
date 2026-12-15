@@ -57,7 +57,7 @@ Batch completed in source, not as an independent qualification. Resume from this
 - The safeguard review file is regenerated on the final artifact and must match the current decision during validation. A mismatched or stale record fails closed before release evidence can be reused.
 - `assessReleaseAuthorization` stays `not_authorized` until every required control has independent evidence bound to the same artifact digest and policy version. The pipeline does not invent that evidence. Production qualification remains separate.
 - Focused verification: `src/lib/__tests__/assuranceApplicability.test.ts` and `src/lib/__tests__/requirementManifest.test.ts`.
-- Still open inside AF-SA-06 through AF-SA-08 after the safeguard batch: shared-component notification beyond recorded advisories, and load qualification. Do not treat this checkpoint as legal certification or production qualification.
+- Still open after the component-inventory batch: load qualification under AF-SA-08. Shared-component notification is recorded in the checkpoint below. Do not treat this checkpoint as legal certification or production qualification.
 
 ### Engineering checkpoint — stack safeguards, runtime notices, vulnerability notices
 
@@ -66,6 +66,14 @@ Batch completed in source, not as an independent qualification. Resume from this
 - `src/lib/vulnerabilityNotification.ts` records pinned advisory matches and unpinned reviews. The notice states that production was not modified. Research facts are stored on the existing research record and applied to the final artifact.
 - Focused verification: `src/lib/__tests__/stackSafeguardsAndNotices.test.ts`.
 - Load and independent production qualification remain separate.
+
+### Engineering checkpoint — shared component inventory
+
+- `src/lib/componentImpact.ts` records pinned and unpinned manifest components for an artifact. The inventory stores the artifact digest and component identity only. It does not store customer email or file contents.
+- The same module matches one advisory to every affected artifact and writes a per-project notice. A notice names only that project. A version change is proposed only when a separate verified fix and its evidence are supplied, and the notice does not apply the change or create a charge.
+- The final pipeline records this inventory and any notices already known from the project's research facts as `component_inventory` evidence.
+- Focused verification: `src/lib/__tests__/componentImpact.test.ts`.
+- Load qualification and independent production qualification remain separate.
 
 ### Completion evidence
 
