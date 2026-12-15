@@ -1,3 +1,4 @@
+import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "../requirementManifest.js";
 import { describe, expect, it, vi } from "vitest";
 import {
   assertProductComplete,
@@ -330,6 +331,32 @@ describe("placeholder and incomplete-product protection", () => {
       }),
     ).rejects.toThrow(/Deployment completeness gate failed/);
   });
+  it("rejects stale validation before contacting customer hosting", async () => {
+    const c = contract();
+    const files = completeFiles(c);
+    const fetch = vi.spyOn(globalThis, "fetch");
+    await expect(
+      deployProject({
+        destination: "vercel",
+        projectName: "customer-product",
+        files,
+        techStack: c.selectedTechnologyStack,
+        productContract: c,
+        vercelAuthorization: { token: "fixture-token" },
+        validationResult: {
+          passed: true,
+          stage: "isolated_runtime",
+          sourceBinding: {
+            sha256: "0".repeat(64),
+            policyVersion: GENERATED_PRODUCT_ASSURANCE_POLICY,
+            techStack: c.selectedTechnologyStack,
+          },
+        },
+      }),
+    ).rejects.toThrow(/exact source and stack/);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("never uses platform hosting credentials for customer deployment", async () => {
     vi.stubEnv("FLY_API_TOKEN", "platform-fly-token");
     vi.stubEnv("VERCEL_TOKEN", "platform-vercel-token");

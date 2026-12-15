@@ -211,7 +211,10 @@ export async function deployValidatedProject(opts: {
   // source-only or failed validation, irrespective of its caller.
   const { assessFactoryExecution } =
     await import("../lib/factoryExecutionGate.js");
-  const execution = assessFactoryExecution(opts.validationResult);
+  const execution = assessFactoryExecution(opts.validationResult, {
+    files: opts.files,
+    techStack: stackAdapter.id,
+  });
   if (!execution.verified) {
     throw new Error(
       "Verified native execution is required before production deployment: " +

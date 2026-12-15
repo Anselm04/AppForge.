@@ -63,9 +63,10 @@ router.get("/:projectId", async (req: Request, res: Response) => {
     try {
       const artifact = await getCurrentArtifact(projectId);
       if (artifact) {
-        executionVerified = assessFactoryExecution(
-          artifact.validationResult,
-        ).verified;
+        executionVerified = assessFactoryExecution(artifact.validationResult, {
+          files: artifact.files,
+          techStack: project.techStack ?? "",
+        }).verified;
         verificationSnapshotId = artifact.snapshotId;
         verificationArtifactSha256 = artifact.integrity.sha256;
       }
@@ -297,7 +298,11 @@ router.post("/deploy", async (req: Request, res: Response) => {
     // project deployment, customer verification and worker certification.
     const { assessFactoryExecution } =
       await import("../lib/factoryExecutionGate.js");
-    const execution = assessFactoryExecution(current.validationResult);
+    const files = current.files as Record<string, string>;
+    const execution = assessFactoryExecution(current.validationResult, {
+      files,
+      techStack,
+    });
     if (!execution.verified) {
       res.status(412).json({
         error: "execution_verification_required",
@@ -307,7 +312,6 @@ router.post("/deploy", async (req: Request, res: Response) => {
       return;
     }
 
-    const files = current.files as Record<string, string>;
     const { url: deployUrl } = await deployProject({
       destination: "vercel",
       projectName: project.title || "appforge-app",
@@ -316,6 +320,7 @@ router.post("/deploy", async (req: Request, res: Response) => {
       techStack,
       productContract,
       productPlan: project.productPlan ?? undefined,
+      validationResult: current.validationResult,
     });
 
     watchProject(projectId, req.user.id, deployUrl);

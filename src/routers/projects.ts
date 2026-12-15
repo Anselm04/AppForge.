@@ -892,9 +892,20 @@ export const projectsRouter = router({
       // Generated source may be downloaded independently, but an executable
       // preview/deployment requires proof from the same factory gate used by
       // worker certification and the customer Engineering Verification Record.
+      const productionDestination =
+        input.destination === "vercel" ||
+        input.destination === "netlify" ||
+        input.destination === "fly" ||
+        input.destination === "github-pages";
+
       const { assessFactoryExecution, isExecutionReadyForDeployment } =
         await import("../lib/factoryExecutionGate.js");
-      const execution = assessFactoryExecution(artifact.validationResult);
+      const execution = assessFactoryExecution(
+        artifact.validationResult,
+        productionDestination
+          ? { files, techStack: stackAdapter.id }
+          : undefined,
+      );
       if (
         !isExecutionReadyForDeployment(stackAdapter.generationMode, execution)
       ) {
@@ -907,13 +918,7 @@ export const projectsRouter = router({
         });
       }
 
-      const productionDestination =
-        input.destination === "vercel" ||
-        input.destination === "netlify" ||
-        input.destination === "fly" ||
-        input.destination === "github-pages";
-
-      let requirementManifest = project.requirementManifest ?? null;
+      let requirementManifest = artifact.requirementManifest;
       if (productionDestination) {
         const { assertMustHaveRequirementsResolved } =
           await import("../lib/requirementManifest.js");
@@ -944,6 +949,7 @@ export const projectsRouter = router({
           techStack: stackAdapter.id,
           productContract,
           productPlan: project.productPlan ?? undefined,
+          validationResult: artifact.validationResult,
           vercelAuthorization:
             input.destination === "vercel"
               ? input.vercelAuthorization

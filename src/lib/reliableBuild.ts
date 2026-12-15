@@ -14,6 +14,7 @@
 
 import { getStackAdapter, type StackAdapter } from "./stackAdapters.js";
 import { repairNativeNodeImports } from "./nativeNodeImports.js";
+import { applyStackNativeSafeguards } from "./stackNativeSafeguards.js";
 
 /** Stacks that get full sandbox validation and this reliability pass. */
 export const GOLDEN_STACKS = [
@@ -71,19 +72,6 @@ export function appliesGoldenWebLimits(techStack: string): boolean {
   );
 }
 
-/**
- * The compliance boilerplate is TypeScript for Node servers. It is only added
- * to Node service stacks, never to Python, Flutter, extension, static or
- * bundler front-end projects.
- */
-export function complianceScaffoldingAllowed(techStack: string): boolean {
-  const adapter = getStackAdapter(techStack);
-  return (
-    adapter.runtime === "node" &&
-    hardeningProfileForStack(adapter.id) === "preserve"
-  );
-}
-
 function tryAdapter(techStack: string): StackAdapter | null {
   try {
     return getStackAdapter(techStack);
@@ -110,10 +98,7 @@ function cleanoutMarkdownSyntax(content: string, path?: string): string {
 export function stripFilenameHeaders(content: string, path?: string): string {
   // Only consume a leading transport header. Source files can legitimately
   // contain their own filename comments; removing them changes source code.
-  let out = content.replace(
-    /^\/\/[ \t]*filename:[^\r\n]*(?:\r?\n|$)/i,
-    "",
-  );
+  let out = content.replace(/^\/\/[ \t]*filename:[^\r\n]*(?:\r?\n|$)/i, "");
   out = out.replace(/^\/\/[ \t]*file:[^\r\n]*(?:\r?\n|$)/i, "");
   out = out.replace(/^\r?\n/, "");
   return cleanoutMarkdownSyntax(out, path);
@@ -531,6 +516,7 @@ export function hardenGeneratedProject(
 
   if (!files["README.md"]) files["README.md"] = stackReadme(adapter);
   if (!files[".gitignore"]) files[".gitignore"] = stackGitignore(adapter);
+  applyStackNativeSafeguards(files, adapter.id);
 
   return files;
 }
@@ -590,7 +576,7 @@ export function goldenCoderRules(techStack: string): string {
     "1. Output ONLY complete, compilable files with // filename: path markers.",
     "2. Prefer a small coherent file set (≤12 files).",
     ...stackSpecificRules(adapter),
-    "8. No compliance/auth scaffolding unless explicitly requested.",
+    "8. Use stack-native safeguards required by the product and its assurance record. Preserve public access where appropriate. Do not claim legal compliance from scaffolding.",
   ].join("\n");
 }
 

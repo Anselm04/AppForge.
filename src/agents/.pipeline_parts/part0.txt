@@ -1,3 +1,4 @@
+import { matchesValidationSource } from "../lib/factoryExecutionGate.js";
 import {
   appendAgentLog,
   markAgentLogComplete,
@@ -13,6 +14,9 @@ import {
   recordPipelineTraceEvent,
 } from "../lib/operationsObservability.js";
 import { injectComplianceScaffolding } from "../services/compliance-template.js";
+import { applyRuntimeBehaviorNotice } from "../lib/runtimeBehaviorNotice.js";
+import { applyVulnerabilityNotice } from "../lib/vulnerabilityNotification.js";
+import { componentImpactNotices, componentInventoryEvidence } from "../lib/componentImpact.js";
 import {
   parseGeneratedFiles,
   ensureEssentialFiles,
@@ -43,7 +47,6 @@ import {
 } from "../services/saasBillingScaffold.js";
 import {
   appliesGoldenWebLimits,
-  complianceScaffoldingAllowed,
   goldenCoderRules,
   hardenGeneratedProject,
   hardeningProfileForStack,

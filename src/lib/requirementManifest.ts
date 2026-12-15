@@ -11,11 +11,19 @@ import {
   PRODUCT_CAPABILITY_IDS,
 } from "./productCapabilityAdapters.js";
 import {
+  assertAssuranceControlsPresent,
+  assuranceApplicabilitySchema,
+  deriveAssuranceApplicability,
+  GENERATED_PRODUCT_ASSURANCE_POLICY,
+} from "./assuranceApplicability.js";
+import {
   validateProductContract,
   type ProductContract,
   type ProductRequirement,
 } from "./productContract.js";
 import type { ProductPlan } from "./productPlan.js";
+
+export { GENERATED_PRODUCT_ASSURANCE_POLICY };
 
 export const requirementStatusSchema = z.enum([
   "pending",
@@ -99,6 +107,7 @@ export const requirementManifestSchema = z.object({
   capabilityDependencies: z
     .array(productCapabilityDependencySchema)
     .default([]),
+  assuranceApplicability: assuranceApplicabilitySchema.optional(),
   changes: z.array(requirementChangeSchema),
   unresolvedMustHaveIds: z.array(z.string().regex(/^REQ-\d{3}$/)),
 });
@@ -310,8 +319,15 @@ export function createRequirementManifest(input: {
     provisionalRevision,
     now,
   );
+  const assuranceApplicability = deriveAssuranceApplicability(contract);
+  assertAssuranceControlsPresent(assuranceApplicability);
+  const applicabilityChanged =
+    JSON.stringify(previous?.assuranceApplicability) !==
+    JSON.stringify(assuranceApplicability);
   const revision =
-    previous && changes.length === 0 ? previous.revision : provisionalRevision;
+    previous && changes.length === 0 && !applicabilityChanged
+      ? previous.revision
+      : provisionalRevision;
 
   const previousById = new Map(
     previous?.requirements.map((requirement) => [
@@ -369,6 +385,7 @@ export function createRequirementManifest(input: {
     updatedAt: now,
     requirements,
     capabilityDependencies: buildCapabilityDependencies(contract),
+    assuranceApplicability,
     changes: [
       ...(previous?.changes ?? []),
       ...changes.map((change) => ({ ...change, revision })),

@@ -1,3 +1,4 @@
+import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "../lib/requirementManifest.js";
 import { describe, expect, it } from "vitest";
 import { buildEngineeringVerificationRecord } from "../lib/engineeringVerification.js";
 import { runnerSourceSha256 } from "../lib/runnerSourceDigest.js";
@@ -218,4 +219,31 @@ describe("artifact-bound engineering verification", () => {
       true,
     );
   });
+});
+
+it("does not present validation of different snapshot bytes as verified", () => {
+  const techStack = "static-html";
+  const checkedFiles = { "index.html": "<main>Checked product</main>" };
+  const record = buildEngineeringVerificationRecord({
+    currentSnapshot: {
+      ...snapshot,
+      techStack,
+      files: { "index.html": "<main>Updated product</main>" },
+      validationResult: {
+        passed: true,
+        stage: "isolated_runtime",
+        sourceBinding: {
+          sha256: runnerSourceSha256(checkedFiles),
+          techStack,
+          policyVersion: GENERATED_PRODUCT_ASSURANCE_POLICY,
+        },
+      },
+    },
+    events: [],
+    checkpoints: [],
+    isMobile: false,
+  });
+  expect(record.checks.find((check) => check.id === "validation")?.state).toBe(
+    "unverified",
+  );
 });

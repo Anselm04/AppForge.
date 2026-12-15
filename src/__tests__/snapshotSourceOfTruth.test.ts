@@ -74,5 +74,11 @@ describe("snapshot source-of-truth integrity", () => {
     expect(dbSource).toContain("artifact update");
     expect(engineSource).toContain("appendArtifactToCurrentSnapshot(input)");
     expect(engineSource).not.toContain("updateProjectFiles");
+    const append = dbSource.slice(
+      dbSource.indexOf("export async function appendArtifactToCurrentSnapshot"),
+    );
+    expect(append).toContain("validationResult: null");
+    expect(append).toContain("auditScores: null");
+    expect(append).not.toContain("validationResult: current.validationResult");
   });
 });

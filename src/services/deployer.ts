@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import JSZip from "jszip";
 import { deployToCustomerVercel } from "./customerVercelDeploy.js";
+import { assessFactoryExecution } from "../lib/factoryExecutionGate.js";
 import { getStackAdapter } from "../lib/stackAdapters.js";
 import { assertProductComplete } from "../lib/incompleteProduct.js";
 import type { ProductContract } from "../lib/productContract.js";
@@ -147,6 +148,7 @@ export async function deployProject(opts: {
   techStack?: string;
   productContract?: ProductContract;
   productPlan?: ProductPlan;
+  validationResult?: unknown;
   vercelAuthorization?: { token: string; teamId?: string };
 }): Promise<{ url: string; destination: DeployDestination; note?: string }> {
   const {
@@ -203,6 +205,11 @@ export async function deployProject(opts: {
   }
   if (destination === "vercel") {
     if (!vercelAuthorization?.token) throw customerHostingError();
+    const execution = assessFactoryExecution(opts.validationResult, {
+      files,
+      techStack: getStackAdapter(techStack!).id,
+    });
+    if (!execution.verified) throw new Error(execution.reason);
     const deployed = await deployToCustomerVercel({
       token: vercelAuthorization.token,
       teamId: vercelAuthorization.teamId,

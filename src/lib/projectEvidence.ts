@@ -13,6 +13,7 @@ export const PROJECT_EVIDENCE_KINDS = [
   "certification",
   "failure",
   "dependency_resolution",
+  "component_inventory",
 ] as const;
 
 export type ProjectEvidenceKind = (typeof PROJECT_EVIDENCE_KINDS)[number];

@@ -1,4 +1,10 @@
-import { randomUUID } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  hkdfSync,
+  randomBytes,
+  randomUUID,
+} from "node:crypto";
 import { createClient } from "redis";
 import { logger } from "../_core/logger.js";
 
@@ -62,10 +68,56 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function parseCached<T extends JsonObject>(raw: string | null): T | null {
+// Encrypt short-lived rotated credentials before they leave the process.
+function cacheKey(): Buffer | null {
+  const secret = process.env.COOKIE_SECRET ?? process.env.JWT_SECRET ?? "";
+  if (Buffer.byteLength(secret) < 32) return null;
+  return Buffer.from(
+    hkdfSync("sha256", secret, "", "appforge:auth-refresh-cache:v1", 32),
+  );
+}
+
+function sealCached(value: JsonObject, key: Buffer, context: string): string {
+  const nonce = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key, nonce);
+  cipher.setAAD(Buffer.from(context));
+  const encrypted = Buffer.concat([
+    cipher.update(JSON.stringify(value), "utf8"),
+    cipher.final(),
+  ]);
+  return [
+    "v1",
+    nonce.toString("base64url"),
+    cipher.getAuthTag().toString("base64url"),
+    encrypted.toString("base64url"),
+  ].join(".");
+}
+
+function parseCached<T extends JsonObject>(
+  raw: string | null,
+  key: Buffer,
+  context: string,
+): T | null {
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as T;
+    const [version, nonce, tag, ciphertext, ...extra] = raw.split(".");
+    if (version !== "v1" || !nonce || !tag || !ciphertext || extra.length)
+      return null;
+    const iv = Buffer.from(nonce, "base64url");
+    const authTag = Buffer.from(tag, "base64url");
+    if (iv.length !== 12 || authTag.length !== 16) return null;
+    const decipher = createDecipheriv("aes-256-gcm", key, iv);
+    decipher.setAAD(Buffer.from(context));
+    decipher.setAuthTag(authTag);
+    const result: unknown = JSON.parse(
+      Buffer.concat([
+        decipher.update(Buffer.from(ciphertext, "base64url")),
+        decipher.final(),
+      ]).toString("utf8"),
+    );
+    return result && typeof result === "object" && !Array.isArray(result)
+      ? (result as T)
+      : null;
   } catch {
     return null;
   }
@@ -83,8 +135,8 @@ async function releaseOwnedLock(
 
 /**
  * Serialize one-time Supabase refresh-token rotation across separate Node
- * processes. Callers pass only a SHA-256 digest as key material; the raw
- * refresh token never enters Redis, logs, keys, or this coordinator.
+ * processes. Callers pass only a SHA-256 digest as key material; the original credential is not used as key material.
+ * Rotated credentials are authenticated-encrypted before Redis storage.
  */
 export async function coordinateRefreshAcrossMachines<T extends JsonObject>(
   tokenDigest: string,
@@ -105,9 +157,14 @@ export async function coordinateRefreshAcrossMachines<T extends JsonObject>(
     return refresh();
   }
 
+  const key = cacheKey();
+  if (!key) {
+    logger.warn({}, "auth_refresh_cache_key_unavailable");
+    return null;
+  }
   const lockKey = `${KEY_PREFIX}:lock:${tokenDigest}`;
   const resultKey = `${KEY_PREFIX}:result:${tokenDigest}`;
-  const cached = parseCached<T>(await store.get(resultKey));
+  const cached = parseCached<T>(await store.get(resultKey), key, resultKey);
   if (cached) return cached;
 
   const owner = randomUUID();
@@ -120,7 +177,7 @@ export async function coordinateRefreshAcrossMachines<T extends JsonObject>(
     try {
       const result = await refresh();
       if (result) {
-        await store.set(resultKey, JSON.stringify(result), {
+        await store.set(resultKey, sealCached(result, key, resultKey), {
           EX: RESULT_TTL_SECONDS,
         });
       }
@@ -137,7 +194,7 @@ export async function coordinateRefreshAcrossMachines<T extends JsonObject>(
   const deadline = Date.now() + WAIT_TIMEOUT_MS;
   while (Date.now() < deadline) {
     await sleep(POLL_INTERVAL_MS);
-    const result = parseCached<T>(await store.get(resultKey));
+    const result = parseCached<T>(await store.get(resultKey), key, resultKey);
     if (result) return result;
   }
 

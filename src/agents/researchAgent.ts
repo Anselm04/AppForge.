@@ -288,6 +288,14 @@ export async function runResearchAgent(
         decisions,
         briefMarkdown: brief,
         searchedAt: new Date().toISOString(),
+        vulnerabilityFacts: structured.vulnerabilities
+          .filter((vulnerability) => vulnerability.advisoryIds.length > 0)
+          .map((vulnerability) => ({
+            ecosystem: vulnerability.ecosystem,
+            name: vulnerability.name,
+            version: vulnerability.version,
+            advisoryIds: vulnerability.advisoryIds,
+          })),
       }
     : null;
 
