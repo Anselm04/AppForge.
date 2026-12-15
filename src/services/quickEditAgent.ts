@@ -54,6 +54,7 @@ async function surgicalIterateFix(
   const sample = selectEditContext(errorBlock, files, 6, 3000).join("\n\n");
   const response = await invokeLLM({
     model: modelForAgent("coder"),
+    allowModelFallback: true,
     messages: [
       {
         role: "system",
@@ -98,6 +99,7 @@ export async function runQuickEdit(params: {
 
   const response = await invokeLLM({
     model: modelForAgent("coder"),
+    allowModelFallback: true,
     messages: [
       { role: "system", content: quickEditSystemPrompt(techStack) },
       {

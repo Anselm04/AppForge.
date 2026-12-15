@@ -70,11 +70,14 @@ export async function dispatchCostedLlmAttempt(
         return { value: response, verifiedCents: null };
       }
 
-      const body = (await response.clone().json()) as {
-        usage?: { prompt_tokens?: number; completion_tokens?: number };
-      };
-      const actualInput = body.usage?.prompt_tokens;
-      const actualOutput = body.usage?.completion_tokens;
+      let body: { usage?: { prompt_tokens?: number; completion_tokens?: number } } | null;
+      try {
+        body = (await response.clone().json()) as typeof body;
+      } catch {
+        throw new Error("Provider usage response could not be decoded; charge remains reserved for reconciliation");
+      }
+      const actualInput = body?.usage?.prompt_tokens;
+      const actualOutput = body?.usage?.completion_tokens;
       if (
         !Number.isSafeInteger(actualInput) ||
         !Number.isSafeInteger(actualOutput) ||

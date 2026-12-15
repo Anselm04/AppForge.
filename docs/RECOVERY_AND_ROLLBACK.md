@@ -115,7 +115,13 @@ availability is at risk.
 2. Confirm `snapshot_id`, `artifact_version`, and `artifact_sha256` agree
    with the immutable snapshot.
 3. Activate that snapshot atomically.
-4. Rebuild/redeploy from the exact snapshot bytes. Do not use working files.
+4. Rebuild and redeploy from the exact saved snapshot. Before making a managed
+   deployment, verify that execution evidence identifies its source digest,
+   selected stack, and current Generation 1 assurance policy. When evidence was
+   lost or belongs to different source or policy, run the validator on the
+   recovered files and persist a new verified snapshot before release.
+   A recovery checkpoint preserves the ability to restore or export source
+   while this verification is pending.
 5. Require the deployment identity endpoint to report the exact artifact
    SHA-256.
 6. Require runtime health and browser/HTTP verification.

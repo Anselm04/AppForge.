@@ -182,3 +182,20 @@ At least quarterly, conduct a full owner-access disaster simulation from a clean
 10. Record the measured recovery time and any undocumented dependencies.
 
 A security control that the legitimate owner cannot recover from is a failed security control.
+
+## Supabase Preview release recovery
+
+When the GitHub App reports missing local migration versions, identify the
+linked project from the check and compare its read-only migration ledger with
+`supabase/migrations`. Restore missing applied versions from their recorded
+SQL. Replay the chain on disposable PostgreSQL and compare the affected
+schema, indexes, constraints and access controls with the linked database.
+The versions restored in December 2026 are `20261020202338`,
+`20261020204731`, `20261020211504`, and `20261021120640`.
+
+Production validation requires the latest successful official Supabase Preview
+check for the exact current `main` SHA. Keep the release blocked while the check
+is missing, pending, or unsuccessful. Reconcile the ledger through a reviewed
+repository change. Keep this procedure separate from the Fly/Drizzle migration
+chain. Do not reset the linked database or edit its applied history to clear a
+failed check.

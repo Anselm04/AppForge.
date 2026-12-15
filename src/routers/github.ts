@@ -8,18 +8,24 @@ import { revealGithubAccessToken } from "../lib/githubTokenCrypto.js";
 import { detectStackFromFiles } from "../lib/stackDetection.js";
 import { resolveProjectStack } from "../lib/projectStack.js";
 
-async function fetchRepoFiles(
+export async function fetchRepoFiles(
   token: string,
   owner: string,
   repo: string,
-): Promise<Record<string, string>> {
+): Promise<{ files: Record<string, string>; sourceCommitSha: string }> {
   // Resolve the actual default branch rather than assuming main or master.
   const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   const headers = {
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",
   };
-  const metadata = await fetch(base, { headers });
+  const request = (url: string) =>
+    fetch(url, {
+      headers,
+      redirect: "error",
+      signal: AbortSignal.timeout(30_000),
+    });
+  const metadata = await request(base);
   if (!metadata.ok) {
     throw new TRPCError({
       code: "BAD_REQUEST",
@@ -36,9 +42,20 @@ async function fetchRepoFiles(
       message: "Repository default branch is missing.",
     });
   }
-  const treeResponse = await fetch(
-    `${base}/git/trees/${encodeURIComponent(details.default_branch)}?recursive=1`,
-    { headers },
+  const head = await request(
+    `${base}/git/ref/heads/${encodeURIComponent(details.default_branch)}`,
+  );
+  const sourceCommitSha = head.ok
+    ? ((await head.json()) as { object?: { sha?: string } }).object?.sha
+    : undefined;
+  if (!sourceCommitSha || !/^[a-f0-9]{40}$/i.test(sourceCommitSha)) {
+    throw new TRPCError({
+      code: "BAD_REQUEST",
+      message: "Could not pin the repository's default-branch commit.",
+    });
+  }
+  const treeResponse = await request(
+    `${base}/git/trees/${sourceCommitSha}?recursive=1`,
   );
   if (!treeResponse.ok) {
     throw new TRPCError({
@@ -56,12 +73,16 @@ async function fetchRepoFiles(
       message: "Repository tree is incomplete; import refused.",
     });
   }
-  return collectBlobFiles(token, base, { tree: treeJson.tree });
+  const files = await collectBlobFiles(token, base, sourceCommitSha, {
+    tree: treeJson.tree,
+  });
+  return { files, sourceCommitSha };
 }
 
 async function collectBlobFiles(
   token: string,
   base: string,
+  sourceCommitSha: string,
   treeJson: { tree: Array<{ path?: string; type?: string; size?: number }> },
 ): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
@@ -94,12 +115,17 @@ async function collectBlobFiles(
       });
     }
     const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-    const raw = await fetch(`${base}/contents/${encodedPath}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github.raw",
+    const raw = await fetch(
+      `${base}/contents/${encodedPath}?ref=${sourceCommitSha}`,
+      {
+        redirect: "error",
+        signal: AbortSignal.timeout(30_000),
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github.raw",
+        },
       },
-    });
+    );
     if (!raw.ok) {
       throw new TRPCError({
         code: "BAD_REQUEST",
@@ -224,7 +250,7 @@ export const githubRouter = router({
     .mutation(async ({ ctx, input }) => {
       const conn = await getGithubConnection(ctx.user.id);
       const token = githubTokenOrThrow(conn?.accessToken);
-      const files = await fetchRepoFiles(token, input.owner, input.repo);
+      const { files, sourceCommitSha } = await fetchRepoFiles(token, input.owner, input.repo);
       if (Object.keys(files).length === 0) {
         throw new TRPCError({
           code: "BAD_REQUEST",
@@ -271,6 +297,7 @@ export const githubRouter = router({
       return {
         projectId,
         fileCount: Object.keys(files).length,
+        sourceCommitSha,
         techStack: detected.stack,
       };
     }),

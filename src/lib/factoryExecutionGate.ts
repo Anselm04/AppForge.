@@ -1,3 +1,6 @@
+import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "./requirementManifest.js";
+import { runnerSourceSha256 } from "./runnerSourceDigest.js";
+
 /**
  * Single authority for generated-product execution evidence.
  *
@@ -9,6 +12,11 @@ export type FactoryExecutionEvidence = {
   passed?: unknown;
   stage?: unknown;
   errors?: unknown;
+  sourceBinding?: {
+    sha256?: unknown;
+    techStack?: unknown;
+    policyVersion?: unknown;
+  };
 };
 
 export type FactoryExecutionDecision = {
@@ -20,6 +28,7 @@ export type FactoryExecutionDecision = {
 
 export function assessFactoryExecution(
   value: unknown,
+  artifact?: { files: Record<string, string>; techStack: string },
 ): FactoryExecutionDecision {
   const evidence =
     value !== null && typeof value === "object"
@@ -28,13 +37,17 @@ export function assessFactoryExecution(
   const stage = typeof evidence?.stage === "string" ? evidence.stage : "";
   if (evidence?.passed === false) {
     const errors = Array.isArray(evidence.errors)
-      ? evidence.errors.filter((error): error is string => typeof error === "string")
+      ? evidence.errors.filter(
+          (error): error is string => typeof error === "string",
+        )
       : [];
     return {
       state: "failed",
       verified: false,
       stage,
-      reason: errors[0] || "Executable project validation failed; inspect the validation logs.",
+      reason:
+        errors[0] ||
+        "Executable project validation failed; inspect the validation logs.",
     };
   }
 
@@ -47,6 +60,15 @@ export function assessFactoryExecution(
     stage === "isolated_runtime";
 
   if (evidence?.passed === true && executableStage) {
+    if (artifact && !matchesValidationSource(value, artifact)) {
+      return {
+        state: "source_only",
+        verified: false,
+        stage,
+        reason:
+          "Execution evidence does not identify this exact source and stack under the current policy. Revalidate the artifact before deployment.",
+      };
+    }
     return {
       state: "executed",
       verified: true,
@@ -62,6 +84,22 @@ export function assessFactoryExecution(
     reason:
       "Source was generated, but independent compilation and runtime behavior have not been verified for this artifact.",
   };
+}
+
+/** A successful build may update the dependency lock. Match the resulting bytes. */
+export function matchesValidationSource(
+  value: unknown,
+  artifact: { files: Record<string, string>; techStack: string },
+): boolean {
+  if (value === null || typeof value !== "object") return false;
+  const evidence = value as FactoryExecutionEvidence;
+  const binding = evidence.sourceBinding;
+  return (
+    evidence.passed === true &&
+    binding?.policyVersion === GENERATED_PRODUCT_ASSURANCE_POLICY &&
+    binding?.techStack === artifact.techStack &&
+    binding.sha256 === runnerSourceSha256(artifact.files)
+  );
 }
 
 /** Keep deployment admission consistent without narrowing the adapter's type. */

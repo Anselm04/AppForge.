@@ -12,3 +12,12 @@ Migration 20261001213735 was recovered from the existing project's recorded
 migration statements on 11 October 2026 after the GitHub integration reported
 remote history absent from this directory. It preserves the applied SQL; no
 production migration repair, reset, or replay was performed.
+
+Versions 20261020202338, 20261020204731, 20261020211504, and 20261021120640
+were restored from the linked Supabase project's recorded migration statements.
+Their original versions let the GitHub integration recognize them as already
+applied and let new preview databases reproduce the schema. Preserve the
+recorded statements when reconciling migration history.
+
+Production release validation requires the latest successful Supabase Preview
+check for the exact current main revision.

@@ -1,3 +1,4 @@
+import { matchesValidationSource } from "./lib/factoryExecutionGate.js";
 import { createBuildExecutionDatabase } from "./services/buildExecutionLease.js";
 import { buildEngineeringVerificationRecord } from "./lib/engineeringVerification.js";
 import { stackCapabilityContract } from "./lib/stackCapabilityContract.js";
@@ -124,8 +125,12 @@ export async function applyGodCodeGrant(
   grantType: "lifetime" | "limited",
   credits: number,
 ): Promise<{ credits: number; unlimited: boolean }> {
-  if (!Number.isSafeInteger(userId) || userId <= 0 ||
-      !Number.isSafeInteger(credits) || credits < 0) {
+  if (
+    !Number.isSafeInteger(userId) ||
+    userId <= 0 ||
+    !Number.isSafeInteger(credits) ||
+    credits < 0
+  ) {
     throw new Error("Invalid AppForge credit grant");
   }
   await ensureUserCredits(userId);
@@ -573,15 +578,18 @@ export async function getProjectEvidenceBundle(projectId: number) {
             artifactIntegrity: currentSnapshot.artifactIntegrity,
             validationResult: currentSnapshot.validationResult,
             files: currentSnapshot.files,
+            techStack: currentSnapshot.techStack ?? project.techStack ?? "",
           }
         : null,
       events,
       checkpoints,
-      isMobile: String(
-        (contract as any)?.selectedTechnologyStack ?? project.techStack ?? "",
-      ).includes("flutter") || String(
-        (contract as any)?.selectedTechnologyStack ?? project.techStack ?? "",
-      ).includes("react-native"),
+      isMobile:
+        String(
+          (contract as any)?.selectedTechnologyStack ?? project.techStack ?? "",
+        ).includes("flutter") ||
+        String(
+          (contract as any)?.selectedTechnologyStack ?? project.techStack ?? "",
+        ).includes("react-native"),
     }),
     unresolvedRisks,
     certification: {
@@ -888,7 +896,9 @@ export async function refillMonthlyCredits(
     // A cancelled or expired Stripe subscription must never mint new credits.
     // Serialize with concurrent subscription updates before taking a billing
     // snapshot: a cancellation must not race an unguarded refill.
-    await tx.execute(sql`SELECT id FROM subscriptions WHERE user_id = ${userId} FOR UPDATE`);
+    await tx.execute(
+      sql`SELECT id FROM subscriptions WHERE user_id = ${userId} FOR UPDATE`,
+    );
     const [subscription] = await tx
       .select()
       .from(schema.subscriptions)
@@ -1398,6 +1408,17 @@ export async function createAndActivateBuildSnapshot(data: {
     );
   }
 
+  if (
+    !matchesValidationSource(data.validationResult, {
+      files,
+      techStack: data.techStack,
+    })
+  ) {
+    throw new Error(
+      "Build snapshot requires validation of its exact files and stack",
+    );
+  }
+
   const result = await db.transaction(async (tx) => {
     await tx.execute(
       sql`SELECT id FROM projects WHERE id = ${data.projectId} FOR UPDATE`,
@@ -1845,8 +1866,8 @@ export async function appendArtifactToCurrentSnapshot(input: {
         files,
         fileCount: integrity.fileCount,
         techStack: current.techStack ?? project.techStack,
-        validationResult: current.validationResult,
-        auditScores: current.auditScores,
+        validationResult: null,
+        auditScores: null,
         costEstimate: current.costEstimate,
         requirementManifest,
         artifactIntegrity: integrity,

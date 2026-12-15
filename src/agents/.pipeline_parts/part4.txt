@@ -86,7 +86,7 @@
       "## AppForge validation",
       "",
       `- Stack: ${techStack}`,
-      `- Validation: ${validationResult?.passed ? "Passed" : "FAILED"}`,
+      `- Initial validation: ${validationResult?.passed ? "Passed" : "FAILED"}`,
       `- Validation stage: ${validationResult?.stage ?? "unknown"}`,
       "",
     ].join("\n");
@@ -97,9 +97,6 @@
           : validationSummary)
       : `# ${appTitle}\n${validationSummary}`;
 
-    if (validationResult?.passed && complianceScaffoldingAllowed(techStack)) {
-      injectComplianceScaffolding(generatedFiles, { reactComponents: false });
-    }
     generatedFiles = hardenGeneratedProject(generatedFiles, techStack);
     if (!requirementManifest) {
       throw new Error("Requirement manifest was not initialized by the Planner");
@@ -123,6 +120,47 @@
       productContract,
       productPlan: coordinationContext?.productPlan,
     });
+    if (requirementManifest.assuranceApplicability) {
+      injectComplianceScaffolding(
+        generatedFiles,
+        requirementManifest.assuranceApplicability,
+      );
+    } else {
+      throw new Error(
+        "Safeguard applicability was not recorded for this artifact.",
+      );
+    }
+    applyRuntimeBehaviorNotice(generatedFiles, productContract);
+    const vulnerabilityRow = await db.query.projects.findFirst({
+      where: eq(schema.projects.id, projectId),
+      columns: { researchRecord: true },
+    });
+    generatedFiles = applyVulnerabilityNotice(
+      generatedFiles,
+      vulnerabilityRow?.researchRecord?.vulnerabilityFacts ?? [],
+    );
+    if (!matchesValidationSource(validationResult, { files: generatedFiles, techStack })) {
+      validationResult = await validateGeneratedBuild(generatedFiles, techStack, {
+        testsBlocking: validationMode === "full",
+        validateBilling: mergeSubscriptionScaffold && billingScaffoldSupported(techStack),
+        productContract,
+        productPlan: coordinationContext?.productPlan,
+        researchDecisions: coordinationContext?.researchDecisions,
+      });
+    }
+    if (await pauseUnavailableValidation({ projectId, files: generatedFiles, result: validationResult, write })) {
+      return;
+    }
+    if (!validationResult.passed || !matchesValidationSource(validationResult, { files: generatedFiles, techStack })) {
+      await updateProjectFiles(projectId, generatedFiles);
+      throw new Error("Final artifact validation failed: " + validationResult.errors.join("; "));
+    }
+    const { runTripleAudit } = await import("./tripleAudit.js");
+    lastAuditResult = await runTripleAudit(generatedFiles);
+    if (lastAuditResult.security.findings.some((finding) => finding.severity === "critical")) {
+      await updateProjectFiles(projectId, generatedFiles);
+      throw new Error("Final artifact audit identified a critical security finding.");
+    }
     await recordCoordinationEvent({
       agent: "Validator",
       type: "complete",
@@ -182,6 +220,40 @@
         requirementManifestRevision: requirementManifest.revision,
       },
     });
+    const componentInventory = componentInventoryEvidence({
+      artifactSha256: finalizedSnapshot.integrity.sha256,
+      files: generatedFiles,
+    });
+    const componentNotices = componentImpactNotices({
+      records: [
+        {
+          projectId,
+          artifactSha256: componentInventory.artifactSha256,
+          components: componentInventory.components,
+        },
+      ],
+      advisories: vulnerabilityRow?.researchRecord?.vulnerabilityFacts ?? [],
+    });
+    await recordProjectEvidence({
+      projectId,
+      kind: "component_inventory",
+      attempt: outerAttempt,
+      artifactVersion: nextVersion,
+      payload: {
+        artifactSha256: componentInventory.artifactSha256,
+        components: componentInventory.components,
+        notices: componentNotices.map((notice) => ({
+          advisoryIds: notice.advisoryIds,
+          name: notice.name,
+          version: notice.version,
+          confirmed: notice.confirmed,
+          productionChange: notice.productionChange,
+          customerCost: notice.customerCost,
+          proposal: notice.proposal,
+          text: notice.text,
+        })),
+      },
+    });
     const finalStackAdapter = getStackAdapter(techStack);
     await updateProjectBuildStage(
       projectId,
@@ -221,7 +293,7 @@
           path.endsWith(".spec.ts") ||
           path.endsWith(".spec.tsx"),
       ).length,
-      manualReviewRequired: false,
+      manualReviewRequired: true,
       goldenStack: isGoldenStack(techStack),
       liveUrl,
       outerAttempt,
@@ -277,6 +349,29 @@
       const msg = missingLlmKeysMessage();
       write("error", { message: msg, error: "missing_ai_keys", infra: true });
       await updateProjectStatus(projectId, "paused", "missing_ai_keys");
+      return;
+    }
+    if (err instanceof LlmProviderError && err.quotaExhausted) {
+      if (coordinationRecord) {
+        for (const [taskId, state] of Object.entries(coordinationRecord.taskStates)) {
+          if (state.status === "running" || state.status === "retrying") {
+            coordinationRecord = updateTaskCoordinationState(coordinationRecord, taskId, {
+              status: "paused",
+              lastError: "Provider capacity exhausted",
+            });
+          }
+        }
+        await recordCoordinationEvent({
+          agent: "System",
+          type: "pause",
+          detail: "Provider capacity exhausted. Coordination state was saved for resume.",
+        });
+      }
+      await updateProjectStatus(projectId, "paused", "retry_after_error");
+      write("pause", {
+        reason: "retry_after_error",
+        message: "Provider capacity exhausted. Progress is saved. Use retry to continue.",
+      });
       return;
     }
     const message = err instanceof Error ? err.message : "Unknown error";

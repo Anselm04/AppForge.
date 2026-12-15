@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { coordinateRefreshAcrossMachines } from "../refreshCoordinator.js";
 
 class MemoryRefreshStore {
@@ -33,6 +33,9 @@ class MemoryRefreshStore {
 }
 
 describe("cross-machine refresh coordination", () => {
+  beforeEach(() =>
+    vi.stubEnv("COOKIE_SECRET", "test-only-refresh-cache-secret-32-bytes"),
+  );
   afterEach(() => vi.unstubAllEnvs());
 
   it("rotates a one-time provider refresh token only once for concurrent machines", async () => {
@@ -79,6 +82,38 @@ describe("cross-machine refresh coordination", () => {
 
     expect(first).toEqual(second);
     expect(rotations).toBe(1);
+  });
+
+  it("stores no plaintext rotated credentials and rejects a substituted cache entry", async () => {
+    const store = new MemoryRefreshStore();
+    const rotate = vi.fn().mockResolvedValue({
+      accessToken: "private-access",
+      refreshToken: "private-refresh",
+    });
+    await coordinateRefreshAcrossMachines("first", rotate, store);
+    const raw = await store.get("appforge:auth-refresh:result:first");
+    expect(raw).toMatch(/^v1\./);
+    expect(raw).not.toContain("private-access");
+    expect(raw).not.toContain("private-refresh");
+    await store.set("appforge:auth-refresh:result:second", raw!);
+    const second = vi.fn().mockResolvedValue({ accessToken: "second-access" });
+    await expect(
+      coordinateRefreshAcrossMachines("second", second, store),
+    ).resolves.toEqual({ accessToken: "second-access" });
+    expect(second).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not rotate through a shared store without a suitable encryption secret", async () => {
+    vi.stubEnv("COOKIE_SECRET", "short");
+    const rotate = vi.fn();
+    await expect(
+      coordinateRefreshAcrossMachines(
+        "digest",
+        rotate,
+        new MemoryRefreshStore(),
+      ),
+    ).resolves.toBeNull();
+    expect(rotate).not.toHaveBeenCalled();
   });
 
   it("keeps local development functional when Redis is intentionally not configured", async () => {

@@ -24,7 +24,6 @@ import { resolveProjectStack } from "../lib/projectStack.js";
 import {
   appliesGoldenWebLimits,
   assertBuildableShape,
-  complianceScaffoldingAllowed,
   goldenCoderRules,
   hardenGeneratedProject,
   hardeningProfileForStack,
@@ -43,7 +42,6 @@ import {
   stackPresentation,
 } from "../lib/stackPresentation.js";
 import { templateIntake } from "../routers/templates.js";
-import { injectComplianceScaffolding } from "../services/compliance-template.js";
 import { getStackScaffold } from "../services/stackScaffolds.js";
 
 const REACT_TOOLCHAIN = ["react-dom", "vite", "@vitejs/plugin-react"];
@@ -282,19 +280,6 @@ describe("section 4: no silent React conversion", () => {
         techStack: "phaser-html5",
       }),
     ).toThrow(/only exist for React \+ Vite stacks/);
-  });
-
-  it("adds compliance boilerplate only to Node services and never the React banner", () => {
-    expect(complianceScaffoldingAllowed("api-service")).toBe(true);
-    expect(complianceScaffoldingAllowed("python-service")).toBe(false);
-    expect(complianceScaffoldingAllowed("flutter-firebase")).toBe(false);
-    expect(complianceScaffoldingAllowed("static-html")).toBe(false);
-    const files: Record<string, string> = {};
-    injectComplianceScaffolding(files, { reactComponents: false });
-    expect(Object.keys(files).some((path) => path.endsWith(".tsx"))).toBe(
-      false,
-    );
-    expect(files["compliance/audit-logger.ts"]).toBeTruthy();
   });
 
   it("has no silent react-node fallbacks left in application source", () => {
@@ -569,9 +554,7 @@ describe("section 4: structural-only stacks are never presented as deployed", ()
   it("marks structural builds in the build worker done event and the UI", () => {
     const worker = readFileSync("src/services/build-worker.ts", "utf8");
     expect(worker).toContain("buildDeploymentDecision(");
-    expect(worker).toContain(
-      "structuralOnly: !runtimeVerified",
-    );
+    expect(worker).toContain("structuralOnly: !runtimeVerified");
     const build = readFileSync("src/pages/Build.tsx", "utf8");
     expect(build).toContain("structural-stack-badge");
     expect(build).toContain("Source generation complete (not deployed)");

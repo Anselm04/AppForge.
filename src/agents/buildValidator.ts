@@ -1,3 +1,10 @@
+import { GENERATED_PRODUCT_ASSURANCE_POLICY } from "../lib/requirementManifest.js";
+import {
+  assuranceRecordMismatch,
+  deriveAssuranceApplicability,
+} from "../lib/assuranceApplicability.js";
+import { runtimeBehaviorMismatch } from "../lib/runtimeBehaviorNotice.js";
+import { runnerSourceSha256 } from "../lib/runnerSourceDigest.js";
 // src/agents/buildValidator.ts
 // ── Build Validation Agent ──────────────────────────────────────────────
 // This is the most critical production-readiness piece. It takes the raw
@@ -46,6 +53,7 @@ export interface ValidationResult {
   durationMs: number;
   fileCount: number;
   warning: string;
+  sourceBinding?: { sha256: string; techStack: string; policyVersion: string };
   nativeEvidence?: {
     runnerArtifactSha256: string;
     flutterAnalyzePassed: boolean;
@@ -263,6 +271,24 @@ export async function validateGeneratedBuild(
   techStack: string,
   options: ValidateOptions = {},
 ): Promise<ValidationResult> {
+  const result = await validateBuild(files, techStack, options);
+  return result.passed
+    ? {
+        ...result,
+        sourceBinding: {
+          sha256: runnerSourceSha256(files),
+          techStack,
+          policyVersion: GENERATED_PRODUCT_ASSURANCE_POLICY,
+        },
+      }
+    : result;
+}
+
+async function validateBuild(
+  files: Record<string, string>,
+  techStack: string,
+  options: ValidateOptions,
+): Promise<ValidationResult> {
   const tmpDir = join(tmpdir(), `appforge-build-${randomUUID()}`);
   const start = Date.now();
   const errors: string[] = [];
@@ -315,6 +341,38 @@ export async function validateGeneratedBuild(
         fileCount: Object.keys(files).length,
         warning: "Agent coordination context is incomplete.",
       };
+    }
+    const assurance = files["compliance/APPFORGE_ASSURANCE.md"];
+    if (typeof assurance === "string") {
+      const mismatch = assuranceRecordMismatch(
+        assurance,
+        deriveAssuranceApplicability(contract),
+      );
+      if (mismatch) {
+        return {
+          passed: false,
+          stage: "assurance",
+          errors: [mismatch],
+          durationMs: Date.now() - start,
+          fileCount: Object.keys(files).length,
+          warning:
+            "Safeguard review record is not the current applicability decision.",
+        };
+      }
+    }
+    const runtimeNotice = files["compliance/RUNTIME_BEHAVIOR.md"];
+    if (typeof runtimeNotice === "string") {
+      const mismatch = runtimeBehaviorMismatch(runtimeNotice, files, contract);
+      if (mismatch) {
+        return {
+          passed: false,
+          stage: "assurance",
+          errors: [mismatch],
+          durationMs: Date.now() - start,
+          fileCount: Object.keys(files).length,
+          warning: "Runtime behavior notice does not match the saved source.",
+        };
+      }
     }
   }
 

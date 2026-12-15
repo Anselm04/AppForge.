@@ -616,6 +616,7 @@ async function runOwnedBuildJob(
       );
       const executionDecision = assessFactoryExecution(
         artifact.validationResult,
+        { files: artifact.files, techStack },
       );
       const runtimeVerified =
         stackAdapter.generationMode === "runnable" &&

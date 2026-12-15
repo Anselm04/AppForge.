@@ -81,3 +81,20 @@ See [README](README.md) and [source-of-truth map](docs/SOURCE_OF_TRUTH.md).
 Agents produce _plans_, not runtime code. Code generation still passes through the safety measures you've already implemented: input validation, rate limiting, security headers, and testing.
 
 Use monitoring from Phase 2/3/5 to track agent performance, errors, and user experience.
+
+## Owner-approved engineering execution discipline
+
+Effective 2026-12-15. These instructions govern engineering execution, not runtime policy, and do not add product requirements or CI gates.
+
+1. Freeze the active scope to the existing owner-approved requirements and governing documents. Only the owner can expand it. Record optional ideas separately in the existing authorized roadmap workflow; do not make them completion prerequisites or publish confidential plans.
+2. Resume from the latest verified revision and existing audit checkpoint. Reconcile changes since that checkpoint; never restart completed batches merely because an agent or context window changes.
+3. Trace each requirement to actual source, integration paths and relevant tests before declaring it missing. Distinguish implemented, partial, missing, unverified and complete. Absence of a keyword, documentation or test alone is not evidence of absent implementation.
+4. Reuse authoritative modules and preserve existing behavior. Implement confirmed in-scope gaps and repair genuine defects. Do not duplicate components, introduce artificial blockers, add unnecessary dependencies, or make engineering completion contingent on unfinished external products. Preserve applicable security, privacy, legal and release safeguards.
+5. Maintain one finite completion register using the existing authoritative tracking mechanism. Give each requirement stable identity, bounded acceptance criteria, source evidence, status and verification results. Do not silently expand acceptance criteria.
+6. Work in manageable source batches, then implement, test, repair and commit verified changes through the existing workflow. Continue immediately to the next outstanding requirement; do not stop at recommendations or documentation. Coordinate concurrent changes, avoid overwriting other work and never force a merge or bypass existing checks.
+7. Persist a compact checkpoint after each batch or before context exhaustion: revision, reviewed paths, findings, completed and remaining requirement IDs, test evidence, genuine limitations and exact next action. Preserve detailed or confidential evidence in authorized storage, not public documentation. Resume from that checkpoint.
+8. Do not reopen completed work absent specific regression evidence, a relevant source change or an owner-approved requirement change. Limit revalidation to affected scope. If a genuine external limitation prevents one task, record it accurately, pursue safe alternatives and continue independent tasks rather than looping.
+9. Engineering completion and independent production qualification are distinct. Complete all agreed engineering that can be performed now without weakening safeguards or making unsupported readiness claims. When the finite scope meets its acceptance criteria, declare that scope complete and stop expanding it.
+10. Report actual commits, test outcomes and remaining requirements accurately. Do not represent screening as detailed audit, unexecuted checks as passes, or placeholders as finished implementations.
+
+These instructions supersede conflicting execution sequencing or scope-expansion advice, not existing approved product requirements, security controls or release policies.
