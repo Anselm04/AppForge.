@@ -11,7 +11,8 @@ set -euo pipefail
 # Live mailbox delivery is not a recovery pass and is not claimed here.
 # CI still requires Postgres 17 Alpine and Node 22 Alpine. Those pulls use the
 # public ECR Docker library mirror only because anonymous Docker Hub quota was
-# rejecting the same official images. The isolation check remains fail-closed.
+# rejecting the same official images. The production image uses that same
+# mirror. The isolation check remains fail-closed.
 
 # Recovery review (3 November 2026): front-door authentication is restored to
 # the selected provider boundary. Supabase Auth owns identity plus signup,
