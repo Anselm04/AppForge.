@@ -637,6 +637,23 @@ export async function signIn(
 
 export const emailLogin = signIn;
 
+export async function requestEmailSignInCode(email: string): Promise<void> {
+  await supabaseClient.requestEmailSignInCode(email.trim().toLowerCase());
+}
+
+export async function verifyEmailCode(email: string, code: string): Promise<AppForgeSession> {
+  if (!/^\d{6}$/.test(code.trim())) throw new Error("Enter the six-digit email code.");
+  const generation = sessionGeneration;
+  const result = await supabaseClient.verifyEmailCode(email.trim().toLowerCase(), code.trim());
+  const session = sessionFromAuth(result);
+  if (!session || generation !== sessionGeneration) throw new Error("Email code verification failed.");
+  sessionGeneration += 1;
+  saveSession(session);
+  await syncServerSessionBestEffort(session.accessToken!, result.refresh_token);
+  return session;
+}
+
+
 // Retained only for explicit phone-only auth flows. Account signup verification
 // uses the linked authenticated-account Twilio flow instead, so it cannot create
 // a second identity for the same person.
