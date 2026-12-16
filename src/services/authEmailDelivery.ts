@@ -125,3 +125,19 @@ export async function sendPasswordRecovery(input: {
     throw error;
   }
 }
+
+/** Existing-account OTP: Supabase owns code generation and delivery. */
+export async function sendEmailSignInCode(input: {
+  email: string;
+  redirectTo: string;
+}): Promise<void> {
+  const client = publicAuthClient();
+  try {
+    await client.auth.signInWithOtp({
+      email: input.email,
+      options: { shouldCreateUser: false, emailRedirectTo: input.redirectTo },
+    });
+  } catch {
+    // Neutral response for provider failures and unknown accounts, as in Identity.
+  }
+}
