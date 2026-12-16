@@ -3,6 +3,7 @@ import {
   createSignupConfirmation,
   resendSignupConfirmation,
   sendPasswordRecovery,
+  sendEmailSignInCode,
 } from "../services/authEmailDelivery.js";
 import { logger } from "../_core/logger.js";
 import {
@@ -32,6 +33,15 @@ export const resendConfirmationHandler: RequestHandler = async (req, res) => {
     return;
   }
   try {
+    if (req.body?.purpose === "email_sign_in") {
+      if (process.env.APPFORGE_EMAIL_OTP_ENABLED !== "true") {
+        res.status(503).json({ error: "Email code sign-in is unavailable." });
+        return;
+      }
+      await sendEmailSignInCode({ email, redirectTo: signupRedirect("/") });
+      res.status(202).json({ message: "If eligible, an email code has been requested." });
+      return;
+    }
     if (req.body?.purpose === "password_recovery") {
       await sendPasswordRecovery({
         email,
