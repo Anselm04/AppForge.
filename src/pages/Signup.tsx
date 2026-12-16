@@ -6,6 +6,7 @@ import {
   normalizePhone,
   safeAuthDestination,
   signUp,
+  verifyEmailCode,
 } from "../lib/auth.js";
 import { isValidEmail, MIN_PASSWORD_LENGTH } from "../lib/passwordStrength.js";
 import { trpc } from "../utils/trpc.js";
@@ -34,6 +35,7 @@ export function Signup() {
   const [pending, setPending] = useState(false);
   const submitting = useRef(false);
   const [checkEmail, setCheckEmail] = useState(false);
+  const [emailCode, setEmailCode] = useState("");
   const [touchedEmail, setTouchedEmail] = useState(false);
   const [touchedPhone, setTouchedPhone] = useState(false);
 
@@ -128,6 +130,24 @@ export function Signup() {
     }
   };
 
+  const confirmByCode = async (event: FormEvent) => {
+    event.preventDefault();
+    if (submitting.current || !/^\d{6}$/.test(emailCode)) return;
+    submitting.current = true;
+    setPending(true);
+    setError(null);
+    try {
+      await verifyEmailCode(email, emailCode);
+      await queryClient.invalidateQueries({ queryKey: ["auth"] });
+      navigate(next, { replace: true });
+    } catch {
+      setError("Unable to verify email code. Check the code or request another email.");
+    } finally {
+      submitting.current = false;
+      setPending(false);
+    }
+  };
+
   if (checkEmail) {
     return (
       <AuthShell title={t("signup.checkTitle")}>
@@ -160,6 +180,13 @@ export function Signup() {
             Confirm your email first, then sign in to your AppForge account.
             Ordinary customers do not need SMS verification.
           </p>
+          {import.meta.env.VITE_APPFORGE_EMAIL_OTP_ENABLED === "true" && (
+            <form onSubmit={confirmByCode} className="space-y-3">
+              <Input id="signup-email-code" label="Email verification code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={emailCode} onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, ""))} />
+              {error && <p role="alert">{error}</p>}
+              <Button type="submit" className="w-full" loading={pending} disabled={pending || emailCode.length !== 6}>Verify email code</Button>
+            </form>
+          )}
           <Button
             className="w-full"
             onClick={() => navigate(`/login?next=${encodeURIComponent(next)}`)}
