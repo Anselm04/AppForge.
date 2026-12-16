@@ -5,6 +5,8 @@ import {
   completeAuthRedirect,
   safeAuthDestination,
   signIn,
+  requestEmailSignInCode,
+  verifyEmailCode,
 } from "../lib/auth.js";
 import { isValidEmail, MIN_PASSWORD_LENGTH } from "../lib/passwordStrength.js";
 import { trpc } from "../utils/trpc.js";
@@ -78,6 +80,9 @@ export function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [codeEmail, setCodeEmail] = useState("");
+  const [emailCode, setEmailCode] = useState("");
+  const [codeMode, setCodeMode] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmationMessage, setConfirmationMessage] = useState<string | null>(
     null,
@@ -178,20 +183,29 @@ export function Login() {
       setBlurred((previous) => ({ ...previous, email: true }));
       return;
     }
-    if (!password) {
+    if (!codeMode && !password) {
       setError("Enter your password.");
       return;
     }
     submitting.current = true;
     setPending(true);
     try {
-      await signIn(email.trim(), password);
+      if (codeMode) {
+        if (!codeEmail) {
+          await requestEmailSignInCode(email.trim());
+          setCodeEmail(email.trim());
+          return;
+        }
+        await verifyEmailCode(codeEmail, emailCode);
+      } else {
+        await signIn(email.trim(), password);
+      }
       const meNow = await trpc.auth.me.query();
       queryClient.setQueryData(["auth", "me"], meNow);
       await queryClient.invalidateQueries({ queryKey: ["auth"] });
       navigate(destinationForUser(meNow, next), { replace: true });
     } catch (err) {
-      setError(describeSignInError(err, t));
+      setError(codeMode ? "Unable to complete email code sign-in. Check the code or try again later." : describeSignInError(err, t));
     } finally {
       submitting.current = false;
       setPending(false);
@@ -261,6 +275,13 @@ export function Login() {
         Need a verification email?
       </Link>
 
+      {import.meta.env.VITE_APPFORGE_EMAIL_OTP_ENABLED === "true" && (
+        <Button type="button" variant="secondary" className="mb-4 w-full" disabled={pending || completingConfirmation} onClick={() => {
+          setCodeMode(!codeMode); setCodeEmail(""); setEmailCode(""); setError(null);
+        }}>
+          {codeMode ? "Use password instead" : "Sign in with an email code"}
+        </Button>
+      )}
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <Input
           id="login-email"
@@ -272,11 +293,17 @@ export function Login() {
           required
           value={email}
           error={emailError}
+          disabled={pending || !!codeEmail}
           onChange={(e) => setEmail(e.target.value)}
           onBlur={() =>
             setBlurred((previous) => ({ ...previous, email: true }))
           }
         />
+        {codeMode ? (codeEmail ? <>
+          <p role="status">If eligible, a code was requested for {codeEmail}.</p>
+          <Input id="login-email-code" label="Email verification code" type="text" inputMode="numeric" autoComplete="one-time-code" value={emailCode} maxLength={6} onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, ""))} />
+          <Button type="button" variant="secondary" disabled={pending} onClick={() => { setCodeEmail(""); setEmailCode(""); }}>Request another code or change email</Button>
+        </> : null) : <>
         <Input
           id="login-password"
           label={t("login.password")}
@@ -301,6 +328,7 @@ export function Login() {
             {t("login.forgot")}
           </Link>
         </div>
+        </>}
         <Button
           type="submit"
           className="w-full"
@@ -309,10 +337,10 @@ export function Login() {
             pending ||
             completingConfirmation ||
             !email.trim() ||
-            password.length < MIN_PASSWORD_LENGTH_LOCAL
+            (codeMode ? (!!codeEmail && emailCode.length !== 6) : password.length < MIN_PASSWORD_LENGTH_LOCAL)
           }
         >
-          {pending ? t("login.pending") : t("login.submit")}
+          {pending ? t("login.pending") : codeMode ? (codeEmail ? "Verify code" : "Send email code") : t("login.submit")}
         </Button>
       </form>
 
