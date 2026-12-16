@@ -142,6 +142,19 @@ function oauthAuthorizeUrl(
 }
 
 export const supabaseClient = {
+  async requestEmailSignInCode(email: string): Promise<void> {
+    const headers = await withCsrfHeaders({ "Content-Type": "application/json" });
+    const response = await fetch("/api/health/auth-resend-verification", {
+      method: "POST", credentials: "same-origin", headers,
+      body: JSON.stringify({ email, purpose: "email_sign_in" }),
+    });
+    if (!response.ok) throw new Error("Unable to request an email code. Try again later.");
+  },
+  verifyEmailCode(email: string, token: string) {
+    return request<AuthResponse>("/auth/v1/verify", {
+      method: "POST", body: JSON.stringify({ email, token, type: "email" }),
+    });
+  },
   verifyEmailTokenHash(
     tokenHash: string,
     type:
