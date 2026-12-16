@@ -1,8 +1,10 @@
 import { Router, type RequestHandler } from "express";
 import {
   createSignupConfirmation,
+  requestPasswordlessRegistration,
   resendSignupConfirmation,
   sendPasswordRecovery,
+  sendEmailSignInCode,
 } from "../services/authEmailDelivery.js";
 import { logger } from "../_core/logger.js";
 import {
@@ -32,6 +34,17 @@ export const resendConfirmationHandler: RequestHandler = async (req, res) => {
     return;
   }
   try {
+    if (req.body?.purpose === "email_sign_in") {
+      if (process.env.APPFORGE_EMAIL_OTP_ENABLED !== "true") {
+        res.status(503).json({ error: "Email code sign-in is unavailable." });
+        return;
+      }
+      await sendEmailSignInCode({ email, redirectTo: signupRedirect("/") });
+      res
+        .status(202)
+        .json({ message: "If eligible, an email code has been requested." });
+      return;
+    }
     if (req.body?.purpose === "password_recovery") {
       await sendPasswordRecovery({
         email,
@@ -80,6 +93,22 @@ function safeNext(value: unknown): string {
     : "/";
 }
 
+const PRIVILEGED_SIGNUP_FIELDS = [
+  "role",
+  "isOwner",
+  "is_owner",
+  "app_metadata",
+  "aal",
+  "owner",
+] as const;
+
+export function hasPrivilegedSignupClaim(body: unknown): boolean {
+  if (!body || typeof body !== "object") return false;
+  return PRIVILEGED_SIGNUP_FIELDS.some((key) =>
+    Object.prototype.hasOwnProperty.call(body, key),
+  );
+}
+
 function normalizePhone(value: unknown): string {
   if (typeof value !== "string") return "";
   const phone = value.trim().replace(/[\s()-]/g, "");
@@ -95,19 +124,60 @@ authSignupRouter.post("/signup", signupAbuseLimiter, async (req, res) => {
   const password =
     typeof req.body?.password === "string" ? req.body.password : "";
   const next = safeNext(req.body?.next);
+  const passwordless = req.body?.passwordless === true;
+
+  if (hasPrivilegedSignupClaim(req.body)) {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(400).json({
+      error: "That signup request is not allowed.",
+      code: "SIGNUP_PRIVILEGE_REJECTED",
+    });
+  }
 
   if (
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     email.length > 254 ||
     (req.body?.phone && !phone) ||
-    password.length < 8
+    (!passwordless && password.length < 8)
   ) {
     res.setHeader("Cache-Control", "no-store");
     return res.status(400).json({
-      error:
-        "A valid email and password of at least 8 characters are required. If provided, the mobile number must use international format.",
+      error: passwordless
+        ? "A valid email is required. If provided, the mobile number must use international format."
+        : "A valid email and password of at least 8 characters are required. If provided, the mobile number must use international format.",
       code: "INVALID_SIGNUP_INPUT",
     });
+  }
+
+  if (passwordless) {
+    if (process.env.APPFORGE_EMAIL_OTP_ENABLED !== "true") {
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(503).json({
+        error: "Email code registration is unavailable.",
+        code: "EMAIL_OTP_DISABLED",
+      });
+    }
+    try {
+      await requestPasswordlessRegistration({
+        email,
+        phone,
+        redirectTo: signupRedirect(next),
+      });
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(202).json({
+        message: "If eligible, a verification code has been sent.",
+        confirmationSent: true,
+        phoneVerificationRequired: false,
+      });
+    } catch (error) {
+      logger.error({ error }, "passwordless_registration_delivery_failed");
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(503).json({
+        error:
+          "We could not create and verify your account right now. Please try again shortly.",
+        code: "CONFIRMATION_DELIVERY_FAILED",
+      });
+    }
   }
 
   try {

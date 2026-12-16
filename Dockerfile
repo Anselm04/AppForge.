@@ -2,7 +2,7 @@
 # AppForge Dockerfile - production is the final (default) stage
 # ============================================================
 
-FROM node:22-alpine AS deps
+FROM public.ecr.aws/docker/library/node:22-alpine AS deps
 WORKDIR /app
 ENV HUSKY=0
 RUN apk add --no-cache python3 make g++ linux-headers
@@ -12,7 +12,7 @@ COPY package.json package-lock.json ./
 # scripts must be disabled rather than running prepare against missing files.
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
-FROM node:22-alpine AS builder
+FROM public.ecr.aws/docker/library/node:22-alpine AS builder
 WORKDIR /app
 ENV HUSKY=0
 RUN apk add --no-cache python3 make g++ linux-headers
@@ -32,7 +32,7 @@ RUN npm run build \
   && test -f /app/dist/server.js \
   && test -f /app/dist/client/index.html
 
-FROM node:22-alpine AS production
+FROM public.ecr.aws/docker/library/node:22-alpine AS production
 # The runtime image must not install Fly tooling or make network requests to
 # Fly during independent builds. Fly CLI belongs on a deployment operator host.
 RUN apk add --no-cache dumb-init curl bash chromium bubblewrap su-exec \

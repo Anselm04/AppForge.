@@ -142,6 +142,57 @@ function oauthAuthorizeUrl(
 }
 
 export const supabaseClient = {
+  async requestEmailSignInCode(email: string): Promise<void> {
+    const headers = await withCsrfHeaders({
+      "Content-Type": "application/json",
+    });
+    const response = await fetch("/api/health/auth-resend-verification", {
+      method: "POST",
+      credentials: "same-origin",
+      headers,
+      body: JSON.stringify({ email, purpose: "email_sign_in" }),
+    });
+    if (!response.ok) {
+      throw new Error("Unable to request an email code. Try again later.");
+    }
+  },
+  async requestPasswordlessRegistration(
+    email: string,
+    phone: string,
+    next = "/",
+  ): Promise<void> {
+    const headers = await withCsrfHeaders({
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    });
+    const response = await fetch("/api/health/auth-signup", {
+      method: "POST",
+      credentials: "same-origin",
+      headers,
+      body: JSON.stringify({
+        email,
+        phone,
+        next,
+        passwordless: true,
+      }),
+    });
+    const body = await response.json().catch(() => null);
+    if (!response.ok) {
+      throw new Error(
+        body?.error || `Unable to create account (${response.status})`,
+      );
+    }
+  },
+  verifyEmailCode(
+    email: string,
+    token: string,
+    type: "email" | "signup" = "email",
+  ) {
+    return request<AuthResponse>("/auth/v1/verify", {
+      method: "POST",
+      body: JSON.stringify({ email, token, type }),
+    });
+  },
   verifyEmailTokenHash(
     tokenHash: string,
     type:

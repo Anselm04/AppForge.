@@ -1191,3 +1191,11 @@ Both verified-secret history scanning workflows use immutable TruffleHog 3.99.8 
 ## CodeQL paired security update — PRs #296/#297
 
 CodeQL init and analyze are both pinned to verified v4.39.3 SHA `33d7b85da1a04171e211befe2c739303b9a4c066`. Their analysis scope and recovery invariants remain intact, with the Fly production deployment job and capacity guard still disabled.
+
+## Passwordless email codes — 17 December 2026
+
+- Customer registration and returning sign-in can request a six-digit Supabase email code. Password signup, confirmation links and password recovery remain.
+- No new AppForge secret, identity table or OTP store is introduced. Issuance, expiry, replay rejection and session creation stay with Supabase Auth.
+- Abuse limiting remains the existing authentication rate limit and CSRF boundary. Owner MFA is unchanged. Client-supplied owner or role fields are rejected.
+- Templates live in `docs/engineering/email-templates/`. They are not deployed by this change. SPF, DKIM and DMARC remain operator DNS work and are not recovery evidence until configured on the sending domain.
+- Live delivery, latency and large-scale registration are not part of this recovery record.

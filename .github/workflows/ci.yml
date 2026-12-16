@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 15
     services:
       manager-test-postgres:
-        image: postgres:17-alpine
+        image: public.ecr.aws/docker/library/postgres:17-alpine
         env:
           POSTGRES_PASSWORD: fixture-only-password
           POSTGRES_DB: appforge_manager_test
@@ -189,6 +189,11 @@ jobs:
             src/__tests__/selfHealingRecoveryGuardrails.test.ts \
             src/__tests__/section29CiReleaseInfrastructure.test.ts \
             src/__tests__/section30FinalProductFactoryFlow.test.ts
+      - name: Prime the official Node 22 Alpine image from the public ECR mirror
+        run: |
+          set -euo pipefail
+          docker pull public.ecr.aws/docker/library/node:22-alpine
+          docker tag public.ecr.aws/docker/library/node:22-alpine node:22-alpine
       - name: Verify real isolated Docker build flow without customer data
         run: npx tsx scripts/verify-docker-build-flow.ts
 

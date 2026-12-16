@@ -637,6 +637,64 @@ export async function signIn(
 
 export const emailLogin = signIn;
 
+export async function requestEmailSignInCode(email: string): Promise<void> {
+  await supabaseClient.requestEmailSignInCode(email.trim().toLowerCase());
+}
+
+export async function requestPasswordlessRegistration(
+  email: string,
+  phone: string,
+  next = "/",
+): Promise<void> {
+  await supabaseClient.requestPasswordlessRegistration(
+    email.trim().toLowerCase(),
+    phone.trim() ? normalizePhone(phone) : "",
+    safeAuthDestination(next),
+  );
+}
+
+const emailCodeInFlight = new Set<string>();
+
+export async function verifyEmailCode(
+  email: string,
+  code: string,
+  type: "email" | "signup" = "email",
+): Promise<AppForgeSession> {
+  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedCode = code.trim();
+  if (!/^\d{6}$/.test(normalizedCode)) {
+    throw new Error("Enter the six-digit email code.");
+  }
+  if (type !== "email" && type !== "signup") {
+    throw new Error("Email code verification failed.");
+  }
+  if (emailCodeInFlight.has(normalizedEmail)) {
+    throw new Error("Email code verification is already in progress.");
+  }
+  emailCodeInFlight.add(normalizedEmail);
+  try {
+    const generation = sessionGeneration;
+    const result = await supabaseClient.verifyEmailCode(
+      normalizedEmail,
+      normalizedCode,
+      type,
+    );
+    const session = sessionFromAuth(result);
+    if (!session || generation !== sessionGeneration) {
+      throw new Error("Email code verification failed.");
+    }
+    sessionGeneration += 1;
+    saveSession(session);
+    await syncServerSessionBestEffort(
+      session.accessToken!,
+      result.refresh_token,
+    );
+    return session;
+  } finally {
+    emailCodeInFlight.delete(normalizedEmail);
+  }
+}
+
 // Retained only for explicit phone-only auth flows. Account signup verification
 // uses the linked authenticated-account Twilio flow instead, so it cannot create
 // a second identity for the same person.

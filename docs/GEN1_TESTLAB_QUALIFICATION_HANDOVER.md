@@ -39,3 +39,15 @@ Use the existing modules. Do not rebuild them inside TestLab.
 - Owner-locked issue #439 stays deferred.
 - Sentry major migration (issue #247) is not part of this freeze.
 - Netlify, Fly, and GitHub Pages stay unavailable until the customer supplies their own account. Platform tokens must not be used.
+
+## Passwordless email qualification record
+
+Recorded for TrillionAI-TestLab. This is not a TestLab pass and not a production claim.
+
+| Check | Status | What was actually run |
+| --- | --- | --- |
+| Live transactional email delivery | NOT_EXECUTED | No mailbox, SMTP provider or production send was used. Templates are source files only. |
+| Delivery latency | NOT_EXECUTED | No live samples were collected, so no latency figure is reported. |
+| Large-scale concurrent registration | NOT_EXECUTED | No capacity run was executed. Offline tests cover only the local rate limit, duplicate-account response, invalid/expired/reused codes and one overlapping verification. |
+
+Do not promote these rows to qualified without independent TestLab evidence bound to the exact AppForge revision.
