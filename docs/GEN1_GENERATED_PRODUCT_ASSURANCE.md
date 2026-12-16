@@ -77,6 +77,12 @@ Batch completed in source, not as an independent qualification. Resume from this
 
 ### Engineering freeze — Generation 1.0 source scope
 
+The earlier pin `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` remains the historical record below. Owner-directed passwordless email registration landed after that pin. The freeze is restored at the verified main revision `7ad6520db87c06abfa86fdd239ef5669f7aa0bf5` (pull request #449). This freezes further Generation 1.0 feature engineering. It is not legal certification, capacity qualification, or production acceptance.
+
+GitHub CI Pipeline [run 49900881118](https://github.com/Anselm04/AppForge./actions/runs/49900881118) on `7ad6520db87c06abfa86fdd239ef5669f7aa0bf5` succeeded for lint, typecheck, tests, security, product-factory validation, production build, and the release gate. Security Scanning [run 49900881140](https://github.com/Anselm04/AppForge./actions/runs/49900881140) and Recovery Readiness Audit [run 49900881049](https://github.com/Anselm04/AppForge./actions/runs/49900881049) also succeeded. The external Vercel status is not treated as a source pass or fail. Live transactional delivery, delivery latency, and large-scale concurrent registration stay `NOT_EXECUTED` in the handover. This restoration is documentation of that verified revision. It does not add runtime behavior.
+
+Historical record, not the current pin:
+
 Frozen at `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` plus the inventory-evidence contract on this change. This freezes further Generation 1.0 feature engineering. It is not legal certification, capacity qualification, or production acceptance.
 
 Reconciled against source, not reopened:
