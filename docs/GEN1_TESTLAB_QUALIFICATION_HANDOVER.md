@@ -6,7 +6,7 @@ AppForge source engineering for the locked Generation 1.0 acceptance scope is fr
 
 - Repository: `Anselm04/AppForge.` (trailing period).
 - Security repository name: `TrillionOS-Security`. Do not integrate TrillionAI Identity into AppForge.
-- Base revision reviewed: `6fc40d528b95457f3670e1d0a694b8ec2ac352fd`.
+- Base revision reviewed: `7ad6520db87c06abfa86fdd239ef5669f7aa0bf5`. The earlier pin `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` stays historical. CI on the restored pin: [run 49900881118](https://github.com/Anselm04/AppForge./actions/runs/49900881118).
 - Acceptance authority: `docs/GEN1_GENERATED_PRODUCT_ASSURANCE.md` (AF-SA-01–08) and `docs/SOURCE_OF_TRUTH.md`.
 - Prior functional checklist, still `NOT_EXECUTED` until TestLab runs it: AF-001–AF-019 in TrillionAI-TestLab `backend/src/appforge-qualification.js`.
 
