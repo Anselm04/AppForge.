@@ -205,7 +205,11 @@ export function Login() {
       await queryClient.invalidateQueries({ queryKey: ["auth"] });
       navigate(destinationForUser(meNow, next), { replace: true });
     } catch (err) {
-      setError(codeMode ? "Unable to complete email code sign-in. Check the code or try again later." : describeSignInError(err, t));
+      setError(
+        codeMode
+          ? "Unable to complete email code sign-in. Check the code or try again later."
+          : describeSignInError(err, t),
+      );
     } finally {
       submitting.current = false;
       setPending(false);
@@ -276,9 +280,18 @@ export function Login() {
       </Link>
 
       {import.meta.env.VITE_APPFORGE_EMAIL_OTP_ENABLED === "true" && (
-        <Button type="button" variant="secondary" className="mb-4 w-full" disabled={pending || completingConfirmation} onClick={() => {
-          setCodeMode(!codeMode); setCodeEmail(""); setEmailCode(""); setError(null);
-        }}>
+        <Button
+          type="button"
+          variant="secondary"
+          className="mb-4 w-full"
+          disabled={pending || completingConfirmation}
+          onClick={() => {
+            setCodeMode(!codeMode);
+            setCodeEmail("");
+            setEmailCode("");
+            setError(null);
+          }}
+        >
           {codeMode ? "Use password instead" : "Sign in with an email code"}
         </Button>
       )}
@@ -299,36 +312,65 @@ export function Login() {
             setBlurred((previous) => ({ ...previous, email: true }))
           }
         />
-        {codeMode ? (codeEmail ? <>
-          <p role="status">If eligible, a code was requested for {codeEmail}.</p>
-          <Input id="login-email-code" label="Email verification code" type="text" inputMode="numeric" autoComplete="one-time-code" value={emailCode} maxLength={6} onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, ""))} />
-          <Button type="button" variant="secondary" disabled={pending} onClick={() => { setCodeEmail(""); setEmailCode(""); }}>Request another code or change email</Button>
-        </> : null) : <>
-        <Input
-          id="login-password"
-          label={t("login.password")}
-          type="password"
-          autoComplete="current-password"
-          required
-          minLength={MIN_PASSWORD_LENGTH_LOCAL}
-          value={password}
-          error={passwordError}
-          onChange={(e) => setPassword(e.target.value)}
-          onBlur={() =>
-            setBlurred((previous) => ({ ...previous, password: true }))
-          }
-          showPasswordLabel={t("common.showPassword")}
-          hidePasswordLabel={t("common.hidePassword")}
-        />
-        <div className="flex justify-end">
-          <Link
-            to="/forgot-password"
-            className="text-sm font-medium text-forge-cyan hover:underline"
-          >
-            {t("login.forgot")}
-          </Link>
-        </div>
-        </>}
+        {codeMode ? (
+          codeEmail ? (
+            <>
+              <p role="status">
+                If eligible, a code was requested for {codeEmail}.
+              </p>
+              <Input
+                id="login-email-code"
+                label="Email verification code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                value={emailCode}
+                maxLength={6}
+                onChange={(e) =>
+                  setEmailCode(e.target.value.replace(/\D/g, ""))
+                }
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={pending}
+                onClick={() => {
+                  setCodeEmail("");
+                  setEmailCode("");
+                }}
+              >
+                Request another code or change email
+              </Button>
+            </>
+          ) : null
+        ) : (
+          <>
+            <Input
+              id="login-password"
+              label={t("login.password")}
+              type="password"
+              autoComplete="current-password"
+              required
+              minLength={MIN_PASSWORD_LENGTH_LOCAL}
+              value={password}
+              error={passwordError}
+              onChange={(e) => setPassword(e.target.value)}
+              onBlur={() =>
+                setBlurred((previous) => ({ ...previous, password: true }))
+              }
+              showPasswordLabel={t("common.showPassword")}
+              hidePasswordLabel={t("common.hidePassword")}
+            />
+            <div className="flex justify-end">
+              <Link
+                to="/forgot-password"
+                className="text-sm font-medium text-forge-cyan hover:underline"
+              >
+                {t("login.forgot")}
+              </Link>
+            </div>
+          </>
+        )}
         <Button
           type="submit"
           className="w-full"
@@ -337,10 +379,18 @@ export function Login() {
             pending ||
             completingConfirmation ||
             !email.trim() ||
-            (codeMode ? (!!codeEmail && emailCode.length !== 6) : password.length < MIN_PASSWORD_LENGTH_LOCAL)
+            (codeMode
+              ? !!codeEmail && emailCode.length !== 6
+              : password.length < MIN_PASSWORD_LENGTH_LOCAL)
           }
         >
-          {pending ? t("login.pending") : codeMode ? (codeEmail ? "Verify code" : "Send email code") : t("login.submit")}
+          {pending
+            ? t("login.pending")
+            : codeMode
+              ? codeEmail
+                ? "Verify code"
+                : "Send email code"
+              : t("login.submit")}
         </Button>
       </form>
 

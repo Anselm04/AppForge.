@@ -279,3 +279,7 @@ This is **source presence inspection only**, not runtime verification. The indep
 **Owner-invoked future smoke (not executed, requires separately configured provider secret and explicit consent):** `APPFORGE_REAL_GENERATION_SMOKE_CONFIRM=YES_I_AUTHORIZE_ONE_TEST_WITH_POSSIBLE_RETRIES npm run test:real-generation`. This test may incur provider costs when run; it checks minimal generated Flutter/Node source, not the entire customer journey. Do not run without a funded owner key and authorization.
 
 **Repair branch checkpoint:** `repair/reference-mapping-local-journey-20261116`; commit after each separate documentation/test change. Preserve default no-paid-services, no-new-keys, no billing changes, no production deployment, no Fly.
+
+## Passwordless email codes — 17 December 2026
+
+Owner-approved source extension on `engineering/passwordless-email-otp`. Supabase-managed six-digit registration and sign-in are implemented beside the existing password flow. Offline regression is in `src/__tests__/emailOtp.test.ts`, `src/__tests__/emailOtpRegistrationHttp.test.ts` and `src/__tests__/emailOtpVerify.test.ts`. Dependency pins: semver 6.3.2, semver 7.8.6, Vite 8.3.7. Live email delivery, latency and large-scale registration remain NOT_EXECUTED for TrillionAI-TestLab. No production deployment and no paid infrastructure were activated.

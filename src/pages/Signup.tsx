@@ -5,6 +5,7 @@ import {
   getSession,
   normalizePhone,
   safeAuthDestination,
+  requestPasswordlessRegistration,
   signUp,
   verifyEmailCode,
 } from "../lib/auth.js";
@@ -36,6 +37,9 @@ export function Signup() {
   const submitting = useRef(false);
   const [checkEmail, setCheckEmail] = useState(false);
   const [emailCode, setEmailCode] = useState("");
+  const [passwordlessMode, setPasswordlessMode] = useState(false);
+  const emailCodeEnabled =
+    import.meta.env.VITE_APPFORGE_EMAIL_OTP_ENABLED === "true";
   const [touchedEmail, setTouchedEmail] = useState(false);
   const [touchedPhone, setTouchedPhone] = useState(false);
 
@@ -101,11 +105,11 @@ export function Signup() {
       }
     }
 
-    if (password.length < MIN_PASSWORD_LENGTH) {
+    if (!passwordlessMode && password.length < MIN_PASSWORD_LENGTH) {
       setError(t("signup.minChars"));
       return;
     }
-    if (password !== confirm) {
+    if (!passwordlessMode && password !== confirm) {
       setError(t("signup.mismatch"));
       return;
     }
@@ -113,6 +117,15 @@ export function Signup() {
     submitting.current = true;
     setPending(true);
     try {
+      if (passwordlessMode) {
+        await requestPasswordlessRegistration(
+          email.trim(),
+          normalizedPhone,
+          next,
+        );
+        setCheckEmail(true);
+        return;
+      }
       await signUp(email.trim(), normalizedPhone, password, next);
       if (getSession()) {
         await queryClient.invalidateQueries({ queryKey: ["auth"] });
@@ -137,11 +150,17 @@ export function Signup() {
     setPending(true);
     setError(null);
     try {
-      await verifyEmailCode(email, emailCode);
+      await verifyEmailCode(
+        email,
+        emailCode,
+        passwordlessMode ? "email" : "signup",
+      );
       await queryClient.invalidateQueries({ queryKey: ["auth"] });
       navigate(next, { replace: true });
     } catch {
-      setError("Unable to verify email code. Check the code or request another email.");
+      setError(
+        "Unable to verify email code. Check the code or request another email.",
+      );
     } finally {
       submitting.current = false;
       setPending(false);
@@ -180,11 +199,48 @@ export function Signup() {
             Confirm your email first, then sign in to your AppForge account.
             Ordinary customers do not need SMS verification.
           </p>
-          {import.meta.env.VITE_APPFORGE_EMAIL_OTP_ENABLED === "true" && (
+          {emailCodeEnabled && (
             <form onSubmit={confirmByCode} className="space-y-3">
-              <Input id="signup-email-code" label="Email verification code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={emailCode} onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, ""))} />
+              <Input
+                id="signup-email-code"
+                label="Email verification code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={emailCode}
+                onChange={(event) =>
+                  setEmailCode(event.target.value.replace(/\D/g, ""))
+                }
+              />
               {error && <p role="alert">{error}</p>}
-              <Button type="submit" className="w-full" loading={pending} disabled={pending || emailCode.length !== 6}>Verify email code</Button>
+              <Button
+                type="submit"
+                className="w-full"
+                loading={pending}
+                disabled={pending || emailCode.length !== 6}
+              >
+                Verify email code
+              </Button>
+              {passwordlessMode && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="w-full"
+                  disabled={pending}
+                  onClick={() => {
+                    setEmailCode("");
+                    setError(null);
+                    void requestPasswordlessRegistration(
+                      email.trim(),
+                      phone,
+                      next,
+                    );
+                  }}
+                >
+                  Resend email code
+                </Button>
+              )}
             </form>
           )}
           <Button
@@ -207,7 +263,11 @@ export function Signup() {
   return (
     <AuthShell
       title={t("signup.title")}
-      subtitle="Create your AppForge account with an email and password. Mobile number is optional; email confirmation is required."
+      subtitle={
+        passwordlessMode
+          ? "Create your AppForge account with an email verification code. A password and mobile number are optional."
+          : "Create your AppForge account with an email and password. Mobile number is optional; email confirmation is required."
+      }
       footer={
         <>
           {t("signup.hasAccount")}{" "}
@@ -261,34 +321,56 @@ export function Signup() {
           Use international format including the country code. New Zealand
           example: +64 followed by your number without the first 0.
         </p>
-        <div>
-          <Input
-            id="signup-password"
-            label={t("signup.password")}
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={MIN_PASSWORD_LENGTH}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            showPasswordLabel={t("common.showPassword")}
-            hidePasswordLabel={t("common.hidePassword")}
-          />
-          <PasswordStrengthMeter password={password} />
-        </div>
-        <Input
-          id="signup-confirm"
-          label={t("signup.confirm")}
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={MIN_PASSWORD_LENGTH}
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          error={confirmError}
-          showPasswordLabel={t("common.showPassword")}
-          hidePasswordLabel={t("common.hidePassword")}
-        />
+        {emailCodeEnabled && (
+          <Button
+            type="button"
+            variant="secondary"
+            className="w-full"
+            disabled={pending}
+            onClick={() => {
+              setPasswordlessMode((current) => !current);
+              setError(null);
+              setPassword("");
+              setConfirm("");
+            }}
+          >
+            {passwordlessMode
+              ? "Use a password instead"
+              : "Register with an email code"}
+          </Button>
+        )}
+        {passwordlessMode ? null : (
+          <>
+            <div>
+              <Input
+                id="signup-password"
+                label={t("signup.password")}
+                type="password"
+                autoComplete="new-password"
+                required
+                minLength={MIN_PASSWORD_LENGTH}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                showPasswordLabel={t("common.showPassword")}
+                hidePasswordLabel={t("common.hidePassword")}
+              />
+              <PasswordStrengthMeter password={password} />
+            </div>
+            <Input
+              id="signup-confirm"
+              label={t("signup.confirm")}
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={MIN_PASSWORD_LENGTH}
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              error={confirmError}
+              showPasswordLabel={t("common.showPassword")}
+              hidePasswordLabel={t("common.hidePassword")}
+            />
+          </>
+        )}
         <Button
           type="submit"
           className="w-full"
@@ -296,11 +378,16 @@ export function Signup() {
           disabled={
             pending ||
             !email.trim() ||
-            password.length < MIN_PASSWORD_LENGTH ||
-            confirm.length < MIN_PASSWORD_LENGTH
+            (!passwordlessMode &&
+              (password.length < MIN_PASSWORD_LENGTH ||
+                confirm.length < MIN_PASSWORD_LENGTH))
           }
         >
-          {pending ? t("signup.pending") : t("signup.submit")}
+          {pending
+            ? t("signup.pending")
+            : passwordlessMode
+              ? "Send email code"
+              : t("signup.submit")}
         </Button>
       </form>
     </AuthShell>

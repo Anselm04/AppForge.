@@ -141,3 +141,52 @@ export async function sendEmailSignInCode(input: {
     // Neutral response for provider failures and unknown accounts, as in Identity.
   }
 }
+
+function isDuplicateIdentityError(error: AuthErrorLike): boolean {
+  const code = error.code || "";
+  if (
+    ["user_already_exists", "email_exists", "user_already_registered"].includes(
+      code,
+    )
+  ) {
+    return true;
+  }
+  return /already registered|already exists|duplicate/i.test(
+    error.message || "",
+  );
+}
+
+/**
+ * Passwordless registration uses the provider OTP lifecycle. Supabase creates
+ * at most one identity per email and delivers the six-digit code. No password,
+ * phone, local user row, or privileged claim is required or accepted.
+ * Existing accounts are not duplicated: a provider duplicate response stays
+ * neutral and does not open a second identity.
+ */
+export async function requestPasswordlessRegistration(input: {
+  email: string;
+  phone: string;
+  redirectTo: string;
+}): Promise<void> {
+  const client = publicAuthClient();
+  const { error } = await client.auth.signInWithOtp({
+    email: input.email,
+    options: {
+      shouldCreateUser: true,
+      emailRedirectTo: input.redirectTo,
+      data: input.phone
+        ? {
+            signup_phone: input.phone,
+            signup_phone_verified: false,
+          }
+        : {},
+    },
+  });
+  if (
+    error &&
+    !isNonEnumeratingAuthError(error) &&
+    !isDuplicateIdentityError(error)
+  ) {
+    throw error;
+  }
+}

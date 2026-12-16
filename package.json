@@ -98,7 +98,25 @@
     "source-map-js": "1.2.2",
     "postcss-selector-parser": "7.1.6",
     "ws": "^8.22.3",
-    "cross-spawn": "^7.1.1"
+    "cross-spawn": "^7.1.1",
+    "@composio/core": {
+      "semver": "7.8.6"
+    },
+    "bullmq": {
+      "semver": "7.8.6"
+    },
+    "node-abi": {
+      "semver": "7.8.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "semver": "7.8.6"
+    },
+    "@babel/core": {
+      "semver": "6.3.2"
+    },
+    "@babel/helper-compilation-targets": {
+      "semver": "6.3.2"
+    }
   },
   "devDependencies": {
     "@eslint/js": "8.57.1",
@@ -127,7 +145,7 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.7.0",
     "typescript-7": "npm:typescript@7.0.2",
-    "vite": "^8.3.5",
+    "vite": "8.3.7",
     "vitest": "^5.0.5"
   }
 }

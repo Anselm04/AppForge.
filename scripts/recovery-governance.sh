@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Recovery review (17 December 2026): passwordless email registration and
+# sign-in use the existing Supabase OTP lifecycle. AppForge does not add an
+# identity store, OTP table, mail provider, or recovery secret. Password
+# signup, confirmation links, password recovery, session cookies, billing and
+# owner MFA stay in place. A customer email code cannot set owner or AAL
+# claims. Restore still means Supabase Auth configuration, the authentication
+# email transport, shared Redis abuse limits, and the existing session keys.
+# Live mailbox delivery is not a recovery pass and is not claimed here.
+
 # Recovery review (3 November 2026): front-door authentication is restored to
 # the selected provider boundary. Supabase Auth owns identity plus signup,
 # confirmation, resend, recovery, reauthentication and email-change lifecycle;

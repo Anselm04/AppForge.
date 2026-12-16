@@ -5,7 +5,11 @@ import { summarizeTeamIntegrations } from "../config/teamIntegrations.js";
 import { logger } from "../_core/logger.js";
 import { getStartupReadiness } from "../services/startupState.js";
 import { checkSharedRedis } from "../middleware/rateLimiter.js";
-import { createSignupConfirmation } from "../services/authEmailDelivery.js";
+import {
+  createSignupConfirmation,
+  requestPasswordlessRegistration,
+} from "../services/authEmailDelivery.js";
+import { hasPrivilegedSignupClaim } from "./authSignup.js";
 import {
   incrementOperationalMetric,
   setOperationalGauge,
@@ -195,18 +199,58 @@ router.post(
     const password =
       typeof req.body?.password === "string" ? req.body.password : "";
     const next = safeNext(req.body?.next);
+    const passwordless = req.body?.passwordless === true;
+
+    if (hasPrivilegedSignupClaim(req.body)) {
+      return res.status(400).json({
+        error: "That signup request is not allowed.",
+        code: "SIGNUP_PRIVILEGE_REJECTED",
+      });
+    }
 
     if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       email.length > 254 ||
       (req.body?.phone && !phone) ||
-      password.length < 8
+      (!passwordless && password.length < 8)
     ) {
       return res.status(400).json({
-        error:
-          "A valid email and password of at least 8 characters are required. If provided, the mobile number must use international format.",
+        error: passwordless
+          ? "A valid email is required. If provided, the mobile number must use international format."
+          : "A valid email and password of at least 8 characters are required. If provided, the mobile number must use international format.",
         code: "INVALID_SIGNUP_INPUT",
       });
+    }
+
+    if (passwordless) {
+      if (process.env.APPFORGE_EMAIL_OTP_ENABLED !== "true") {
+        return res.status(503).json({
+          error: "Email code registration is unavailable.",
+          code: "EMAIL_OTP_DISABLED",
+        });
+      }
+      try {
+        await requestPasswordlessRegistration({
+          email,
+          phone,
+          redirectTo: signupRedirect(next),
+        });
+        return res.status(202).json({
+          message: "If eligible, a verification code has been sent.",
+          confirmationSent: true,
+          phoneVerificationRequired: false,
+        });
+      } catch (error) {
+        logger.error({ error }, "passwordless_registration_delivery_failed");
+        incrementOperationalMetric(
+          "appforge_auth_confirmation_delivery_failures_total",
+        );
+        return res.status(503).json({
+          error:
+            "We could not create and verify your account right now. Please try again shortly.",
+          code: "CONFIRMATION_DELIVERY_FAILED",
+        });
+      }
     }
 
     try {
