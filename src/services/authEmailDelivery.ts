@@ -185,7 +185,8 @@ export async function requestPasswordlessRegistration(input: {
   if (
     error &&
     !isNonEnumeratingAuthError(error) &&
-    !isDuplicateIdentityError(error)
+    !isDuplicateIdentityError(error) &&
+    error.code !== "over_email_send_rate_limit"
   ) {
     throw error;
   }

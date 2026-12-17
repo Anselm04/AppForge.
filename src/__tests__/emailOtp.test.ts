@@ -76,6 +76,20 @@ describe("provider-managed email sign-in code", () => {
     expect(signInWithOtp.mock.calls[0][0].options.shouldCreateUser).toBe(true);
   });
 
+  it("keeps a provider-throttled email resend neutral without retrying delivery", async () => {
+    signInWithOtp.mockResolvedValue({
+      error: { code: "over_email_send_rate_limit" },
+    });
+    await expect(
+      requestPasswordlessRegistration({
+        email: "pending@example.invalid",
+        phone: "",
+        redirectTo: "https://app.example.invalid/login",
+      }),
+    ).resolves.toBeUndefined();
+    expect(signInWithOtp).toHaveBeenCalledTimes(1);
+  });
+
   it("surfaces provider failures that are not duplicate or unknown-account responses", async () => {
     signInWithOtp.mockResolvedValue({
       error: { code: "over_request_rate_limit", message: "rate limit" },

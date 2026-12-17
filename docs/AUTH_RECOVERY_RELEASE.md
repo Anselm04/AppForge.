@@ -6,8 +6,9 @@ This candidate restores the public signed-out home, keeps the private builder be
 
 - `PUBLIC_APP_URL` (or `APP_URL`) must be a trusted HTTPS origin. Confirmation redirects never use the request Host header.
 - `SUPABASE_SERVICE_ROLE_KEY` and the configured Supabase URL are required for initial signup confirmation-link generation.
-- Outbound customer/authentication mail uses Twilio Email with `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and a verified `TWILIO_EMAIL_FROM` (or the existing explicit `APPFORGE_EMAIL_FROM` alias). The owner's private inbox must never become the default sender or customer recipient. Twilio Verify handles SMS. Cloudflare manages the domain/DNS and inbound support forwarding only.
-- Configure Supabase's signed Send Email Hook at `/api/auth/email-hook` using `SUPABASE_SEND_EMAIL_HOOK_SECRET` so resends, email changes and password verification also use Twilio. Keep the hook signature and replay checks intact; switching the email provider does not remove Supabase's signed-hook requirement.
+- Supabase Auth delivers registration codes, verification, password recovery and email-change messages through its configured mail transport.
+- AppForge customer notifications use `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and a verified `TWILIO_EMAIL_FROM` or `APPFORGE_EMAIL_FROM`. The owner's private inbox must never become the default sender or customer recipient.
+- Owner SMS MFA still requires Twilio Verify. Cloudflare manages DNS and inbound support forwarding.
 - Retain shared `REDIS_URL` production coordination. Signup and resend share the same auth abuse bucket across Fly machines.
 
 Configuration validation is evidence of configured values, not evidence of delivered mail. Production must pass signup, received confirmation, confirmation consumption, login, logout, relogin, reset and resend with controlled accounts. Never approve paying-customer readiness based on these local tests alone.
