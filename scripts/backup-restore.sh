@@ -37,30 +37,21 @@ if [ ! -r "$CHECKSUM_FILE" ]; then
   exit 1
 fi
 
-if command -v sha256sum >/dev/null 2>&1; then
-  (cd "$(dirname "$BACKUP_FILE")" && sha256sum -c "$(basename "$BACKUP_FILE").sha256")
-elif command -v shasum >/dev/null 2>&1; then
-  expected=$(awk '{print $1}' "$CHECKSUM_FILE")
-  actual=$(shasum -a 256 "$BACKUP_FILE" | awk '{print $1}')
-  if [ "$expected" != "$actual" ]; then
-    echo "Backup checksum verification failed." >&2
-    exit 1
-  fi
-else
-  echo "A SHA-256 utility (sha256sum or shasum) is required." >&2
-  exit 1
-fi
+source "$(dirname "${BASH_SOURCE[0]}")/backup-checksum.sh"
+verify_backup_checksum "$BACKUP_FILE"
 
 DB_NAME=$(DATABASE_URL="$DATABASE_URL" node -e '
   const url = new URL(process.env.DATABASE_URL);
   const name = decodeURIComponent(url.pathname.replace(/^\//, ""));
-  if (!name) process.exit(1);
+  if (!name || /[\x00-\x1f\x7f]/.test(name) || url.searchParams.has("dbname")) process.exit(1);
+  // Reserve space for the suffix in the 63-byte PostgreSQL identifier.
+  if (Buffer.byteLength(name + "_restore") > 63) process.exit(1);
   process.stdout.write(name);
-')
+') || { echo "Invalid database name for an isolated restore." >&2; exit 1; }
 RESTORE_DB="${DB_NAME}_restore"
 RESTORE_DATABASE_URL=$(DATABASE_URL="$DATABASE_URL" TARGET_DB="$RESTORE_DB" node -e '
   const url = new URL(process.env.DATABASE_URL);
-  url.pathname = "/" + process.env.TARGET_DB;
+  url.pathname = "/" + encodeURIComponent(process.env.TARGET_DB);
   process.stdout.write(url.toString());
 ')
 
@@ -72,8 +63,25 @@ if [ "$confirm" != "yes" ]; then
   exit 0
 fi
 
+psql_admin() {
+  psql -X "$DATABASE_URL" -v ON_ERROR_STOP=1 -v restore_db="$RESTORE_DB"
+}
+
+created=false
+restored=false
+cleanup() {
+  if "$created" && ! "$restored"; then
+    psql_admin <<< 'DROP DATABASE :"restore_db";' >/dev/null ||
+      echo "Failed to remove incomplete restore database: $RESTORE_DB" >&2
+  fi
+  if [ -n "$TEMP_FILE" ]; then
+    rm -f "$TEMP_FILE"
+  fi
+}
+
 RESTORE_FILE="$BACKUP_FILE"
 TEMP_FILE=""
+trap cleanup EXIT
 case "$BACKUP_FILE" in
   *.gz)
     TEMP_FILE=$(mktemp /tmp/appforge-db-restore.XXXXXX.sql)
@@ -87,16 +95,10 @@ case "$BACKUP_FILE" in
     ;;
 esac
 
-cleanup() {
-  if [ -n "$TEMP_FILE" ]; then
-    rm -f "$TEMP_FILE"
-  fi
-}
-trap cleanup EXIT
-
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "DROP DATABASE IF EXISTS \"$RESTORE_DB\";"
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE \"$RESTORE_DB\";"
-psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -f "$RESTORE_FILE"
+# CREATE fails if a previous or concurrent restore already owns this name.
+psql_admin <<< 'CREATE DATABASE :"restore_db";'
+created=true
+psql -X "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f "$RESTORE_FILE"
 
 if [ -f package.json ] && grep -q '"db:migrate"' package.json; then
   echo "[$(date)] Applying authoritative migration chain to restored database"
@@ -109,6 +111,7 @@ if ! [[ "$TABLE_COUNT" =~ ^[0-9]+$ ]] || [ "$TABLE_COUNT" -lt 1 ]; then
   exit 1
 fi
 
+restored=true
 echo "[$(date)] Database restored and migrated successfully to: $RESTORE_DB"
 echo "Public tables restored: $TABLE_COUNT"
 echo "Do not promote this database until readiness, integrity, billing/auth boundary, and customer-flow checks pass."
