@@ -16,8 +16,6 @@ const baseProductionEnv = {
   TWILIO_AUTH_TOKEN: "t".repeat(40),
   TWILIO_VERIFY_SERVICE_SID: "VA" + "b".repeat(32),
   TWILIO_EMAIL_FROM: "accounts@example.com",
-  SUPABASE_SEND_EMAIL_HOOK_SECRET:
-    "v1,whsec_" + Buffer.alloc(32, 1).toString("base64"),
   BUILT_IN_FORGE_API_KEY: "forge_" + "x".repeat(40),
   REDIS_URL: "rediss://example.invalid:6379",
   STRIPE_SECRET_KEY: "sk_live_" + "x".repeat(40),
@@ -32,18 +30,17 @@ const baseProductionEnv = {
 };
 
 describe("production environment validation", () => {
-  it("requires an explicit Twilio sender and a signed identity-provider hook", () => {
+  it("requires a sender for production customer notifications", () => {
     const result = validateEnv({
       ...baseProductionEnv,
       TWILIO_EMAIL_FROM: undefined,
-      SUPABASE_SEND_EMAIL_HOOK_SECRET: undefined,
     });
     expect(result.valid).toBe(false);
-    expect(result.errors.join("\n")).toContain(
-      "Twilio authentication email requires",
+    expect(result.errors).toContain(
+      "Twilio customer notifications require TWILIO_EMAIL_FROM (or APPFORGE_EMAIL_FROM) in production.",
     );
   });
-  it("accepts Twilio email and SMS without any Cloudflare sending credentials", () => {
+  it("accepts the provider-managed auth lifecycle without a legacy email hook or Cloudflare sender", () => {
     const result = validateEnv(baseProductionEnv);
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
