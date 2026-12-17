@@ -60,7 +60,6 @@ export interface EnvConfig {
   RESEND_API_KEY?: string;
   TWILIO_EMAIL_FROM?: string;
   APPFORGE_EMAIL_FROM?: string;
-  SUPABASE_SEND_EMAIL_HOOK_SECRET?: string;
   VERCEL_TOKEN?: string;
   VERCEL_TEAM_ID?: string;
   NETLIFY_AUTH_TOKEN?: string;
@@ -349,25 +348,13 @@ export function validateEnv(
     );
   }
 
-  if (isProduction) {
-    const missingEmail = [
-      ["TWILIO_ACCOUNT_SID", config.TWILIO_ACCOUNT_SID],
-      ["TWILIO_AUTH_TOKEN", config.TWILIO_AUTH_TOKEN],
-      [
-        "TWILIO_EMAIL_FROM (or APPFORGE_EMAIL_FROM)",
-        config.TWILIO_EMAIL_FROM || config.APPFORGE_EMAIL_FROM,
-      ],
-      [
-        "SUPABASE_SEND_EMAIL_HOOK_SECRET",
-        config.SUPABASE_SEND_EMAIL_HOOK_SECRET,
-      ],
-    ]
-      .filter(([, value]) => !value)
-      .map(([name]) => name);
-    if (missingEmail.length)
-      errors.push(
-        `Twilio authentication email requires ${missingEmail.join(", ")} in production.`,
-      );
+  if (
+    isProduction &&
+    !(config.TWILIO_EMAIL_FROM || config.APPFORGE_EMAIL_FROM)?.trim()
+  ) {
+    errors.push(
+      "Twilio customer notifications require TWILIO_EMAIL_FROM (or APPFORGE_EMAIL_FROM) in production.",
+    );
   }
 
   if (!config.VERCEL_TOKEN) {
@@ -476,7 +463,7 @@ export function getEnvSummary(
         : "❌"
     }`,
     `  Vanta: ${config.VANTA_WORKSPACE_ID && config.VANTA_API_TOKEN ? "✅" : "⚠️"}`,
-    `  Twilio Email: ${config.TWILIO_ACCOUNT_SID && config.TWILIO_AUTH_TOKEN && (config.TWILIO_EMAIL_FROM || config.APPFORGE_EMAIL_FROM) && config.SUPABASE_SEND_EMAIL_HOOK_SECRET ? "✅" : "❌"}`,
+    `  Twilio Email: ${config.TWILIO_ACCOUNT_SID && config.TWILIO_AUTH_TOKEN && (config.TWILIO_EMAIL_FROM || config.APPFORGE_EMAIL_FROM) ? "✅" : "❌"}`,
     `  Vercel Deploy: ${config.VERCEL_TOKEN ? "✅" : "⚠️"}`,
     `  LLM Provider: ${llmReady(config) ? "✅" : "❌ (at least one supported provider required)"}`,
     `  Redis: ${config.REDIS_URL ? "✅" : isProductionSummary(config) ? "❌ (required for multi-machine production)" : "⚠️"}`,
