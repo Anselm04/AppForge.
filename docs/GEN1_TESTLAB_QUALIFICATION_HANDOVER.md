@@ -51,3 +51,17 @@ Recorded for TrillionAI-TestLab. This is not a TestLab pass and not a production
 | Large-scale concurrent registration | NOT_EXECUTED | No capacity run was executed. Offline tests cover only the local rate limit, duplicate-account response, invalid/expired/reused codes and one overlapping verification. |
 
 Do not promote these rows to qualified without independent TestLab evidence bound to the exact AppForge revision.
+
+
+## Unresolved operational failures — 17 December 2026
+
+These rows are not passwordless source defects. GitHub source CI on the freeze revision succeeded. The failures below were read from workflow logs or reproduced directly. They stay unresolved because repairing them requires production infrastructure that is not authorized. The customer-flow smoke was not retargeted and was not skipped.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Production customer entry | FAILED, unresolved | [Run 49922814605](https://github.com/Anselm04/AppForge./actions/runs/49922814605) on `5bd6a6ec48cc8ee9591ea47313300eb1d145bd81`. Job `Verify live customer entry flow` ran `curl` against `https://appforge-unfurling-moon-9058.fly.dev/api/health/live`. Result: `curl: (6) Could not resolve host`, exit 1 after six retries. The same hostname did not resolve in an independent check on 17 December 2026. The same class of failure already occurred on earlier main `90267ce057b7b817e354455df9b3586592c3495b` (runs 49825424578, 49712369516, 49492869559). |
+| Production database recovery | FAILED, unresolved | [Run 49817119672](https://github.com/Anselm04/AppForge./actions/runs/49817119672) on `90267ce057b7b817e354455df9b3586592c3495b`, before the passwordless merge. The job exits 1 when `DATABASE_URL` or `OFFSITE_BACKUP_PASSPHRASE` is unset. Those secrets were not created here. |
+| Grok Build notification at 10:10 NZDT | UNRESOLVED | The notification text was `Build failed`. No original command, repository or revision log for that notification is in this repository. A later workspace log starting `2026-12-17T00:28:28Z` contains no build command. Passing GitHub CI is not evidence that this notification was a source pass. |
+| Local AppForge regression on the same main revision | PASSED | `npx vitest run` on `5bd6a6ec48cc8ee9591ea47313300eb1d145bd81`: 404 files (402 passed, 2 skipped), 2207 tests (2190 passed, 17 skipped), exit 0. `npm audit` reported 0 vulnerabilities across 738 dependencies. This is local source evidence, not a production qualification. |
+
+Do not describe the Fly hostname as restored, and do not invent a delivery latency or a capacity result.

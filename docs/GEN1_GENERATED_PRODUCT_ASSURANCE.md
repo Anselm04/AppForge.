@@ -81,6 +81,9 @@ The earlier pin `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` remains the historica
 
 GitHub CI Pipeline [run 49900881118](https://github.com/Anselm04/AppForge./actions/runs/49900881118) on `7ad6520db87c06abfa86fdd239ef5669f7aa0bf5` succeeded for lint, typecheck, tests, security, product-factory validation, production build, and the release gate. Security Scanning [run 49900881140](https://github.com/Anselm04/AppForge./actions/runs/49900881140) and Recovery Readiness Audit [run 49900881049](https://github.com/Anselm04/AppForge./actions/runs/49900881049) also succeeded. The external Vercel status is not treated as a source pass or fail. Live transactional delivery, delivery latency, and large-scale concurrent registration stay `NOT_EXECUTED` in the handover. This restoration is documentation of that verified revision. It does not add runtime behavior.
 
+Scheduled production checks after that source CI are recorded separately and are not a source pass. Production Customer Flow Smoke [run 49922814605](https://github.com/Anselm04/AppForge./actions/runs/49922814605) failed on freeze main `5bd6a6ec48cc8ee9591ea47313300eb1d145bd81` because `appforge-unfurling-moon-9058.fly.dev` does not resolve. That failure is unresolved operational hosting, not a passwordless regression, and the check was not weakened. Detail is in `docs/GEN1_TESTLAB_QUALIFICATION_HANDOVER.md`.
+
+
 Historical record, not the current pin:
 
 Frozen at `6fc40d528b95457f3670e1d0a694b8ec2ac352fd` plus the inventory-evidence contract on this change. This freezes further Generation 1.0 feature engineering. It is not legal certification, capacity qualification, or production acceptance.
