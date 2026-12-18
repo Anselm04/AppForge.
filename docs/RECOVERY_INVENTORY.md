@@ -1199,3 +1199,15 @@ CodeQL init and analyze are both pinned to verified v4.39.3 SHA `33d7b85da1a0417
 - Abuse limiting remains the existing authentication rate limit and CSRF boundary. Owner MFA is unchanged. Client-supplied owner or role fields are rejected.
 - Templates live in `docs/engineering/email-templates/`. They are not deployed by this change. SPF, DKIM and DMARC remain operator DNS work and are not recovery evidence until configured on the sending domain.
 - Live delivery, latency and large-scale registration are not part of this recovery record.
+
+## Compatible dependency pins — 18 December 2026
+
+Reviewed with the workflow pin change on `engineering/compatible-dependency-pins`. Recovery behavior is unchanged.
+
+- `actions/setup-node` moves from 7.1.0 `949feb2413d6458794dcd2491c4babbbce0c15c1` to 7.2.0 `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. Workflows still select Node 22 and the existing npm cache. No token fallback was added.
+- CodeQL init and analyze move together from 4.39.3 `33d7b85da1a04171e211befe2c739303b9a4c066` to 4.39.5 `915412ff23e8b7659517e607487dbeae018f2934`. Analysis scope, permissions and failure gates stay as they were.
+- TruffleHog moves from 3.99.8 `ea68ca03c865c5f324e86e849ced20ed3cf9dbbb` to 3.100.1 `4ef51f69ca6347aaa76a5e64a87eac9c0c909f71`. Both jobs still scan verified secrets only, one on changed history and one on the full history for scheduled or same-SHA pushes.
+- The OSV reusable workflow moves from `87a33814e525266e92b7ecaa23a9743ee5a702b8` to release v2.8.0 `a2b667c3c1f146327c5e3ec33cc24173895ae77e`. `scan-args`, `fail-on-vuln` and `upload-sarif` are unchanged. The scan stays read-only.
+- npm pins on this change are execa 10.2.1, Vitest and `@vitest/coverage-v8` 5.1.2, and `@types/node` 22.20.8. React 18.3.1, Stripe 14.25.0, Vite 8.3.7 and the semver overrides stay. Node 26 types, React 19 and Stripe 23 were not taken.
+- Fly production deployment, the capacity guard, owner MFA, backup workflows and break-glass access were not enabled or altered. No host was contacted and no production deploy was run.
+
