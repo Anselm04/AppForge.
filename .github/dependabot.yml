@@ -13,6 +13,23 @@ updates:
       - dependencies
       - security
     versioning-strategy: increase-if-necessary
+    ignore:
+      # React 19 is not drop-in: the UI and Testing Library 14 are React 18.
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      # Stripe 23 changes invoice and subscription payload types. Billing stays
+      # on stripe 14 while commercial checkout is closed.
+      - dependency-name: "stripe"
+        update-types: ["version-update:semver-major"]
+      # CI and production run Node 22. Do not take Node 23+ type packages.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"

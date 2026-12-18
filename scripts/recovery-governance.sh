@@ -86,6 +86,11 @@ printf '%s\n' "$changed"
 # Physical-evidence workflows are also fail-closed recovery controls: requesting
 # an email/SMS challenge is not equivalent to completing the real auth or MFA
 # lifecycle, so only successful full/fresh evidence may satisfy certification.
+# Recovery review (18 December 2026): setup-node 7.2.0, CodeQL 4.39.5 and
+# TruffleHog 3.100.1 stay on Node 22, the existing analysis scope, and
+# verified-secret scanning. OSV-Scanner v2.8.0 keeps the same read-only inputs.
+# Exact-SHA release, backup, restore, owner MFA and the disabled Fly deployment
+# job remain unchanged. See docs/RECOVERY_INVENTORY.md.
 critical_regex='^(\.github/workflows/|fly\.toml$|Dockerfile|docker/|supabase/|migrations/|drizzle/|src/lib/auth\.ts$|src/services/(productionAutoDeploy|deployHealth|build-worker|stripeCheckout|stripeEventLedger)\.ts$|src/webhooks/stripe\.ts$|src/routers/(auth|projects|billing|stripe).*\.ts$)'
 recovery_regex='^(docs/DISASTER_RECOVERY\.md$|docs/OFFSITE_BACKUP\.md$|docs/OWNER_BREAK_GLASS\.md$|docs/RECOVERY_INVENTORY\.md$|docs/RECOVERY_AND_ROLLBACK\.md$|docs/PLATINUM_SECURITY_PROTOCOL\.md$|\.github/workflows/repository-backup\.yml$|\.github/workflows/repository-metadata-backup\.yml$|\.github/workflows/recovery-readiness\.yml$|scripts/recovery-governance\.sh$)'
 
