@@ -453,7 +453,7 @@ async function createAutonomousFixTask(
 
     await markSnapshotAsCurrent(newSnapshotId, projectId);
     requirementManifest = markRequirementDeployment(requirementManifest, {
-      destination: "fly",
+      destination: deployment.destination,
       url: deployment.liveUrl,
       verified: true,
     });

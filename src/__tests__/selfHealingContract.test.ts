@@ -222,6 +222,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     });
     deployment.deployValidatedProject.mockResolvedValue({
       liveUrl: "https://repair.example",
+      destination: "vercel",
       deploymentVersion: 2,
       deploymentManifestSha256: "b".repeat(64),
       httpVerified: true,
