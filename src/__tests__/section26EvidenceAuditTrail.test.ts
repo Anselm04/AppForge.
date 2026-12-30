@@ -135,7 +135,7 @@ describe("Section 26 evidence and audit trail", () => {
     expect(worker).not.toContain("DEPLOY_MAX_ATTEMPTS");
     expect(worker).toContain("deploymentVerified: false");
     expect(production).toContain(
-      "payload: { success: true, destination, ...certification }",
+      'payload: { success: true, destination, ...certification }',
     );
   });
 
