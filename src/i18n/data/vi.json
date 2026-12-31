@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Cài đặt",
+    "language": "Ngôn ngữ",
+    "menu": "Menu",
+    "closeMenu": "Đóng menu",
+    "dark": "Tối",
+    "light": "Sáng",
+    "login": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "logout": "Đăng xuất",
+    "dashboard": "Bảng điều khiển",
+    "editor": "Trình biên tập",
+    "admin": "Quản trị",
+    "upgrade": "Nâng cấp",
+    "trial": "Dùng thử ({tier})",
+    "layout": "Bố cục",
+    "layoutAuto": "Tự động",
+    "layoutPhone": "Điện thoại",
+    "layoutDesktop": "Máy tính",
+    "pricing": "Bảng giá",
+    "languageSearch": "Tìm ngôn ngữ",
+    "languageEmpty": "Không tìm thấy ngôn ngữ",
+    "languageEnglishOnly": "Văn bản tiếng Anh",
+    "languageDetected": "Phát hiện từ trình duyệt của bạn",
+    "languageKeep": "Giữ {language}",
+    "languageSeeAll": "Xem tất cả ngôn ngữ",
+    "languageCoverage": "Đã dịch đầy đủ {full} trên {total} ngôn ngữ",
+    "languageScriptOnlyCount": "{count} chỉ chữ viết",
+    "languageFilterFull": "Chỉ ngôn ngữ đã dịch",
+    "languageFilterAll": "Tất cả ngôn ngữ"
+  },
+  "login": {
+    "confirming": "Đang xác nhận tài khoản và chuẩn bị quyền truy cập AppForge…",
+    "forgot": "Quên mật khẩu?",
+    "oauthUnavailable": "Nhà cung cấp đăng nhập này hiện không khả dụng. Hãy dùng email.",
+    "invalidCredentials": "Không nhận ra tổ hợp email và mật khẩu này.",
+    "emailNotConfirmed": "Hãy xác nhận địa chỉ email trước. Tìm liên kết xác minh AppForge trong hộp thư, sau đó đăng nhập lại.",
+    "rateLimited": "Quá nhiều lần đăng nhập. Vui lòng đợi một lát rồi thử lại.",
+    "title": "Chào mừng trở lại",
+    "subtitle": "Đăng nhập để tạo ứng dụng và quản lý không gian làm việc.",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "pending": "Đang đăng nhập...",
+    "failed": "Đăng nhập không thành công.",
+    "newTo": "Mới đến với AppForge?",
+    "createAccount": "Tạo tài khoản",
+    "ssoFailed": "Đăng nhập SSO doanh nghiệp không thành công. Hãy thử lại hoặc dùng mật khẩu.",
+    "signInWithSso": "Đăng nhập bằng SSO",
+    "ssoUses": "{org} sử dụng SSO doanh nghiệp ({provider})."
+  },
+  "signup": {
+    "strength": "Độ mạnh mật khẩu",
+    "verifyNote": "Vì sự an toàn của bạn, chúng tôi gửi email chứa liên kết xác minh trước lần đăng nhập đầu tiên. Nếu sau vài phút vẫn chưa nhận được, hãy kiểm tra thư mục spam.",
+    "title": "Tạo tài khoản của bạn",
+    "subtitle": "Bắt đầu tạo ứng dụng full-stack với AI.",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "confirm": "Xác nhận mật khẩu",
+    "minChars": "Ít nhất 8 ký tự.",
+    "submit": "Đăng ký",
+    "pending": "Đang tạo tài khoản...",
+    "failed": "Đăng ký không thành công.",
+    "mismatch": "Mật khẩu không khớp.",
+    "hasAccount": "Đã có tài khoản?",
+    "logIn": "Đăng nhập",
+    "checkTitle": "Kiểm tra email của bạn",
+    "checkBody": "Chúng tôi đã gửi liên kết xác nhận đến {email}. Hãy xác nhận địa chỉ, sau đó đăng nhập để bắt đầu phiên làm việc.",
+    "goToLogin": "Đi đến đăng nhập"
+  },
+  "pricing": {
+    "trialBadge": "Khám phá miễn phí — xử lý AI trả phí cần hạn mức được phê duyệt",
+    "title": "Chọn gói của bạn",
+    "subtitle": "Giá hàng tháng bằng USD rõ ràng với lượng tín dụng đi kèm có hạn. Công việc phức tạp hơn có thể cần khoản nạp thêm riêng do khách hàng phê duyệt. Giá mới đang chờ phát hành.",
+    "mostPopular": "PHỔ BIẾN NHẤT",
+    "currentPlan": "Gói hiện tại",
+    "startTrial": "Bắt đầu dùng thử miễn phí",
+    "contactSales": "Liên hệ kinh doanh",
+    "loading": "Đang tải...",
+    "perMonth": "/tháng",
+    "freeName": "Miễn phí",
+    "freeDesc": "Khám phá nền tảng và chuẩn bị bản mô tả sản phẩm",
+    "freeF1": "Bản mô tả sản phẩm và ước tính phạm vi",
+    "freeF2": "Không cam kết xử lý AI trả phí",
+    "freeF3": "Ví dụ và hướng dẫn nền tảng",
+    "freeF4": "Tài nguyên cộng đồng",
+    "starterName": "Starter",
+    "starterDesc": "Dành cho người lần đầu theo đuổi một ý tưởng sản phẩm thực sự",
+    "starterF1": "Yêu cầu tạo trong phạm vi xác định, tuân theo hạn mức sử dụng được đo lường",
+    "starterF2": "Mức trần chi phí bên thứ ba nội bộ minh họa: 12 USD/tháng",
+    "starterF3": "Mẫu đã được phê duyệt và xuất mã nguồn",
+    "starterF4": "Xuất lên GitHub ở nơi được hỗ trợ",
+    "starterF5": "Hỗ trợ triển khai tùy phạm vi và phí nhà cung cấp",
+    "starterF6": "Tín dụng có hạn; việc tạo thêm có thể cần khoản nạp riêng",
+    "builderName": "Builder",
+    "builderDesc": "Dành cho doanh nhân xây dựng sản phẩm hoặc công cụ kinh doanh",
+    "builderF1": "Hoạt động tạo hàng tháng trong phạm vi xác định, không bao giờ không giới hạn",
+    "builderF2": "Mức trần chi phí bên thứ ba nội bộ minh họa: 35 USD/tháng",
+    "builderF3": "Lên lịch ưu tiên tùy năng lực",
+    "builderF4": "Tích hợp nâng cao được báo giá theo độ phức tạp",
+    "builderF5": "Xuất mã nguồn và các lựa chọn triển khai",
+    "builderF6": "Tín dụng thêm phải mua riêng nếu dùng trước kỳ gia hạn",
+    "studioName": "Studio",
+    "studioDesc": "Dành cho nhóm xây dựng và cải tiến nhiều sản phẩm",
+    "studioF1": "Yêu cầu tạo trong ngân sách đo lường cố định",
+    "studioF2": "Mức trần chi phí bên thứ ba nội bộ minh họa: 95 USD/tháng",
+    "studioF3": "Cộng tác nhóm ở nơi được hỗ trợ",
+    "studioF4": "Bảo mật và SSO được đánh giá theo hợp đồng",
+    "studioF5": "Hỗ trợ ưu tiên theo kế hoạch tùy thỏa thuận",
+    "studioF6": "Việc tạo phức tạp và nạp giữa kỳ cần phê duyệt và thanh toán",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Nhu cầu kỹ thuật và bảo mật riêng cho tổ chức đã ổn định",
+    "enterpriseF1": "Không có tạo hoặc xử lý không giới hạn; cần hạn mức theo hợp đồng",
+    "enterpriseF2": "Từ 2.499 USD/tháng; cần báo giá riêng",
+    "enterpriseF3": "Hợp đồng dịch vụ và SLA riêng",
+    "enterpriseF4": "Hạ tầng riêng được báo giá tách biệt",
+    "enterpriseF5": "Mức hỗ trợ được quy định trong hợp đồng",
+    "enterpriseF6": "Chi phí nhà cung cấp bên ngoài được dự toán và công bố",
+    "buyTitle": "Nạp thêm tín dụng (thanh toán riêng)",
+    "buySubtitle": "Nếu hết tín dụng trước kỳ thanh toán hàng tháng tiếp theo, hãy mua thêm riêng để tiếp tục tạo. Nếu không, công việc sẽ tạm dừng cho đến khi có tín dụng mới. Khoản nạp không bao giờ tự động. Số lượng gói là đề xuất và cần phê duyệt cuối cùng.",
+    "packCredits": "{n} tín dụng",
+    "buy": "Mua",
+    "howTitle": "Tín dụng hoạt động thế nào",
+    "howIntro": "Gói của bạn có hạn mức tín dụng hàng tháng. Việc tạo và chỉnh sửa tiêu tốn tín dụng. Nếu dùng hết trước kỳ bổ sung hàng tháng, AppForge sẽ tạm dừng các công việc tiêu tốn tín dụng cho đến khi bạn mua khoản nạp riêng, nâng cấp lên gói phù hợp hoặc có tín dụng mới.",
+    "planner": "Tín dụng lập kế hoạch",
+    "coder": "Tín dụng lập trình",
+    "reviewer": "Tín dụng đánh giá",
+    "howFooter": "Gói đăng ký hàng tháng không bao gồm việc tạo không giới hạn. Sản phẩm phức tạp có thể cần nhiều tín dụng hơn một lần tạo đơn giản. Bạn sẽ thấy giá gói tín dụng trước khi mua; không có khoản trừ tự động.",
+    "creditsNote": "Mỗi lần tạo hiện giữ {buildCost} tín dụng nội bộ khi bắt đầu; phiên Senior Dev giữ {seniorCost}. Việc dùng thêm có thể cần khoản nạp bổ sung được thanh toán riêng, kể cả giữa các kỳ thanh toán hàng tháng.",
+    "checkoutNoUrl": "Thanh toán không trả về liên kết thanh toán.",
+    "checkoutFailed": "Thanh toán không thành công",
+    "creditCheckoutFailed": "Thanh toán tín dụng không thành công"
+  },
+  "credits": {
+    "title": "Hết tín dụng — công việc tạm dừng",
+    "body": "Bạn có {credits} tín dụng; thao tác này cần {cost} để {action}. Để tiếp tục trước kỳ bổ sung hàng tháng, bạn phải mua thêm tín dụng riêng hoặc chọn gói cao hơn phù hợp. Nếu không, công việc sẽ tiếp tục tạm dừng. Không có khoản trừ tự động.",
+    "subscribe": "Xem các gói và lựa chọn tín dụng",
+    "buyExtra": "Mua tín dụng riêng (USD)",
+    "actionStartBuild": "bắt đầu một lần tạo"
+  },
+  "footer": {
+    "about": "Giới thiệu",
+    "tagline": "Trình tạo ứng dụng AI của AppForge — lập kế hoạch, viết mã, đánh giá, triển khai.",
+    "product": "Sản phẩm",
+    "company": "Công ty",
+    "help": "Trung tâm trợ giúp",
+    "pricing": "Bảng giá",
+    "rights": "Bảo lưu mọi quyền.",
+    "motionLabel": "Giảm chuyển động",
+    "motionHint": "Tắt hiệu ứng nghiêng, ánh kim và các hoạt ảnh khác của logo.",
+    "brandProduct": "Sản phẩm của TrillionAI Tech.",
+    "brandLocation": "Palmerston North, New Zealand.",
+    "copyright": "© {year} TrillionAI Tech. Bảo lưu mọi quyền."
+  },
+  "about": {
+    "title": "Giới thiệu AppForge",
+    "body": "AppForge là trình tạo ứng dụng AI của TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Yếu",
+    "strengthFair": "Trung bình",
+    "strengthGood": "Tốt",
+    "strengthStrong": "Mạnh",
+    "checkLength": "Từ 8 ký tự",
+    "checkMixed": "Chữ hoa và chữ thường",
+    "checkNumber": "Một chữ số",
+    "checkSymbol": "Một ký hiệu"
+  },
+  "common": {
+    "orContinueWithEmail": "hoặc tiếp tục với email",
+    "continueWithGoogle": "Tiếp tục với Google",
+    "continueWithGitHub": "Tiếp tục với GitHub",
+    "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "noResults": "Không có kết quả.",
+    "loading": "Đang tải...",
+    "save": "Lưu",
+    "cancel": "Hủy"
+  },
+  "landing": {
+    "metaTitle": "Tạo ứng dụng full-stack với AI",
+    "metaDesc": "AppForge biến ý tưởng thành mã sản xuất bằng quy trình nhiều tác nhân.",
+    "heroTitle": "Tạo sản phẩm bạn đang nghĩ tới. Chỉ cần mô tả nó.",
+    "heroSubtitle": "Biến ý tưởng thành hiện thực bằng ngôn ngữ hằng ngày. Không cần kinh nghiệm lập trình.",
+    "ctaPrimary": "Tạo với AppForge",
+    "ctaSecondary": "Xem giá trước khi bắt đầu",
+    "allFeatures": "Khám phá tất cả tính năng",
+    "viewPlans": "So sánh các gói",
+    "heroEyebrow": "Ý tưởng của bạn. Sản phẩm tiếp theo của bạn.",
+    "heroPlaceholder": "Mô tả những gì bạn muốn xây dựng…",
+    "heroHelper": "Ý tưởng của bạn được lưu trong phiên này. Hãy tạo tài khoản khi bạn sẵn sàng xây dựng.",
+    "heroChip1": "Nhập hoặc nói ý tưởng của bạn",
+    "heroChip2": "Mã nguồn vẫn thuộc về bạn",
+    "daylightLabel": "Ánh sáng",
+    "daylightSunrise": "Bình minh",
+    "daylightDay": "Ban ngày",
+    "daylightNight": "Ban đêm",
+    "daylightHint": "Kéo để thay đổi ánh sáng của phần đầu trang.",
+    "daylightPresetsLabel": "Chuyển đến một thời điểm trong ngày",
+    "daylightAutoHint": "Đang theo giờ địa phương của bạn — kéo thanh trượt để thay đổi.",
+    "viewPlan": "Xem gói",
+    "viewTopUps": "Xem nạp thêm tín dụng",
+    "flowLabel": "Từ ý tưởng đến ra mắt",
+    "flowStep1Title": "Mô tả",
+    "flowStep1Body": "Gõ hoặc nói điều bạn muốn bằng ngôn ngữ thường ngày.",
+    "flowStep2Title": "AppForge xây dựng",
+    "flowStep2Body": "AppForge lập kế hoạch, xây dựng và kiểm tra dự án của bạn.",
+    "flowStep3Title": "Xem trước và tinh chỉnh",
+    "flowStep3Body": "Xem dự án đã tạo trong không gian làm việc và yêu cầu thay đổi.",
+    "flowStep4Title": "Xuất bản khi sẵn sàng",
+    "flowStep4Body": "Triển khai hoặc xuất khi dự án sẵn sàng. Phát hành trên cửa hàng ứng dụng cần thêm kiểm tra.",
+    "powerTitle": "Sức mạnh bên dưới. Đơn giản bên trên.",
+    "powerSubtitle": "Bắt đầu từ một ý tưởng. Khám phá các công cụ khi sản phẩm lớn lên.",
+    "pricingHeading": "Giá rõ ràng trước khi bạn cam kết",
+    "pricingSubheading": "Xem giá hàng tháng, hạn mức xây dựng đi kèm, tín dụng tính toán và mọi quyền lợi của gói trước khi bắt đầu.",
+    "suggestion1": "Tạo ứng dụng đặt lịch cho doanh nghiệp của tôi",
+    "suggestion2": "Tạo cổng khách hàng có gói đăng ký",
+    "suggestion3": "Tạo ứng dụng di động và bảng điều khiển web",
+    "costBadge": "KHÔNG CÓ CHI PHÍ XÂY DỰNG ẨN",
+    "costTitle": "Biết chi phí xây dựng của bạn",
+    "costBody": "Gói đăng ký của bạn bao gồm hạn mức xây dựng hàng tháng và tín dụng tính toán. Một lần xây dựng chuẩn hiện giữ {buildCost} tín dụng khi bắt đầu. Sản phẩm đơn giản được thiết kế cho quy trình xây dựng thông thường, nhưng không phải sản phẩm nào cũng cần lượng công việc như nhau.",
+    "costBody2": "Sản phẩm phức tạp hơn có thể cần thêm vòng lặp xây dựng, nhiều việc AI hơn, phiên chuyên gia hoặc Senior Dev, tích hợp lớn hơn hoặc nhiều tính toán hơn một lần xây dựng chuẩn. Nếu hết tín dụng trước kỳ thanh toán hàng tháng tiếp theo, bạn phải mua thêm tín dụng riêng để tiếp tục ngay. Nếu không, việc xây dựng sẽ tạm dừng cho đến khi có tín dụng mới hoặc bạn chọn gói cao hơn đủ điều kiện. Gói đăng ký không hứa hẹn sản phẩm hoàn chỉnh không giới hạn.",
+    "promiseTitle": "Cam kết về giá của chúng tôi",
+    "promise1": "Giá gói chuẩn và tín dụng đi kèm được hiển thị trước khi bạn đăng ký.",
+    "promise2": "Tín dụng đi kèm có giới hạn. Bạn có thể cần mua thêm tín dụng giữa các kỳ thanh toán hàng tháng.",
+    "promise3": "Để tiếp tục ngay sau khi hết tín dụng, bạn phải trả riêng cho đủ tín dụng. Nếu không, công việc sẽ tạm dừng cho đến khi có tín dụng trở lại.",
+    "promise4": "Nạp thêm chỉ là giao dịch do khách hàng chấp thuận: không phí ẩn và không thanh toán nạp tự động.",
+    "heroTitleLine1": "Bạn mô tả.",
+    "heroTitleLine2": "AI của chúng tôi xây dựng.",
+    "capabilitiesLabel": "Những gì bạn có thể tạo với AppForge",
+    "capabilityApps": "Ứng dụng",
+    "capabilityGames": "Trò chơi",
+    "capabilityTools": "Công cụ",
+    "capabilitySoftware": "Phần mềm",
+    "capabilityWebsites": "Trang web",
+    "capabilityAgents": "Trợ lý AI",
+    "capabilityGamesNote": "Đang phát triển",
+    "capabilityGamesHint": "Việc phát triển trò chơi bằng TrillionEngine vẫn đang được phát triển. Bạn có thể tạo trò chơi trên trình duyệt ngay hôm nay.",
+    "starterApps": "Xây dựng ứng dụng cho doanh nghiệp của tôi để khách hàng đăng ký, xem dịch vụ và đặt lịch hẹn.",
+    "starterGames": "Xây dựng trò chơi trên trình duyệt có điều khiển bàn phím và cảm ứng, bộ đếm điểm và nút chơi lại.",
+    "starterTools": "Xây dựng công cụ nội bộ để nhóm tôi ghi công việc, theo dõi trạng thái và xuất báo cáo CSV.",
+    "starterSoftware": "Xây dựng hệ thống nhỏ cho doanh nghiệp với khách hàng, hóa đơn và bảng điều khiển doanh thu hằng tháng.",
+    "starterWebsites": "Xây dựng trang web chuyên nghiệp cho doanh nghiệp của tôi với trang chủ, dịch vụ, bảng giá, đánh giá và biểu mẫu liên hệ.",
+    "starterAgents": "Xây dựng trợ lý AI trả lời câu hỏi về doanh nghiệp của tôi dựa trên tài liệu của tôi và chuyển cho người thật khi không chắc chắn.",
+    "quickTitle": "Cải tiến nhanh",
+    "quickHint": "Thêm một cải tiến vào bản mô tả của bạn. Không có gì được tạo cho đến khi bạn nhấn Tạo.",
+    "quickItems": {
+      "design": {
+        "label": "Cải thiện thiết kế tổng thể",
+        "prompt": "Xem lại giao diện hiện tại và cải thiện phân cấp thị giác, kiểu chữ, khoảng cách, căn chỉnh, tính nhất quán của màu sắc và vẻ chuyên nghiệp. Giữ nguyên bản sắc thương hiệu, dữ liệu khách hàng và chức năng hiện có."
+      },
+      "mobile": {
+        "label": "Cải thiện bố cục di động",
+        "prompt": "Xem lại ứng dụng trên các kích thước màn hình di động. Sửa nội dung tràn, thành phần chồng lấn, lỗi điều hướng, kiểu chữ, khoảng cách và điều khiển cảm ứng. Giữ nguyên chức năng và bố cục máy tính, kiểm tra thay đổi trên các kích thước được hỗ trợ."
+      },
+      "hero": {
+        "label": "Tạo hiệu ứng cho phần đầu trang",
+        "prompt": "Áp dụng hiệu ứng xuất hiện tuần tự tinh tế cho tiêu đề, mô tả và các nút hành động chính của trang chủ. Giữ tốc độ tải nhanh, dễ đọc và dễ tiếp cận. Tôn trọng cài đặt giảm chuyển động và tránh xê dịch bố cục."
+      },
+      "navigation": {
+        "label": "Thêm điều hướng cố định",
+        "prompt": "Triển khai thanh điều hướng gọn, thích ứng, luôn truy cập được khi cuộn. Giữ nguyên các điểm đến hiện có và đảm bảo thanh này không che nội dung hay cản trở điều khiển trên di động."
+      },
+      "speed": {
+        "label": "Cải thiện hiệu năng",
+        "prompt": "Xác định các điểm nghẽn hiệu năng có thể đo được trong dự án. Tối ưu việc hiển thị không cần thiết, phân phối hình ảnh, tải tài nguyên và các yêu cầu kém hiệu quả. Giữ nguyên chức năng và chứng minh cải tiến bằng số đo trước và sau."
+      },
+      "accessibility": {
+        "label": "Cải thiện khả năng tiếp cận",
+        "prompt": "Cải thiện khả năng tiếp cận của giao diện: điều hướng bằng bàn phím, trạng thái tiêu điểm rõ ràng, nhãn biểu mẫu, độ tương phản màu và thông báo cho trình đọc màn hình. Giữ nguyên thiết kế và chức năng hiện có."
+      }
+    },
+    "aboutEyebrow": "Giới thiệu AppForge",
+    "aboutHeading1": "Trí tưởng tượng của bạn.",
+    "aboutHeading2": "Kỹ thuật của chúng tôi.",
+    "aboutP1": "AppForge là nền tảng phát triển do AI hỗ trợ, biến ý tưởng thành trang web, ứng dụng và phần mềm hoạt động thực sự.",
+    "aboutP2": "Mô tả điều bạn muốn tạo bằng chính ngôn từ của mình. AppForge giúp bạn xây dựng, xem trước, tinh chỉnh và chuẩn bị sản phẩm để ra mắt.",
+    "aboutP3": "Dù bạn đang khởi nghiệp lần đầu, phát triển một công ty hiện có hay tạo sản phẩm phần mềm tiếp theo, AppForge đưa quá trình phát triển đến gần bạn.",
+    "aboutClose1": "Bạn mang ý tưởng.",
+    "aboutClose2": "AppForge giúp bạn xây dựng.",
+    "aboutCardDescribeTitle": "Mô tả",
+    "aboutCardDescribeBody": "Cho AppForge biết bạn muốn tạo gì.",
+    "aboutCardBuildTitle": "Xây dựng",
+    "aboutCardBuildBody": "Biến hướng dẫn của bạn thành phần mềm hoạt động.",
+    "aboutCardImproveTitle": "Cải tiến",
+    "aboutCardImproveBody": "Tinh chỉnh sản phẩm qua những cuộc trò chuyện đơn giản.",
+    "aboutCta": "Bắt đầu xây dựng",
+    "faqHeading": "Có câu hỏi? Câu trả lời rõ ràng.",
+    "faqSubheading": "Mọi điều bạn cần biết để tạo, cải tiến và ra mắt sản phẩm tiếp theo với AppForge.",
+    "faqContact": "Liên hệ AppForge",
+    "faqQ1": "Tôi có thể tạo gì với AppForge?",
+    "faqA1": "Trang web, ứng dụng web, công cụ nội bộ và phần mềm doanh nghiệp. Mô tả sản phẩm bằng ngôn ngữ hằng ngày, AppForge sẽ lập kế hoạch, xây dựng và hiển thị bản xem trước hoạt động.",
+    "faqQ2": "Tín dụng xây dựng hoạt động thế nào?",
+    "faqA2": "Mỗi gói có hạn mức tín dụng hằng tháng và bản dựng sẽ giữ lại tín dụng khi bắt đầu. Nếu dùng hết trước kỳ nạp hằng tháng, công việc tạm dừng cho đến khi bạn mua gói bổ sung riêng hoặc có tín dụng mới. Gói bổ sung không bao giờ tự động.",
+    "faqQ3": "Tôi có thể xuất mã nguồn không?",
+    "faqA3": "Có. Dự án có thể được xuất thành mã nguồn và thuộc về bạn, nên phần mềm bạn tạo không bị giữ trong AppForge.",
+    "faqQ4": "Làm sao để liên hệ hỗ trợ?",
+    "faqA4": "Hãy viết tới hello@trillionaitech.com, đội ngũ TrillionAI Tech sẽ phản hồi. Vui lòng nêu tên dự án để chúng tôi tìm không gian làm việc của bạn nhanh hơn.",
+    "templatesTitle": "Bắt đầu từ mẫu",
+    "templatesHint": "Thêm bản mô tả khởi đầu vào ô của bạn — chưa có gì được tạo cho đến khi bạn gửi.",
+    "templatesUse": "Dùng mẫu",
+    "templatesPrev": "Mẫu trước",
+    "templatesNext": "Mẫu tiếp theo",
+    "template1Name": "Website doanh nghiệp",
+    "template1Brief": "Tạo website doanh nghiệp hiện đại với phần đầu trang, dịch vụ, đánh giá khách hàng, biểu mẫu liên hệ và chân trang. Nhanh và thân thiện với di động.",
+    "template2Name": "Cửa hàng trực tuyến",
+    "template2Brief": "Tạo cửa hàng trực tuyến với danh mục sản phẩm, trang sản phẩm, giỏ hàng và thanh toán, kèm giao diện quản trị cho tồn kho và đơn hàng.",
+    "template3Name": "Ứng dụng đặt lịch",
+    "template3Brief": "Tạo ứng dụng đặt lịch với danh sách dịch vụ, lịch khung giờ trống, thông tin khách hàng và email xác nhận.",
+    "template4Name": "Bảng điều khiển khách hàng",
+    "template4Brief": "Tạo bảng điều khiển khách hàng với đăng nhập an toàn, chỉ số chính, bảng dữ liệu tìm kiếm được và cài đặt tài khoản.",
+    "template5Name": "Hồ sơ năng lực",
+    "template5Brief": "Tạo website hồ sơ năng lực với thư viện dự án, trang tình huống, phần giới thiệu và biểu mẫu liên hệ."
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "displayName": "Tên hiển thị",
+    "email": "Email",
+    "tabs": {
+      "account": "Tài khoản",
+      "security": "Bảo mật",
+      "notifications": "Thông báo",
+      "billing": "Thanh toán",
+      "language": "Ngôn ngữ"
+    }
+  },
+  "help": {
+    "title": "Trung tâm trợ giúp",
+    "subtitle": "Hướng dẫn, thanh toán, triển khai và tác nhân",
+    "search": "Tìm bài viết trợ giúp…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Bắt đầu",
+        "body": "Tạo tài khoản, chạy lần tạo đầu tiên và triển khai."
+      },
+      "billing": {
+        "title": "Thanh toán và tín dụng",
+        "body": "Các gói, dùng thử, gói tín dụng và lần tạo bị tạm dừng."
+      },
+      "deploy": {
+        "title": "Triển khai và lưu trữ",
+        "body": "Lưu trữ, biến môi trường và kiểm tra tình trạng."
+      },
+      "agents": {
+        "title": "Tác nhân AI",
+        "body": "Quy trình Planner, Coder, Reviewer và Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn tìm không tồn tại hoặc đã được di chuyển.",
+    "home": "Về trang chủ"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Tìm lệnh…",
+    "notifications": "Thông báo",
+    "profile": "Hồ sơ",
+    "signInPrompt": "Đăng nhập để xem ứng dụng của bạn.",
+    "signIn": "Đăng nhập",
+    "currentPlan": "Gói hiện tại",
+    "active": "Đang hoạt động",
+    "buildsThisMonth": "Số lần tạo trong tháng",
+    "credits": "Tín dụng",
+    "getCredits": "Mua tín dụng",
+    "upgrade": "Nâng cấp",
+    "myApps": "Ứng dụng của tôi",
+    "redeemCode": "Đổi mã",
+    "newApp": "Ứng dụng mới",
+    "noApps": "Bạn chưa tạo ứng dụng nào.",
+    "createFirst": "Tạo ứng dụng đầu tiên",
+    "viewBuild": "Xem lần tạo",
+    "improve": "Cải tiến",
+    "newBuild": "Lần tạo mới",
+    "stats": {
+      "totalBuilds": "Tổng số lần tạo",
+      "successful": "Thành công",
+      "successRate": "Tỷ lệ thành công",
+      "deploys": "Triển khai"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Bộ điều phối đa tác nhân",
+      "hero": "Các tác nhân Planner, Coder và Reviewer làm việc song song để đưa ứng dụng của bạn ra nhanh hơn."
+    },
+    "livePreview": {
+      "title": "Xem trước trực tiếp",
+      "hero": "Xem ứng dụng cập nhật theo thời gian thực khi các tác nhân viết mã — giao diện máy tính và di động."
+    },
+    "deploy": {
+      "title": "Triển khai một cú nhấp",
+      "hero": "Xuất bản lên máy chủ của bạn với kiểm tra tình trạng và hỗ trợ hoàn tác."
+    },
+    "databaseWizard": {
+      "title": "Trình hướng dẫn cơ sở dữ liệu",
+      "hero": "Khởi tạo Postgres, chạy di trú và kết nối xác thực trong vài phút."
+    },
+    "templates": {
+      "title": "Chợ mẫu",
+      "hero": "Bắt đầu từ bộ khung sẵn sàng sản xuất cho SaaS, bảng điều khiển và hơn thế."
+    },
+    "onboardingAssistant": {
+      "title": "Trợ lý khởi đầu AI",
+      "hero": "Thiết lập có hướng dẫn dựa trên công nghệ, mục tiêu và kinh nghiệm của bạn."
+    }
+  },
+  "voice": {
+    "promptLabel": "Bạn muốn xây dựng gì?",
+    "listening": "Đang nghe…",
+    "start": "Bắt đầu nhập bằng giọng nói",
+    "unavailable": "Nhập bằng giọng nói không khả dụng",
+    "unsupported": "Trình duyệt này không hỗ trợ nhập bằng giọng nói.",
+    "error": "Nhận dạng giọng nói thất bại. Bạn vẫn có thể nhập yêu cầu.",
+    "micBlocked": "Không thể khởi động micrô. Hãy kiểm tra quyền của trình duyệt."
+  },
+  "claims": {
+    "planned": {
+      "label": "Chưa khả dụng",
+      "explanation": "Thiếu bằng chứng cần thiết nên AppForge chưa tuyên bố hỗ trợ."
+    },
+    "experimental": {
+      "label": "Thử nghiệm",
+      "explanation": "Đã có bằng chứng nhưng tính năng này chưa sẵn sàng cho cam kết sản xuất."
+    },
+    "structural": {
+      "label": "Đã có nền tảng",
+      "explanation": "Cấu trúc cần thiết đã có, nhưng bằng chứng build từ đầu đến cuối chưa đầy đủ."
+    },
+    "buildable": {
+      "label": "Hỗ trợ build",
+      "explanation": "AppForge có bằng chứng build, nhưng bằng chứng chạy chưa đầy đủ."
+    },
+    "runnable": {
+      "label": "Có thể chạy",
+      "explanation": "Kết quả tạo ra có bằng chứng chạy, nhưng bằng chứng triển khai chưa đầy đủ."
+    },
+    "deployable": {
+      "label": "Có thể triển khai",
+      "explanation": "Đã có bằng chứng triển khai, nhưng xác minh đầy đủ chưa hoàn tất."
+    },
+    "verified": {
+      "label": "Đã xác minh",
+      "explanation": "Tính năng có bằng chứng xác minh hiện hành nhưng chưa được chứng nhận cho sản xuất."
+    },
+    "productionCertified": {
+      "label": "Đã chứng nhận cho sản xuất",
+      "explanation": "Bằng chứng hiện hành về adapter, tài nguyên, môi trường chạy và nền tảng đã được chứng nhận cho sản xuất."
+    },
+    "regression": {
+      "explanation": "Một lỗi hồi quy đã vô hiệu hóa tuyên bố trước đó. AppForge đã hạ cấp tính năng này cho đến khi có bằng chứng mới."
+    },
+    "quarantined": {
+      "explanation": "Bằng chứng của tính năng đang bị cách ly, nên AppForge không tuyên bố hỗ trợ cho đến khi xác minh mới gỡ cách ly."
+    },
+    "versionMismatch": {
+      "explanation": "Bằng chứng không khớp với phiên bản công bố, nên AppForge không kế thừa tuyên bố trước đó."
+    },
+    "stale": {
+      "explanation": "Bằng chứng đã cũ hoặc không rõ độ mới. AppForge đã hạ cấp tuyên bố cho đến khi xác minh mới."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Trưng bày sản phẩm AppForge",
+    "badge": "MỘT Ý TƯỞNG. VÔ VÀN KHẢ NĂNG.",
+    "title": "Từ trí tưởng tượng đến sáng tạo.",
+    "lead": "Tạo ứng dụng, trang web, phần mềm, công cụ thông minh và trải nghiệm AI bằng ngôn ngữ hằng ngày.",
+    "sublead": "Mô tả ý tưởng của bạn. Xem nó thành hình. Tinh chỉnh cho đến khi vừa ý.",
+    "ctaPrimary": "Bắt đầu tạo",
+    "ctaSecondary": "Khám phá những gì bạn có thể tạo",
+    "imageAlt": "Laptop, máy tính bảng và điện thoại AppForge lơ lửng với khung dây vàng và giao diện phần mềm trên nền xanh sapphire đêm",
+    "cardTagline": "Lập kế hoạch, tạo và tinh chỉnh ứng dụng từ bản mô tả doanh nghiệp.",
+    "cardAction": "Mở trình tạo"
+  },
+  "capabilities": {
+    "sectionAria": "Khả năng của sản phẩm",
+    "badge": "SẢN PHẨM BẠN CÓ THỂ TẠO",
+    "heading": "Biến ý tưởng thành sản phẩm số hoạt động được.",
+    "subheading": "Chọn một thẻ bên dưới để xem kiến trúc hoặc tải ngay bản mô tả khởi đầu có thể chỉnh sửa vào trình tạo.",
+    "appsTitle": "Tạo ứng dụng tiếp theo mà mọi người sẽ yêu thích.",
+    "appsDesc": "Biến ý tưởng thành ứng dụng trực quan, được thiết kế xoay quanh những người sẽ dùng nó.",
+    "appsAction": "Tạo ứng dụng",
+    "gamesTitle": "Tạo những thế giới đáng để khám phá.",
+    "gamesDesc": "Hiện thực hóa ý tưởng game qua tích hợp TrillionEngine trong tương lai.",
+    "gamesBadge": "Đang phát triển (TrillionEngine)",
+    "gamesDisabledNote": "Tích hợp TrillionEngine sắp ra mắt",
+    "toolsTitle": "Giúp công việc hằng ngày dễ dàng hơn.",
+    "toolsDesc": "Tạo công cụ số thiết thực giúp đơn giản hóa công việc, tiết kiệm thời gian và tự động hóa các quy trình lặp lại.",
+    "toolsAction": "Tạo công cụ",
+    "softwareTitle": "Phần mềm được xây dựng quanh nhu cầu của bạn.",
+    "softwareDesc": "Tạo phần mềm riêng được thiết kế quanh doanh nghiệp, quy trình và tham vọng của bạn.",
+    "softwareAction": "Tạo phần mềm",
+    "websitesTitle": "Tạo ấn tượng đầu tiên khó quên.",
+    "websitesDesc": "Tạo trang web đẹp, co giãn tốt, thể hiện thương hiệu và kết nối bạn với khách hàng.",
+    "websitesAction": "Tạo trang web",
+    "agentsTitle": "Đưa trí tuệ vào công việc.",
+    "agentsDesc": "Tạo trợ lý và tác nhân AI biết trò chuyện, sắp xếp thông tin và tự động hóa các tác vụ được hỗ trợ.",
+    "agentsAction": "Tạo tác nhân AI",
+    "compareAction": "So sánh",
+    "compareAria": "Đang so sánh hai bản mô tả khởi đầu",
+    "compareHint": "Xem mỗi bản mô tả bao gồm những gì, rồi thêm bản bạn muốn vào ô tạo.",
+    "compareIncludes": "Bản mô tả này bao gồm",
+    "compareUse": "Dùng bản mô tả này",
+    "compareClear": "Xóa so sánh"
+  }
+}

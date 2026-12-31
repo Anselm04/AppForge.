@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Pengaturan",
+    "language": "Bahasa",
+    "menu": "Menu",
+    "closeMenu": "Tutup menu",
+    "dark": "Gelap",
+    "light": "Terang",
+    "login": "Masuk",
+    "signUp": "Daftar",
+    "logout": "Keluar",
+    "dashboard": "Dasbor",
+    "editor": "Editor",
+    "admin": "Admin",
+    "upgrade": "Tingkatkan",
+    "trial": "Uji coba ({tier})",
+    "layout": "Tata letak",
+    "layoutAuto": "Otomatis",
+    "layoutPhone": "Ponsel",
+    "layoutDesktop": "Desktop",
+    "pricing": "Harga",
+    "languageSearch": "Cari bahasa",
+    "languageEmpty": "Bahasa tidak ditemukan",
+    "languageEnglishOnly": "Teks bahasa Inggris",
+    "languageDetected": "Terdeteksi dari browser Anda",
+    "languageKeep": "Pertahankan {language}",
+    "languageSeeAll": "Lihat semua bahasa",
+    "languageCoverage": "{full} dari {total} bahasa diterjemahkan penuh",
+    "languageScriptOnlyCount": "{count} hanya aksara",
+    "languageFilterFull": "Hanya yang diterjemahkan",
+    "languageFilterAll": "Semua bahasa"
+  },
+  "login": {
+    "confirming": "Mengonfirmasi akun dan menyiapkan akses AppForge…",
+    "forgot": "Lupa kata sandi?",
+    "oauthUnavailable": "Penyedia masuk ini sedang tidak tersedia. Gunakan email Anda.",
+    "invalidCredentials": "Kombinasi email dan kata sandi ini tidak dikenali.",
+    "emailNotConfirmed": "Konfirmasi alamat email Anda dulu. Cari tautan verifikasi AppForge di kotak masuk, lalu masuk kembali.",
+    "rateLimited": "Terlalu banyak percobaan masuk. Tunggu sebentar dan coba lagi.",
+    "title": "Selamat datang kembali",
+    "subtitle": "Masuk untuk membuat aplikasi dan mengelola ruang kerja Anda.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "submit": "Masuk",
+    "pending": "Sedang masuk...",
+    "failed": "Gagal masuk.",
+    "newTo": "Baru di AppForge?",
+    "createAccount": "Buat akun",
+    "ssoFailed": "Masuk SSO perusahaan gagal. Coba lagi atau gunakan kata sandi.",
+    "signInWithSso": "Masuk dengan SSO",
+    "ssoUses": "{org} menggunakan SSO perusahaan ({provider})."
+  },
+  "signup": {
+    "strength": "Kekuatan kata sandi",
+    "verifyNote": "Demi keamanan Anda, kami mengirim tautan verifikasi lewat email sebelum masuk pertama kali. Jika belum tiba dalam beberapa menit, periksa folder spam.",
+    "title": "Buat akun Anda",
+    "subtitle": "Mulai membuat aplikasi full-stack dengan AI.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "confirm": "Konfirmasi kata sandi",
+    "minChars": "Minimal 8 karakter.",
+    "submit": "Daftar",
+    "pending": "Membuat akun...",
+    "failed": "Pendaftaran gagal.",
+    "mismatch": "Kata sandi tidak cocok.",
+    "hasAccount": "Sudah punya akun?",
+    "logIn": "Masuk",
+    "checkTitle": "Periksa email Anda",
+    "checkBody": "Kami mengirim tautan konfirmasi ke {email}. Konfirmasi alamat Anda, lalu masuk untuk memulai sesi.",
+    "goToLogin": "Ke halaman masuk"
+  },
+  "pricing": {
+    "trialBadge": "Jelajahi gratis — pemrosesan AI berbayar memerlukan batas yang disetujui",
+    "title": "Pilih paket Anda",
+    "subtitle": "Harga bulanan USD yang jelas dengan kredit terbatas yang disertakan. Pekerjaan yang lebih kompleks mungkin memerlukan isi ulang terpisah yang disetujui pelanggan. Harga baru sedang disiapkan untuk dirilis.",
+    "mostPopular": "PALING POPULER",
+    "currentPlan": "Paket saat ini",
+    "startTrial": "Mulai uji coba gratis",
+    "contactSales": "Hubungi tim penjualan",
+    "loading": "Memuat...",
+    "perMonth": "/bulan",
+    "freeName": "Gratis",
+    "freeDesc": "Jelajahi platform dan siapkan ringkasan produk",
+    "freeF1": "Ringkasan produk dan perkiraan cakupan",
+    "freeF2": "Tanpa janji pemrosesan AI berbayar",
+    "freeF3": "Contoh dan panduan platform",
+    "freeF4": "Sumber daya komunitas",
+    "starterName": "Starter",
+    "starterDesc": "Untuk pembuat pertama yang menjajaki ide produk nyata",
+    "starterF1": "Permintaan pembuatan dengan cakupan tertentu, tunduk pada batas penggunaan terukur",
+    "starterF2": "Batas biaya pihak ketiga internal ilustratif: USD $12/bulan",
+    "starterF3": "Templat yang disetujui dan ekspor kode sumber",
+    "starterF4": "Ekspor ke GitHub jika didukung",
+    "starterF5": "Bantuan penerapan tergantung cakupan dan biaya vendor",
+    "starterF6": "Kredit terbatas; pembuatan lanjutan mungkin memerlukan isi ulang terpisah",
+    "builderName": "Builder",
+    "builderDesc": "Untuk wirausaha yang membangun produk atau alat bisnis",
+    "builderF1": "Aktivitas pembuatan bulanan dengan cakupan tertentu, tidak pernah tak terbatas",
+    "builderF2": "Batas biaya pihak ketiga internal ilustratif: USD $35/bulan",
+    "builderF3": "Penjadwalan prioritas sesuai kapasitas",
+    "builderF4": "Integrasi lanjutan dihargai sesuai kompleksitas",
+    "builderF5": "Ekspor kode sumber dan opsi penerapan",
+    "builderF6": "Kredit tambahan harus dibeli terpisah jika terpakai sebelum perpanjangan",
+    "studioName": "Studio",
+    "studioDesc": "Untuk tim yang membangun dan meningkatkan banyak produk",
+    "studioF1": "Permintaan pembuatan dalam anggaran terukur yang tetap",
+    "studioF2": "Batas biaya pihak ketiga internal ilustratif: USD $95/bulan",
+    "studioF3": "Kolaborasi tim jika didukung",
+    "studioF4": "Keamanan dan SSO dinilai per kontrak",
+    "studioF5": "Dukungan prioritas terencana sesuai kesepakatan",
+    "studioF6": "Pembuatan kompleks dan isi ulang di tengah siklus memerlukan persetujuan dan pembayaran",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Kebutuhan teknis dan keamanan yang disesuaikan untuk organisasi mapan",
+    "enterpriseF1": "Tanpa pembuatan atau komputasi tak terbatas; batas kontrak diperlukan",
+    "enterpriseF2": "Mulai USD $2.499/bulan; penawaran individual diperlukan",
+    "enterpriseF3": "Perjanjian layanan dan SLA yang disesuaikan",
+    "enterpriseF4": "Infrastruktur khusus dihargai terpisah",
+    "enterpriseF5": "Tingkat dukungan ditetapkan dalam kontrak",
+    "enterpriseF6": "Biaya vendor eksternal dianggarkan dan diungkapkan",
+    "buyTitle": "Isi ulang kredit tambahan (pembayaran terpisah)",
+    "buySubtitle": "Jika kredit Anda habis sebelum pembayaran bulanan berikutnya, beli tambahan secara terpisah agar bisa terus membuat. Jika tidak, pekerjaan berhenti sampai kredit baru tersedia. Isi ulang tidak pernah otomatis. Besaran paket adalah usulan dan menunggu persetujuan akhir.",
+    "packCredits": "{n} kredit",
+    "buy": "Beli",
+    "howTitle": "Cara kerja kredit",
+    "howIntro": "Paket Anda memiliki jatah kredit bulanan terbatas. Pembuatan dan perubahan memakai kredit. Jika habis sebelum pengisian bulanan berikutnya, AppForge menghentikan pekerjaan yang memakai kredit sampai Anda membeli isi ulang terpisah, beralih ke paket yang sesuai, atau kredit baru tersedia.",
+    "planner": "Kredit perencana",
+    "coder": "Kredit pengode",
+    "reviewer": "Kredit peninjau",
+    "howFooter": "Langganan bulanan tidak mencakup pembuatan tanpa batas. Produk kompleks dapat memerlukan lebih banyak kredit daripada pembuatan sederhana. Anda akan melihat harga paket kredit sebelum membeli; tidak ada tagihan otomatis.",
+    "creditsNote": "Pembuatan saat ini memesan {buildCost} kredit internal di awal; sesi Senior Dev memesan {seniorCost}. Penggunaan ekstra dapat memerlukan isi ulang tambahan yang dibayar terpisah, bahkan di antara pembayaran bulanan.",
+    "checkoutNoUrl": "Checkout tidak mengembalikan URL pembayaran.",
+    "checkoutFailed": "Checkout gagal",
+    "creditCheckoutFailed": "Checkout kredit gagal"
+  },
+  "credits": {
+    "title": "Kredit habis — pekerjaan dijeda",
+    "body": "Anda memiliki {credits} kredit; tindakan ini memerlukan {cost} untuk {action}. Untuk melanjutkan sebelum pengisian bulanan berikutnya, Anda harus membeli kredit tambahan secara terpisah atau memilih paket lebih tinggi yang sesuai. Jika tidak, pekerjaan tetap dijeda. Tidak ada tagihan otomatis.",
+    "subscribe": "Lihat paket dan opsi kredit",
+    "buyExtra": "Beli kredit terpisah (USD)",
+    "actionStartBuild": "memulai pembuatan"
+  },
+  "footer": {
+    "about": "Tentang",
+    "tagline": "Pembuat aplikasi AI dari AppForge — rencanakan, kode, tinjau, terapkan.",
+    "product": "Produk",
+    "company": "Perusahaan",
+    "help": "Pusat bantuan",
+    "pricing": "Harga",
+    "rights": "Seluruh hak dilindungi.",
+    "motionLabel": "Kurangi gerakan",
+    "motionHint": "Mematikan kemiringan logo, kilau, dan animasi lainnya.",
+    "brandProduct": "Produk TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Selandia Baru.",
+    "copyright": "© {year} TrillionAI Tech. Hak cipta dilindungi undang-undang."
+  },
+  "about": {
+    "title": "Tentang AppForge",
+    "body": "AppForge adalah pembuat aplikasi AI dari TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Lemah",
+    "strengthFair": "Cukup",
+    "strengthGood": "Baik",
+    "strengthStrong": "Kuat",
+    "checkLength": "8+ karakter",
+    "checkMixed": "Huruf besar dan kecil",
+    "checkNumber": "Sebuah angka",
+    "checkSymbol": "Sebuah simbol"
+  },
+  "common": {
+    "orContinueWithEmail": "atau lanjutkan dengan email",
+    "continueWithGoogle": "Lanjutkan dengan Google",
+    "continueWithGitHub": "Lanjutkan dengan GitHub",
+    "emailInvalid": "Masukkan alamat email yang valid.",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
+    "noResults": "Tidak ada hasil.",
+    "loading": "Memuat...",
+    "save": "Simpan",
+    "cancel": "Batal"
+  },
+  "landing": {
+    "metaTitle": "Bangun aplikasi full-stack dengan AI",
+    "metaDesc": "AppForge mengubah ide menjadi kode produksi dengan alur multi-agen.",
+    "heroTitle": "Bangun produk yang Anda pikirkan. Cukup jelaskan.",
+    "heroSubtitle": "Ubah ide menjadi nyata dengan bahasa sehari-hari. Tidak perlu pengalaman coding.",
+    "ctaPrimary": "Bangun dengan AppForge",
+    "ctaSecondary": "Lihat harga sebelum mulai",
+    "allFeatures": "Jelajahi semua fitur",
+    "viewPlans": "Bandingkan paket",
+    "heroEyebrow": "Ide Anda. Produk berikutnya Anda.",
+    "heroPlaceholder": "Jelaskan apa yang ingin Anda buat…",
+    "heroHelper": "Ide Anda tersimpan di sesi ini. Buat akun saat Anda siap membangun.",
+    "heroChip1": "Ketik atau ucapkan ide Anda",
+    "heroChip2": "Kode sumber tetap milik Anda",
+    "daylightLabel": "Pencahayaan",
+    "daylightSunrise": "Matahari terbit",
+    "daylightDay": "Siang",
+    "daylightNight": "Malam",
+    "daylightHint": "Geser untuk mengubah pencahayaan bagian utama.",
+    "daylightPresetsLabel": "Lompat ke waktu tertentu",
+    "daylightAutoHint": "Mengikuti waktu lokal Anda — geser penggeser untuk mengubah.",
+    "viewPlan": "Lihat paket",
+    "viewTopUps": "Lihat isi ulang kredit",
+    "flowLabel": "Dari ide ke peluncuran",
+    "flowStep1Title": "Jelaskan",
+    "flowStep1Body": "Ketik atau ucapkan yang Anda inginkan dengan bahasa sehari-hari.",
+    "flowStep2Title": "AppForge membangun",
+    "flowStep2Body": "AppForge merencanakan, membangun, dan memeriksa proyek Anda.",
+    "flowStep3Title": "Pratinjau dan sempurnakan",
+    "flowStep3Body": "Lihat proyek yang dihasilkan di ruang kerja dan minta perubahan.",
+    "flowStep4Title": "Terbitkan saat siap",
+    "flowStep4Body": "Terapkan atau ekspor saat proyek siap. Rilis di toko aplikasi memerlukan pemeriksaan tambahan.",
+    "powerTitle": "Kekuatan di dalam. Kesederhanaan di luar.",
+    "powerSubtitle": "Mulai dari ide. Jelajahi alatnya seiring produk Anda tumbuh.",
+    "pricingHeading": "Harga jelas sebelum Anda berkomitmen",
+    "pricingSubheading": "Lihat harga bulanan, kuota build yang disertakan, kredit komputasi, dan semua manfaat paket sebelum mulai.",
+    "suggestion1": "Buat aplikasi pemesanan untuk bisnis saya",
+    "suggestion2": "Buat portal pelanggan dengan langganan",
+    "suggestion3": "Buat aplikasi seluler dan dasbor web",
+    "costBadge": "TANPA BIAYA BUILD TERSEMBUNYI",
+    "costTitle": "Ketahui biaya build Anda",
+    "costBody": "Langganan Anda mencakup kuota build bulanan dan kredit komputasi. Build standar saat ini mencadangkan {buildCost} kredit saat dimulai. Produk sederhana dirancang agar sesuai alur build normal, tetapi tidak semua produk memerlukan jumlah kerja yang sama.",
+    "costBody2": "Produk yang lebih kompleks dapat memerlukan iterasi build tambahan, lebih banyak pekerjaan AI, sesi spesialis atau Senior Dev, integrasi lebih besar, atau lebih banyak komputasi daripada build standar. Jika kredit Anda habis sebelum pembayaran langganan bulanan berikutnya, Anda harus membeli kredit tambahan secara terpisah agar bisa segera melanjutkan. Jika tidak, build Anda berhenti sementara sampai kredit baru tersedia atau Anda memilih paket lebih tinggi yang memenuhi syarat. Langganan tidak menjanjikan produk selesai tanpa batas.",
+    "promiseTitle": "Janji harga kami",
+    "promise1": "Harga paket standar dan kredit yang disertakan ditampilkan sebelum Anda berlangganan.",
+    "promise2": "Kredit yang disertakan terbatas. Anda mungkin perlu membeli kredit tambahan di antara pembayaran bulanan.",
+    "promise3": "Untuk segera melanjutkan setelah kredit habis, Anda harus membayar kredit yang cukup secara terpisah. Jika tidak, pekerjaan berhenti sementara sampai kredit tersedia lagi.",
+    "promise4": "Isi ulang hanya pembelian yang disetujui pelanggan: tanpa biaya tersembunyi dan tanpa pembayaran isi ulang otomatis.",
+    "heroTitleLine1": "Anda menjelaskannya.",
+    "heroTitleLine2": "AI kami membangunnya.",
+    "capabilitiesLabel": "Apa yang bisa Anda buat dengan AppForge",
+    "capabilityApps": "Aplikasi",
+    "capabilityGames": "Game",
+    "capabilityTools": "Alat",
+    "capabilitySoftware": "Perangkat lunak",
+    "capabilityWebsites": "Situs web",
+    "capabilityAgents": "Agen AI",
+    "capabilityGamesNote": "Dalam pengembangan",
+    "capabilityGamesHint": "Pengembangan game dengan TrillionEngine masih dalam pengembangan. Anda sudah bisa membuat game browser hari ini.",
+    "starterApps": "Buat aplikasi untuk bisnis saya tempat pelanggan mendaftar, melihat layanan, dan memesan jadwal.",
+    "starterGames": "Buat game browser dengan kontrol keyboard dan sentuh, penghitung skor, dan tombol mulai ulang.",
+    "starterTools": "Buat alat internal tempat tim saya mencatat pekerjaan, memantau status, dan mengekspor laporan CSV.",
+    "starterSoftware": "Buat sistem bisnis kecil dengan pelanggan, faktur, dan dasbor pendapatan bulanan.",
+    "starterWebsites": "Buat situs web profesional untuk bisnis saya dengan beranda, layanan, harga, testimoni, dan formulir kontak.",
+    "starterAgents": "Buat asisten AI yang menjawab pertanyaan tentang bisnis saya dari dokumen saya sendiri dan mengalihkan ke manusia saat ragu.",
+    "quickTitle": "Peningkatan cepat",
+    "quickHint": "Tambahkan peningkatan ke brief Anda. Tidak ada yang dibangun sampai Anda menekan Buat.",
+    "quickItems": {
+      "design": {
+        "label": "Tingkatkan desain keseluruhan",
+        "prompt": "Tinjau antarmuka saat ini dan tingkatkan hierarki visual, tipografi, jarak, perataan, konsistensi warna, dan tampilan profesional. Pertahankan identitas merek, data pelanggan, dan fungsionalitas yang ada."
+      },
+      "mobile": {
+        "label": "Tingkatkan tata letak seluler",
+        "prompt": "Tinjau aplikasi pada berbagai ukuran layar seluler. Perbaiki konten yang meluap, komponen yang bertumpuk, masalah navigasi, tipografi, jarak, dan kontrol sentuh. Pertahankan fungsionalitas dan tata letak desktop, lalu uji perubahan pada ukuran yang didukung."
+      },
+      "hero": {
+        "label": "Animasikan konten hero",
+        "prompt": "Terapkan animasi masuk berurutan yang halus pada judul, deskripsi, dan tombol utama halaman beranda. Pertahankan pemuatan cepat, keterbacaan, dan aksesibilitas. Hormati pengaturan pengurangan gerak dan hindari pergeseran tata letak."
+      },
+      "navigation": {
+        "label": "Tambahkan navigasi lengket",
+        "prompt": "Terapkan header navigasi ringkas dan responsif yang tetap dapat diakses saat menggulir. Pertahankan tujuan navigasi yang ada dan pastikan tidak menutupi konten atau mengganggu kontrol seluler."
+      },
+      "speed": {
+        "label": "Tingkatkan performa",
+        "prompt": "Identifikasi hambatan performa yang terukur dalam proyek. Optimalkan render yang tidak perlu, pengiriman gambar, pemuatan aset, dan permintaan yang tidak efisien. Pertahankan fungsionalitas dan buktikan peningkatan dengan pengukuran sebelum dan sesudah."
+      },
+      "accessibility": {
+        "label": "Tingkatkan aksesibilitas",
+        "prompt": "Tingkatkan aksesibilitas antarmuka: navigasi papan ketik, status fokus yang terlihat, label formulir, kontras warna, dan pengumuman pembaca layar. Pertahankan desain dan fungsionalitas saat ini."
+      }
+    },
+    "aboutEyebrow": "Tentang AppForge",
+    "aboutHeading1": "Imajinasi Anda.",
+    "aboutHeading2": "Rekayasa kami.",
+    "aboutP1": "AppForge adalah platform pengembangan berbasis AI yang mengubah ide menjadi situs web, aplikasi, dan perangkat lunak yang berjalan.",
+    "aboutP2": "Jelaskan apa yang ingin Anda buat dengan kata-kata Anda sendiri. AppForge membantu Anda membangun, melihat pratinjau, menyempurnakan, dan menyiapkan produk untuk diluncurkan.",
+    "aboutP3": "Baik Anda memulai bisnis pertama, mengembangkan perusahaan yang sudah ada, atau menciptakan produk perangkat lunak berikutnya, AppForge mendekatkan proses pengembangan kepada Anda.",
+    "aboutClose1": "Anda membawa idenya.",
+    "aboutClose2": "AppForge membantu membangunnya.",
+    "aboutCardDescribeTitle": "Jelaskan",
+    "aboutCardDescribeBody": "Beri tahu AppForge apa yang ingin Anda buat.",
+    "aboutCardBuildTitle": "Bangun",
+    "aboutCardBuildBody": "Ubah instruksi Anda menjadi perangkat lunak yang berjalan.",
+    "aboutCardImproveTitle": "Tingkatkan",
+    "aboutCardImproveBody": "Sempurnakan produk Anda melalui percakapan sederhana.",
+    "aboutCta": "Mulai membangun",
+    "faqHeading": "Ada pertanyaan? Jawaban jelas.",
+    "faqSubheading": "Semua yang perlu Anda ketahui untuk membuat, meningkatkan, dan meluncurkan produk berikutnya dengan AppForge.",
+    "faqContact": "Hubungi AppForge",
+    "faqQ1": "Apa yang bisa saya bangun dengan AppForge?",
+    "faqA1": "Situs web, aplikasi web, alat internal, dan perangkat lunak bisnis. Jelaskan produk dengan bahasa sehari-hari, AppForge merencanakan, membangun, dan menampilkan pratinjau yang berjalan.",
+    "faqQ2": "Bagaimana kredit build bekerja?",
+    "faqA2": "Setiap paket memiliki jatah kredit bulanan dan build memesan kredit saat dimulai. Jika habis sebelum pengisian bulanan, pekerjaan berhenti sampai Anda membeli top-up terpisah atau kredit baru tersedia. Top-up tidak pernah otomatis.",
+    "faqQ3": "Bisakah saya mengekspor kode sumber?",
+    "faqA3": "Bisa. Proyek dapat diekspor sebagai kode sumber yang tetap menjadi milik Anda, jadi perangkat lunak yang Anda buat tidak terkunci di dalam AppForge.",
+    "faqQ4": "Bagaimana cara menghubungi dukungan?",
+    "faqA4": "Kirim pesan ke hello@trillionaitech.com dan tim TrillionAI Tech akan membalas. Sebutkan nama proyek agar kami cepat menemukan ruang kerja Anda.",
+    "templatesTitle": "Mulai dari templat",
+    "templatesHint": "Menambahkan brief awal ke kotak Anda — tidak ada yang dibangun sampai Anda mengirim.",
+    "templatesUse": "Gunakan templat",
+    "templatesPrev": "Templat sebelumnya",
+    "templatesNext": "Templat berikutnya",
+    "template1Name": "Situs bisnis",
+    "template1Brief": "Buat situs bisnis modern dengan bagian hero, layanan, testimoni pelanggan, formulir kontak, dan footer. Cepat dan ramah seluler.",
+    "template2Name": "Toko online",
+    "template2Brief": "Buat toko online dengan katalog produk, halaman produk, keranjang dan pembayaran, plus tampilan admin untuk stok dan pesanan.",
+    "template3Name": "Aplikasi pemesanan",
+    "template3Brief": "Buat aplikasi pemesanan dengan daftar layanan, kalender slot waktu tersedia, data pelanggan, dan email konfirmasi.",
+    "template4Name": "Dasbor pelanggan",
+    "template4Brief": "Buat dasbor pelanggan dengan masuk aman, metrik utama, tabel data yang bisa dicari, dan pengaturan akun.",
+    "template5Name": "Portofolio",
+    "template5Brief": "Buat situs portofolio dengan galeri proyek, halaman studi kasus, bagian tentang, dan formulir kontak."
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "displayName": "Nama tampilan",
+    "email": "Email",
+    "tabs": {
+      "account": "Akun",
+      "security": "Keamanan",
+      "notifications": "Notifikasi",
+      "billing": "Penagihan",
+      "language": "Bahasa"
+    }
+  },
+  "help": {
+    "title": "Pusat bantuan",
+    "subtitle": "Panduan, penagihan, penerapan, dan agen",
+    "search": "Cari artikel bantuan…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Memulai",
+        "body": "Buat akun, jalankan pembuatan pertama, dan terapkan."
+      },
+      "billing": {
+        "title": "Penagihan dan kredit",
+        "body": "Paket, uji coba, paket kredit, dan pembuatan yang dijeda."
+      },
+      "deploy": {
+        "title": "Penerapan dan hosting",
+        "body": "Hosting, variabel lingkungan, dan pemeriksaan kesehatan."
+      },
+      "agents": {
+        "title": "Agen AI",
+        "body": "Alur kerja Planner, Coder, Reviewer, dan Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "home": "Kembali ke beranda"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Cari perintah…",
+    "notifications": "Notifikasi",
+    "profile": "Profil",
+    "signInPrompt": "Masuk untuk melihat aplikasi Anda.",
+    "signIn": "Masuk",
+    "currentPlan": "Paket saat ini",
+    "active": "Aktif",
+    "buildsThisMonth": "Pembuatan bulan ini",
+    "credits": "Kredit",
+    "getCredits": "Dapatkan kredit",
+    "upgrade": "Tingkatkan",
+    "myApps": "Aplikasi saya",
+    "redeemCode": "Tukar kode",
+    "newApp": "Aplikasi baru",
+    "noApps": "Anda belum membuat aplikasi apa pun.",
+    "createFirst": "Buat aplikasi pertama Anda",
+    "viewBuild": "Lihat pembuatan",
+    "improve": "Tingkatkan",
+    "newBuild": "Pembuatan baru",
+    "stats": {
+      "totalBuilds": "Total pembuatan",
+      "successful": "Berhasil",
+      "successRate": "Tingkat keberhasilan",
+      "deploys": "Penerapan"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Orkestrator multi-agen",
+      "hero": "Agen Planner, Coder, dan Reviewer bekerja paralel agar aplikasi Anda selesai lebih cepat."
+    },
+    "livePreview": {
+      "title": "Pratinjau langsung",
+      "hero": "Lihat aplikasi Anda diperbarui secara real-time saat agen menulis kode — tampilan desktop dan ponsel."
+    },
+    "deploy": {
+      "title": "Penerapan sekali klik",
+      "hero": "Terbitkan ke hosting Anda sendiri dengan pemeriksaan kesehatan dan dukungan rollback."
+    },
+    "databaseWizard": {
+      "title": "Panduan basis data",
+      "hero": "Siapkan Postgres, jalankan migrasi, dan hubungkan autentikasi dalam hitungan menit."
+    },
+    "templates": {
+      "title": "Marketplace templat",
+      "hero": "Mulai dari kerangka siap produksi untuk SaaS, dasbor, dan lainnya."
+    },
+    "onboardingAssistant": {
+      "title": "Asisten orientasi AI",
+      "hero": "Penyiapan terpandu berdasarkan stack, tujuan, dan pengalaman Anda."
+    }
+  },
+  "voice": {
+    "promptLabel": "Apa yang ingin Anda bangun?",
+    "listening": "Mendengarkan…",
+    "start": "Mulai input suara",
+    "unavailable": "Input suara tidak tersedia",
+    "unsupported": "Browser ini tidak mendukung input suara.",
+    "error": "Pengenalan suara gagal. Anda tetap dapat mengetik permintaan.",
+    "micBlocked": "Mikrofon tidak dapat dimulai. Periksa izin browser."
+  },
+  "claims": {
+    "planned": {
+      "label": "Belum tersedia",
+      "explanation": "Bukti yang diperlukan belum ada, jadi AppForge belum mengklaim dukungan."
+    },
+    "experimental": {
+      "label": "Eksperimental",
+      "explanation": "Bukti sudah ada, tetapi kemampuan ini belum siap untuk janji produksi."
+    },
+    "structural": {
+      "label": "Fondasi tersedia",
+      "explanation": "Struktur yang diperlukan sudah ada, tetapi bukti build menyeluruh belum lengkap."
+    },
+    "buildable": {
+      "label": "Dukungan build",
+      "explanation": "AppForge memiliki bukti build, tetapi bukti runtime belum lengkap."
+    },
+    "runnable": {
+      "label": "Dapat dijalankan",
+      "explanation": "Hasil yang dibuat memiliki bukti runtime, tetapi bukti penerapan belum lengkap."
+    },
+    "deployable": {
+      "label": "Dapat diterapkan",
+      "explanation": "Bukti penerapan sudah ada, tetapi verifikasi penuh belum selesai."
+    },
+    "verified": {
+      "label": "Terverifikasi",
+      "explanation": "Kemampuan ini memiliki bukti verifikasi terkini, tetapi belum tersertifikasi untuk produksi."
+    },
+    "productionCertified": {
+      "label": "Tersertifikasi produksi",
+      "explanation": "Bukti terkini untuk adaptor, sumber daya, runtime, dan platform sudah tersertifikasi produksi."
+    },
+    "regression": {
+      "explanation": "Regresi membatalkan klaim sebelumnya. AppForge menurunkan kemampuan ini sampai ada bukti baru."
+    },
+    "quarantined": {
+      "explanation": "Bukti kemampuan ini dikarantina, jadi AppForge tidak mengklaim dukungan sampai verifikasi baru mencabut karantina."
+    },
+    "versionMismatch": {
+      "explanation": "Bukti tidak cocok dengan versi yang diumumkan, jadi AppForge tidak mewarisi klaim sebelumnya."
+    },
+    "stale": {
+      "explanation": "Bukti sudah usang atau kebaruannya tidak diketahui. AppForge menurunkan klaim sampai verifikasi baru."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Etalase Produk AppForge",
+    "badge": "SATU IDE. KEMUNGKINAN TANPA BATAS.",
+    "title": "Dari imajinasi menjadi karya.",
+    "lead": "Bangun aplikasi, situs web, perangkat lunak, alat pintar, dan pengalaman berbasis AI dengan bahasa sehari-hari.",
+    "sublead": "Jelaskan ide Anda. Lihat ia mulai terbentuk. Sempurnakan sampai terasa tepat.",
+    "ctaPrimary": "Mulai Membangun",
+    "ctaSecondary": "Jelajahi Apa yang Bisa Anda Buat",
+    "imageAlt": "Laptop, tablet, dan ponsel pintar AppForge yang melayang dengan rangka emas dan antarmuka perangkat lunak di atas biru safir gelap",
+    "cardTagline": "Rencanakan, bangun, dan sempurnakan aplikasi dari ringkasan bisnis.",
+    "cardAction": "Lihat pembangun"
+  },
+  "capabilities": {
+    "sectionAria": "Kemampuan Produk",
+    "badge": "PRODUK YANG BISA ANDA BUAT",
+    "heading": "Ubah ide menjadi produk digital yang berfungsi.",
+    "subheading": "Pilih kartu mana pun di bawah untuk melihat arsitekturnya atau langsung memuat ringkasan awal yang bisa diedit ke pembangun Anda.",
+    "appsTitle": "Bangun aplikasi berikutnya yang disukai orang.",
+    "appsDesc": "Ubah ide Anda menjadi aplikasi intuitif yang dirancang untuk orang-orang yang akan memakainya.",
+    "appsAction": "Bangun Aplikasi",
+    "gamesTitle": "Ciptakan dunia yang layak dijelajahi.",
+    "gamesDesc": "Hidupkan konsep game Anda melalui integrasi TrillionEngine di masa mendatang.",
+    "gamesBadge": "Dalam Pengembangan (TrillionEngine)",
+    "gamesDisabledNote": "Integrasi TrillionEngine Segera Hadir",
+    "toolsTitle": "Permudah tugas sehari-hari.",
+    "toolsDesc": "Buat alat digital praktis yang menyederhanakan pekerjaan, menghemat waktu, dan mengotomatiskan proses berulang.",
+    "toolsAction": "Bangun Alat",
+    "softwareTitle": "Perangkat lunak yang dibangun sesuai kebutuhan Anda.",
+    "softwareDesc": "Buat perangkat lunak khusus yang dirancang untuk bisnis, proses, dan ambisi Anda.",
+    "softwareAction": "Bangun Perangkat Lunak",
+    "websitesTitle": "Buat kesan pertama Anda tak terlupakan.",
+    "websitesDesc": "Buat situs web indah dan responsif yang menampilkan merek Anda dan menghubungkan Anda dengan pelanggan.",
+    "websitesAction": "Bangun Situs Web",
+    "agentsTitle": "Manfaatkan kecerdasan untuk bekerja.",
+    "agentsDesc": "Buat asisten dan agen AI yang berkomunikasi, mengelola informasi, dan mengotomatiskan tugas yang didukung.",
+    "agentsAction": "Bangun Agen AI",
+    "compareAction": "Bandingkan",
+    "compareAria": "Membandingkan dua ringkasan awal",
+    "compareHint": "Lihat apa yang dicakup setiap ringkasan, lalu tambahkan yang Anda inginkan ke kotak bangun.",
+    "compareIncludes": "Apa yang termasuk dalam ringkasan ini",
+    "compareUse": "Gunakan ringkasan ini",
+    "compareClear": "Hapus perbandingan"
+  }
+}

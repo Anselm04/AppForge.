@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Ayarlar",
+    "language": "Dil",
+    "menu": "Menü",
+    "closeMenu": "Menüyü kapat",
+    "dark": "Koyu",
+    "light": "Açık",
+    "login": "Giriş yap",
+    "signUp": "Kaydol",
+    "logout": "Çıkış yap",
+    "dashboard": "Panel",
+    "editor": "Düzenleyici",
+    "admin": "Yönetici",
+    "upgrade": "Yükselt",
+    "trial": "Deneme ({tier})",
+    "layout": "Yerleşim",
+    "layoutAuto": "Otomatik",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Masaüstü",
+    "pricing": "Fiyatlandırma",
+    "languageSearch": "Dil ara",
+    "languageEmpty": "Dil bulunamadı",
+    "languageEnglishOnly": "İngilizce metin",
+    "languageDetected": "Tarayıcınızdan algılandı",
+    "languageKeep": "{language} dilini koru",
+    "languageSeeAll": "Tüm dilleri gör",
+    "languageCoverage": "{total} dilin {full} tanesi tamamen çevrildi",
+    "languageScriptOnlyCount": "{count} yalnızca yazı",
+    "languageFilterFull": "Yalnızca çevrilenler",
+    "languageFilterAll": "Tüm diller"
+  },
+  "login": {
+    "confirming": "Hesabınız doğrulanıyor ve AppForge erişimi hazırlanıyor…",
+    "forgot": "Parolanızı mı unuttunuz?",
+    "oauthUnavailable": "Bu giriş sağlayıcısı şu anda kullanılamıyor. E-postanızı kullanın.",
+    "invalidCredentials": "Bu e-posta ve parola kombinasyonu tanınmıyor.",
+    "emailNotConfirmed": "Önce e-posta adresinizi doğrulayın. Gelen kutunuzda AppForge doğrulama bağlantısını arayın, ardından tekrar giriş yapın.",
+    "rateLimited": "Çok fazla giriş denemesi. Bir an bekleyip tekrar deneyin.",
+    "title": "Tekrar hoş geldiniz",
+    "subtitle": "Uygulama üretmek ve çalışma alanınızı yönetmek için giriş yapın.",
+    "email": "E-posta",
+    "password": "Parola",
+    "submit": "Giriş yap",
+    "pending": "Giriş yapılıyor...",
+    "failed": "Giriş başarısız.",
+    "newTo": "AppForge'da yeni misiniz?",
+    "createAccount": "Hesap oluştur",
+    "ssoFailed": "Kurumsal SSO girişi başarısız. Tekrar deneyin veya parolayı kullanın.",
+    "signInWithSso": "SSO ile giriş yap",
+    "ssoUses": "{org} kurumsal SSO ({provider}) kullanıyor."
+  },
+  "signup": {
+    "strength": "Parola gücü",
+    "verifyNote": "Güvenliğiniz için ilk girişten önce e-posta ile doğrulama bağlantısı gönderiyoruz. Birkaç dakika içinde gelmezse spam klasörünüzü kontrol edin.",
+    "title": "Hesabınızı oluşturun",
+    "subtitle": "Yapay zekâ ile tam yığın uygulamalar üretmeye başlayın.",
+    "email": "E-posta",
+    "password": "Parola",
+    "confirm": "Parolayı onayla",
+    "minChars": "En az 8 karakter.",
+    "submit": "Kaydol",
+    "pending": "Hesap oluşturuluyor...",
+    "failed": "Kayıt başarısız.",
+    "mismatch": "Parolalar eşleşmiyor.",
+    "hasAccount": "Zaten hesabınız var mı?",
+    "logIn": "Giriş yap",
+    "checkTitle": "E-postanızı kontrol edin",
+    "checkBody": "{email} adresine bir onay bağlantısı gönderdik. Adresinizi onaylayın, ardından oturum başlatmak için giriş yapın.",
+    "goToLogin": "Girişe git"
+  },
+  "pricing": {
+    "trialBadge": "Ücretsiz keşfedin — ücretli yapay zekâ işlemleri onaylı bir limit gerektirir",
+    "title": "Planınızı seçin",
+    "subtitle": "Sınırlı dahil krediyle net aylık USD fiyatları. Daha karmaşık işler, müşteri onaylı ayrı ek kredi alımları gerektirebilir. Yeni fiyatlar yayına hazırlanıyor.",
+    "mostPopular": "EN POPÜLER",
+    "currentPlan": "Mevcut plan",
+    "startTrial": "Ücretsiz denemeyi başlat",
+    "contactSales": "Satış ekibiyle iletişime geçin",
+    "loading": "Yükleniyor...",
+    "perMonth": "/ay",
+    "freeName": "Ücretsiz",
+    "freeDesc": "Platformu keşfedin ve ürün özeti hazırlayın",
+    "freeF1": "Ürün özeti ve kapsam tahmini",
+    "freeF2": "Ücretli yapay zekâ işlemi vaadi yok",
+    "freeF3": "Örnekler ve platform rehberliği",
+    "freeF4": "Topluluk kaynakları",
+    "starterName": "Starter",
+    "starterDesc": "Gerçek bir ürün fikrini ilk kez keşfedenler için",
+    "starterF1": "Kapsamı belirlenmiş üretim talepleri, ölçülen kullanım limitlerine tabidir",
+    "starterF2": "Örnek dahili üçüncü taraf maliyet tavanı: ayda 12 USD",
+    "starterF3": "Onaylı şablonlar ve kaynak kodu dışa aktarma",
+    "starterF4": "Desteklendiği yerlerde GitHub'a aktarma",
+    "starterF5": "Kapsama ve sağlayıcı ücretlerine bağlı dağıtım desteği",
+    "starterF6": "Krediler sınırlıdır; daha fazla üretim ayrı bir ek alım gerektirebilir",
+    "builderName": "Builder",
+    "builderDesc": "Bir ürün veya iş aracı geliştiren girişimciler için",
+    "builderF1": "Kapsamı belirlenmiş aylık üretim etkinliği, asla sınırsız değil",
+    "builderF2": "Örnek dahili üçüncü taraf maliyet tavanı: ayda 35 USD",
+    "builderF3": "Kapasiteye bağlı öncelikli planlama",
+    "builderF4": "Gelişmiş entegrasyonlar karmaşıklığa göre fiyatlandırılır",
+    "builderF5": "Kaynak kodu dışa aktarma ve dağıtım seçenekleri",
+    "builderF6": "Ek krediler yenilemeden önce kullanılırsa ayrıca satın alınmalıdır",
+    "studioName": "Studio",
+    "studioDesc": "Birden fazla ürün geliştiren ve iyileştiren ekipler için",
+    "studioF1": "Kesin ve ölçülen bir bütçeye tabi üretim talepleri",
+    "studioF2": "Örnek dahili üçüncü taraf maliyet tavanı: ayda 95 USD",
+    "studioF3": "Desteklendiği yerlerde ekip işbirliği",
+    "studioF4": "Güvenlik ve SSO sözleşme bazında değerlendirilir",
+    "studioF5": "Anlaşmaya bağlı planlı öncelikli destek",
+    "studioF6": "Karmaşık üretimler ve dönem ortası ek alımlar onay ve ödeme gerektirir",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Yerleşik kuruluşlar için özel teknik ve güvenlik ihtiyaçları",
+    "enterpriseF1": "Sınırsız üretim veya işlem yok; sözleşmeyle belirlenmiş limitler gerekir",
+    "enterpriseF2": "Ayda 2.499 USD'den başlar; bireysel teklif gerekir",
+    "enterpriseF3": "Bireysel kapsamlı hizmet sözleşmesi ve SLA",
+    "enterpriseF4": "Özel altyapı ayrıca fiyatlandırılır",
+    "enterpriseF5": "Destek seviyeleri sözleşmeyle tanımlanır",
+    "enterpriseF6": "Dış sağlayıcı maliyetleri bütçelenir ve açıklanır",
+    "buyTitle": "Ek kredi alımları (ayrı ödeme)",
+    "buySubtitle": "Kredileriniz bir sonraki aylık ödemenizden önce biterse, üretime devam etmek için ayrıca ek kredi satın alın. Aksi halde yeni krediler kullanılabilir olana kadar çalışma durur. Ek alımlar asla otomatik değildir. Paket tutarları öneridir ve nihai onaya tabidir.",
+    "packCredits": "{n} kredi",
+    "buy": "Satın al",
+    "howTitle": "Krediler nasıl çalışır",
+    "howIntro": "Planınızın sınırlı bir aylık kredi hakkı vardır. Üretimler ve değişiklikler kredi harcar. Bir sonraki aylık yenilemeden önce tüketirseniz AppForge, ayrı bir ek alım yapana, uygun bir üst plana geçene veya yeni kredi gelene kadar kredi harcayan işleri duraklatır.",
+    "planner": "Planlayıcı kredileri",
+    "coder": "Kodlayıcı kredileri",
+    "reviewer": "İnceleyici kredileri",
+    "howFooter": "Aylık abonelikler sınırsız üretim içermez. Karmaşık ürünler basit bir üretimden daha fazla kredi gerektirebilir. Kredi paketi fiyatlarını satın almadan önce görürsünüz; otomatik ek ödeme yoktur.",
+    "creditsNote": "Üretimler başlangıçta {buildCost} dahili kredi ayırır; Senior Dev oturumları {seniorCost} ayırır. Ekstra kullanım, aylık ödemeler arasında bile ayrıca ödenen bir ek alım gerektirebilir.",
+    "checkoutNoUrl": "Ödeme adımı bir ödeme bağlantısı döndürmedi.",
+    "checkoutFailed": "Ödeme başarısız",
+    "creditCheckoutFailed": "Kredi ödemesi başarısız"
+  },
+  "credits": {
+    "title": "Kredi bitti — çalışma duraklatıldı",
+    "body": "{credits} krediniz var; bu işlem {action} için {cost} gerektiriyor. Bir sonraki aylık yenilemeden önce devam etmek için ayrıca ek kredi satın almalı veya uygun bir üst plan seçmelisiniz. Aksi halde çalışma duraklatılmış kalır. Otomatik ek ödeme yoktur.",
+    "subscribe": "Planları ve kredi seçeneklerini görün",
+    "buyExtra": "Krediyi ayrıca satın al (USD)",
+    "actionStartBuild": "bir üretim başlatmak"
+  },
+  "footer": {
+    "about": "Hakkında",
+    "tagline": "AppForge'un yapay zekâ uygulama üreticisi — planla, kodla, incele, dağıt.",
+    "product": "Ürün",
+    "company": "Şirket",
+    "help": "Yardım merkezi",
+    "pricing": "Fiyatlandırma",
+    "rights": "Tüm hakları saklıdır.",
+    "motionLabel": "Hareketi azalt",
+    "motionHint": "Logonun eğilmesini, parlamasını ve diğer animasyonları kapatır.",
+    "brandProduct": "Bir TrillionAI Tech ürünü.",
+    "brandLocation": "Palmerston North, Yeni Zelanda.",
+    "copyright": "© {year} TrillionAI Tech. Tüm hakları saklıdır."
+  },
+  "about": {
+    "title": "AppForge hakkında",
+    "body": "AppForge, TrillionAI Tech'in yapay zekâ uygulama üreticisidir."
+  },
+  "auth": {
+    "strengthWeak": "Zayıf",
+    "strengthFair": "Orta",
+    "strengthGood": "İyi",
+    "strengthStrong": "Güçlü",
+    "checkLength": "8+ karakter",
+    "checkMixed": "Büyük ve küçük harf",
+    "checkNumber": "Bir sayı",
+    "checkSymbol": "Bir simge"
+  },
+  "common": {
+    "orContinueWithEmail": "veya e-posta ile devam edin",
+    "continueWithGoogle": "Google ile devam et",
+    "continueWithGitHub": "GitHub ile devam et",
+    "emailInvalid": "Geçerli bir e-posta adresi girin.",
+    "showPassword": "Parolayı göster",
+    "hidePassword": "Parolayı gizle",
+    "noResults": "Sonuç bulunamadı.",
+    "loading": "Yükleniyor...",
+    "save": "Kaydet",
+    "cancel": "İptal"
+  },
+  "landing": {
+    "metaTitle": "Yapay zekâ ile tam yığın uygulamalar üretin",
+    "metaDesc": "AppForge fikirleri çok ajanlı akışlarla üretim koduna dönüştürür.",
+    "heroTitle": "Aklınızdaki ürünü inşa edin. Sadece tarif edin.",
+    "heroSubtitle": "Fikirlerinizi günlük dille gerçeğe dönüştürün. Kodlama deneyimi gerekmez.",
+    "ctaPrimary": "AppForge ile üret",
+    "ctaSecondary": "Başlamadan önce fiyatları görün",
+    "allFeatures": "Tüm özellikleri keşfedin",
+    "viewPlans": "Planları karşılaştır",
+    "heroEyebrow": "Sizin fikriniz. Sıradaki ürününüz.",
+    "heroPlaceholder": "Ne oluşturmak istediğinizi anlatın…",
+    "heroHelper": "Fikriniz bu oturumda saklanır. Üretime hazır olduğunuzda bir hesap oluşturun.",
+    "heroChip1": "Fikrinizi yazın veya söyleyin",
+    "heroChip2": "Kaynak kodu sizde kalır",
+    "daylightLabel": "Işık",
+    "daylightSunrise": "Gün doğumu",
+    "daylightDay": "Gündüz",
+    "daylightNight": "Gece",
+    "daylightHint": "Başlık aydınlatmasını değiştirmek için kaydırın.",
+    "daylightPresetsLabel": "Günün bir saatine git",
+    "daylightAutoHint": "Yerel saatinizi izliyor — değiştirmek için kaydırıcıyı hareket ettirin.",
+    "viewPlan": "Planı gör",
+    "viewTopUps": "Kredi yüklemelerini gör",
+    "flowLabel": "Fikirden yayına",
+    "flowStep1Title": "Tarif et",
+    "flowStep1Body": "Ne istediğini normal bir dille yaz veya söyle.",
+    "flowStep2Title": "AppForge inşa eder",
+    "flowStep2Body": "AppForge projeni planlar, inşa eder ve denetler.",
+    "flowStep3Title": "Önizle ve iyileştir",
+    "flowStep3Body": "Oluşturulan projeni çalışma alanında gör ve değişiklik iste.",
+    "flowStep4Title": "Hazır olduğunda yayınla",
+    "flowStep4Body": "Projen hazır olduğunda yayınla veya dışa aktar. Uygulama mağazası sürümleri ek denetim gerektirir.",
+    "powerTitle": "Altta güç. Üstte sadelik.",
+    "powerSubtitle": "Bir fikirle başla. Ürünün büyüdükçe araçları keşfet.",
+    "pricingHeading": "Taahhüt vermeden önce net fiyatlar",
+    "pricingSubheading": "Başlamadan önce aylık fiyatı, dahil edilen yapım kotasını, hesaplama kredilerini ve tüm plan avantajlarını gör.",
+    "suggestion1": "İşletmem için bir rezervasyon uygulaması oluştur",
+    "suggestion2": "Abonelikli bir müşteri portalı oluştur",
+    "suggestion3": "Bir mobil uygulama ve web panosu oluştur",
+    "costBadge": "GİZLİ YAPIM MALİYETİ YOK",
+    "costTitle": "Yapımının ne kadara mal olabileceğini bil",
+    "costBody": "Aboneliğin aylık bir yapım kotası ve hesaplama kredileri içerir. Standart bir yapım başladığında şu anda {buildCost} kredi ayırır. Basit ürünler normal yapım akışına uyacak şekilde tasarlanmıştır, ancak her ürün aynı miktarda iş gerektirmez.",
+    "costBody2": "Daha karmaşık ürünler standart bir yapımdan daha fazla yapım iterasyonu, daha fazla yapay zekâ işi, uzman veya Senior Dev oturumu, daha büyük entegrasyonlar ya da daha fazla hesaplama gerektirebilir. Bir sonraki aylık abonelik ödemenizden önce kredileriniz biterse hemen devam etmek için ayrıca ek kredi satın almanız gerekir. Aksi halde yapımınız yeni krediler gelene kadar ya da uygun daha yüksek bir plan seçene kadar duraklar. Abonelikler sınırsız tamamlanmış ürün vaat etmez.",
+    "promiseTitle": "Fiyat sözümüz",
+    "promise1": "Standart plan fiyatları ve dahil edilen krediler abone olmadan önce gösterilir.",
+    "promise2": "Dahil edilen krediler sınırlıdır. Aylık ödemeleriniz arasında ek kredi almanız gerekebilir.",
+    "promise3": "Krediler bittiğinde hemen devam etmek için ayrıca yeterli kredi ödemeniz gerekir. Aksi halde iş, krediler yeniden gelene kadar duraklar.",
+    "promise4": "Yüklemeler yalnızca müşterinin onayladığı satın alımlardır: gizli ücret yok ve otomatik yükleme ödemesi yok.",
+    "heroTitleLine1": "Siz anlatırsınız.",
+    "heroTitleLine2": "Yapay zekâmız inşa eder.",
+    "capabilitiesLabel": "AppForge ile neler oluşturabilirsiniz",
+    "capabilityApps": "Uygulamalar",
+    "capabilityGames": "Oyunlar",
+    "capabilityTools": "Araçlar",
+    "capabilitySoftware": "Yazılımlar",
+    "capabilityWebsites": "Web siteleri",
+    "capabilityAgents": "Yapay zekâ ajanları",
+    "capabilityGamesNote": "Geliştiriliyor",
+    "capabilityGamesHint": "TrillionEngine ile oyun geliştirme hâlâ geliştiriliyor. Bugün tarayıcı oyunu oluşturabilirsiniz.",
+    "starterApps": "Müşterilerin kayıt olabildiği, hizmetlerimi görebildiği ve randevu alabildiği bir uygulama oluştur.",
+    "starterGames": "Klavye ve dokunmatik kontrolleri, puan sayacı ve yeniden başlat düğmesi olan bir tarayıcı oyunu oluştur.",
+    "starterTools": "Ekibimin işleri kaydettiği, durumlarını izlediği ve CSV raporu dışa aktardığı bir iç araç oluştur.",
+    "starterSoftware": "Müşteriler, faturalar ve aylık gelir panosu içeren küçük bir işletme sistemi oluştur.",
+    "starterWebsites": "İşletmem için ana sayfa, hizmetler, fiyatlar, referanslar ve iletişim formu içeren profesyonel bir web sitesi oluştur.",
+    "starterAgents": "İşletmem hakkındaki soruları kendi belgelerimden yanıtlayan ve emin olmadığında bir kişiye devreden bir yapay zekâ asistanı oluştur.",
+    "quickTitle": "Hızlı iyileştirmeler",
+    "quickHint": "Brief'inize bir iyileştirme ekleyin. Oluştur'a basmadan hiçbir şey inşa edilmez.",
+    "quickItems": {
+      "design": {
+        "label": "Genel tasarımı iyileştir",
+        "prompt": "Mevcut arayüzü inceleyin ve görsel hiyerarşiyi, tipografiyi, boşlukları, hizalamayı, renk tutarlılığını ve profesyonel sunumu iyileştirin. Marka kimliğini, müşteri verilerini ve mevcut işlevselliği koruyun."
+      },
+      "mobile": {
+        "label": "Mobil düzeni iyileştir",
+        "prompt": "Uygulamayı mobil ekran boyutlarında inceleyin. Taşan içeriği, üst üste binen bileşenleri, gezinme sorunlarını, tipografiyi, boşlukları ve dokunma kontrollerini düzeltin. İşlevselliği ve masaüstü düzenlerini koruyun, değişiklikleri desteklenen boyutlarda test edin."
+      },
+      "hero": {
+        "label": "Hero içeriğini canlandır",
+        "prompt": "Ana sayfa başlığına, açıklamasına ve birincil düğmelerine ölçülü, sıralı giriş animasyonları uygulayın. Hızlı yüklemeyi, okunabilirliği ve erişilebilirliği koruyun. Hareketi azaltma ayarına saygı gösterin ve düzen kaymasından kaçının."
+      },
+      "navigation": {
+        "label": "Sabit gezinme ekle",
+        "prompt": "Kaydırma sırasında erişilebilir kalan kompakt ve duyarlı bir gezinme çubuğu uygulayın. Mevcut gezinme hedeflerini koruyun ve içeriği kapatmamasını, mobil kontrolleri engellememesini sağlayın."
+      },
+      "speed": {
+        "label": "Performansı iyileştir",
+        "prompt": "Projede ölçülebilir performans darboğazlarını belirleyin. Gereksiz yeniden oluşturmayı, görsel teslimini, varlık yüklemesini ve verimsiz istekleri optimize edin. İşlevselliği koruyun ve iyileştirmeleri önce-sonra ölçümleriyle kanıtlayın."
+      },
+      "accessibility": {
+        "label": "Erişilebilirliği iyileştir",
+        "prompt": "Arayüzün erişilebilirliğini iyileştirin: klavye gezinmesi, görünür odak durumları, form etiketleri, renk kontrastı ve ekran okuyucu bildirimleri. Mevcut tasarımı ve işlevselliği koruyun."
+      }
+    },
+    "aboutEyebrow": "AppForge hakkında",
+    "aboutHeading1": "Sizin hayal gücünüz.",
+    "aboutHeading2": "Bizim mühendisliğimiz.",
+    "aboutP1": "AppForge, fikirleri web sitelerine, uygulamalara ve çalışan yazılımlara dönüştüren yapay zekâ destekli bir geliştirme platformudur.",
+    "aboutP2": "Ne oluşturmak istediğinizi kendi sözcüklerinizle anlatın. AppForge ürününüzü oluşturmanıza, önizlemenize, geliştirmenize ve yayına hazırlamanıza yardımcı olur.",
+    "aboutP3": "İster ilk işinizi kuruyor, ister mevcut bir şirketi geliştiriyor, ister sıradaki yazılım ürününüzü yaratıyor olun; AppForge geliştirme sürecini size yakınlaştırır.",
+    "aboutClose1": "Fikri siz getirin.",
+    "aboutClose2": "AppForge kurmanıza yardım eder.",
+    "aboutCardDescribeTitle": "Anlatın",
+    "aboutCardDescribeBody": "Ne oluşturmak istediğinizi AppForge'a söyleyin.",
+    "aboutCardBuildTitle": "Oluşturun",
+    "aboutCardBuildBody": "Talimatlarınızı çalışan yazılıma dönüştürün.",
+    "aboutCardImproveTitle": "Geliştirin",
+    "aboutCardImproveBody": "Ürününüzü basit konuşmalarla geliştirin.",
+    "aboutCta": "Oluşturmaya başla",
+    "faqHeading": "Sorularınız mı var? Net yanıtlar.",
+    "faqSubheading": "AppForge ile sıradaki ürününüzü oluşturmak, geliştirmek ve yayına almak için bilmeniz gereken her şey.",
+    "faqContact": "AppForge ile iletişime geçin",
+    "faqQ1": "AppForge ile neler oluşturabilirim?",
+    "faqA1": "Web siteleri, web uygulamaları, dahili araçlar ve iş yazılımları. Ürünü günlük dille anlatın; AppForge planlar, oluşturur ve çalışan bir önizleme gösterir.",
+    "faqQ2": "Build kredileri nasıl çalışır?",
+    "faqA2": "Her planda aylık kredi hakkı vardır ve build başlarken kredi ayırır. Aylık yenilemeden önce tükenirse, ayrı bir ek paket satın alana veya yeni kredi oluşana kadar çalışma duraklar. Ek paketler asla otomatik değildir.",
+    "faqQ3": "Kaynak kodumu dışa aktarabilir miyim?",
+    "faqA3": "Evet. Proje, sizde kalan kaynak kodu olarak dışa aktarılabilir; oluşturduğunuz yazılım AppForge içinde kilitli kalmaz.",
+    "faqQ4": "Desteğe nasıl ulaşabilirim?",
+    "faqA4": "hello@trillionaitech.com adresine yazın; TrillionAI Tech ekibi yanıtlar. Çalışma alanınızı hızlı bulabilmemiz için proje adını belirtin.",
+    "templatesTitle": "Bir şablonla başla",
+    "templatesHint": "Kutunuza başlangıç brief'i ekler — siz gönderene kadar hiçbir şey oluşturulmaz.",
+    "templatesUse": "Şablonu kullan",
+    "templatesPrev": "Önceki şablonlar",
+    "templatesNext": "Sonraki şablonlar",
+    "template1Name": "Kurumsal web sitesi",
+    "template1Brief": "Hero bölümü, hizmetler, müşteri yorumları, iletişim formu ve alt bilgi içeren modern bir kurumsal web sitesi oluştur. Hızlı ve mobil uyumlu olsun.",
+    "template2Name": "Online mağaza",
+    "template2Brief": "Ürün kataloğu, ürün sayfaları, sepet ve ödeme ile stok ve siparişler için yönetim görünümü içeren bir online mağaza oluştur.",
+    "template3Name": "Randevu uygulaması",
+    "template3Brief": "Hizmet listesi, uygun saat takvimi, müşteri bilgileri ve onay e-postaları içeren bir randevu uygulaması oluştur.",
+    "template4Name": "Müşteri paneli",
+    "template4Brief": "Güvenli giriş, temel metrikler, aranabilir veri tablosu ve hesap ayarları içeren bir müşteri paneli oluştur.",
+    "template5Name": "Portfolyo",
+    "template5Brief": "Proje galerisi, vaka sayfaları, hakkımda bölümü ve iletişim formu içeren bir portfolyo sitesi oluştur."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "displayName": "Görünen ad",
+    "email": "E-posta",
+    "tabs": {
+      "account": "Hesap",
+      "security": "Güvenlik",
+      "notifications": "Bildirimler",
+      "billing": "Faturalama",
+      "language": "Dil"
+    }
+  },
+  "help": {
+    "title": "Yardım merkezi",
+    "subtitle": "Kılavuzlar, faturalama, dağıtım ve ajanlar",
+    "search": "Yardım makalelerinde ara…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Başlarken",
+        "body": "Hesap oluşturun, ilk üretiminizi çalıştırın ve dağıtın."
+      },
+      "billing": {
+        "title": "Faturalama ve krediler",
+        "body": "Planlar, denemeler, kredi paketleri ve duraklatılan üretimler."
+      },
+      "deploy": {
+        "title": "Dağıtım ve barındırma",
+        "body": "Barındırma, ortam değişkenleri ve sağlık kontrolleri."
+      },
+      "agents": {
+        "title": "Yapay zekâ ajanları",
+        "body": "Planner, Coder, Reviewer ve Senior Dev akışları."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa yok veya taşınmış.",
+    "home": "Ana sayfaya dön"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Komut ara…",
+    "notifications": "Bildirimler",
+    "profile": "Profil",
+    "signInPrompt": "Uygulamalarınızı görmek için giriş yapın.",
+    "signIn": "Giriş yap",
+    "currentPlan": "Mevcut plan",
+    "active": "Etkin",
+    "buildsThisMonth": "Bu ayki üretimler",
+    "credits": "Krediler",
+    "getCredits": "Kredi al",
+    "upgrade": "Yükselt",
+    "myApps": "Uygulamalarım",
+    "redeemCode": "Kod kullan",
+    "newApp": "Yeni uygulama",
+    "noApps": "Henüz hiç uygulama oluşturmadınız.",
+    "createFirst": "İlk uygulamanızı oluşturun",
+    "viewBuild": "Üretimi gör",
+    "improve": "İyileştir",
+    "newBuild": "Yeni üretim",
+    "stats": {
+      "totalBuilds": "Toplam üretim",
+      "successful": "Başarılı",
+      "successRate": "Başarı oranı",
+      "deploys": "Dağıtımlar"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Çok ajanlı düzenleyici",
+      "hero": "Planner, Coder ve Reviewer ajanları uygulamanızı daha hızlı teslim etmek için paralel çalışır."
+    },
+    "livePreview": {
+      "title": "Canlı önizleme",
+      "hero": "Ajanlar kod yazarken uygulamanızın gerçek zamanlı güncellenmesini görün — masaüstü ve mobil görünüm."
+    },
+    "deploy": {
+      "title": "Tek tıkla dağıtım",
+      "hero": "Sağlık kontrolleri ve geri alma desteğiyle kendi barındırmanızda yayınlayın."
+    },
+    "databaseWizard": {
+      "title": "Veritabanı sihirbazı",
+      "hero": "Postgres kurun, geçişleri çalıştırın ve kimlik doğrulamayı dakikalar içinde bağlayın."
+    },
+    "templates": {
+      "title": "Şablon pazarı",
+      "hero": "SaaS, panolar ve daha fazlası için üretime hazır başlangıçlarla başlayın."
+    },
+    "onboardingAssistant": {
+      "title": "Yapay zekâ katılım asistanı",
+      "hero": "Yığınınıza, hedeflerinize ve deneyiminize göre yönlendirilmiş kurulum."
+    }
+  },
+  "voice": {
+    "promptLabel": "Ne inşa etmek istiyorsun?",
+    "listening": "Dinleniyor…",
+    "start": "Sesli girişi başlat",
+    "unavailable": "Sesli giriş kullanılamıyor",
+    "unsupported": "Bu tarayıcı sesli girişi desteklemiyor.",
+    "error": "Ses tanıma başarısız oldu. İsteğinizi yazmaya devam edebilirsiniz.",
+    "micBlocked": "Mikrofon başlatılamadı. Tarayıcı izinlerini kontrol edin."
+  },
+  "claims": {
+    "planned": {
+      "label": "Henüz kullanılamıyor",
+      "explanation": "Gerekli kanıtlar eksik, bu yüzden AppForge henüz destek iddia etmiyor."
+    },
+    "experimental": {
+      "label": "Deneysel",
+      "explanation": "Kanıtlar var, ancak bu yetenek üretim vaadi için hazır değil."
+    },
+    "structural": {
+      "label": "Temel mevcut",
+      "explanation": "Gerekli yapı var, ancak uçtan uca derleme kanıtları eksik."
+    },
+    "buildable": {
+      "label": "Derleme desteği",
+      "explanation": "AppForge'un derleme kanıtları var, ancak çalışma zamanı kanıtları henüz tamamlanmadı."
+    },
+    "runnable": {
+      "label": "Çalıştırılabilir",
+      "explanation": "Oluşturulan sonuçta çalışma zamanı kanıtları var, ancak dağıtım kanıtları henüz tamamlanmadı."
+    },
+    "deployable": {
+      "label": "Dağıtılabilir",
+      "explanation": "Dağıtım kanıtları var, ancak tam doğrulama henüz tamamlanmadı."
+    },
+    "verified": {
+      "label": "Doğrulandı",
+      "explanation": "Yetenek güncel doğrulama kanıtlarına sahip, ancak üretim için sertifikalı değil."
+    },
+    "productionCertified": {
+      "label": "Üretim için sertifikalı",
+      "explanation": "Adaptör, kaynak, çalışma zamanı ve platform için güncel kanıtlar üretim için sertifikalı."
+    },
+    "regression": {
+      "explanation": "Bir gerileme önceki iddiayı geçersiz kıldı. AppForge, yeni kanıtlar gelene kadar bu yeteneği düşürdü."
+    },
+    "quarantined": {
+      "explanation": "Bu yeteneğin kanıtları karantinada, bu yüzden yeni bir doğrulama karantinayı kaldırana kadar AppForge destek iddia etmiyor."
+    },
+    "versionMismatch": {
+      "explanation": "Kanıtlar duyurulan sürümle eşleşmiyor, bu yüzden AppForge önceki iddiayı devralmıyor."
+    },
+    "stale": {
+      "explanation": "Kanıtlar eskimiş veya güncelliği bilinmiyor. AppForge iddiayı yeni doğrulamaya kadar düşürdü."
+    }
+  },
+  "showcase": {
+    "sectionAria": "AppForge ürün vitrini",
+    "badge": "TEK BİR FİKİR. SONSUZ OLASILIK.",
+    "title": "Hayalden üretime.",
+    "lead": "Günlük dille uygulamalar, web siteleri, yazılımlar, akıllı araçlar ve yapay zekâ deneyimleri oluşturun.",
+    "sublead": "Fikrinizi anlatın. Şekillenişini izleyin. İstediğiniz gibi olana kadar geliştirin.",
+    "ctaPrimary": "Oluşturmaya başla",
+    "ctaSecondary": "Neler oluşturabileceğinizi keşfedin",
+    "imageAlt": "Gece safiri mavisi üzerinde altın tel kafesler ve yazılım arayüzleriyle AppForge'ın havada duran dizüstü, tablet ve akıllı telefonu",
+    "cardTagline": "İş tanımınızdan yola çıkarak uygulamaları planlayın, oluşturun ve geliştirin.",
+    "cardAction": "Oluşturucuyu aç"
+  },
+  "capabilities": {
+    "sectionAria": "Ürün yetenekleri",
+    "badge": "OLUŞTURABİLECEĞİNİZ ÜRÜNLER",
+    "heading": "Fikirleri çalışan dijital ürünlere dönüştürün.",
+    "subheading": "Mimarisini incelemek veya düzenlenebilir bir başlangıç brief'ini doğrudan oluşturucunuza yüklemek için aşağıdaki kartlardan birini seçin.",
+    "appsTitle": "İnsanların seveceği bir sonraki uygulamayı oluşturun.",
+    "appsDesc": "Fikrinizi, onu kullanacak kişiler etrafında tasarlanmış sezgisel bir uygulamaya dönüştürün.",
+    "appsAction": "Uygulama oluştur",
+    "gamesTitle": "Keşfetmeye değer dünyalar yaratın.",
+    "gamesDesc": "Oyun fikirlerinizi TrillionEngine'in gelecekteki entegrasyonuyla hayata geçirin.",
+    "gamesBadge": "Geliştirme aşamasında (TrillionEngine)",
+    "gamesDisabledNote": "TrillionEngine entegrasyonu yakında",
+    "toolsTitle": "Günlük işleri kolaylaştırın.",
+    "toolsDesc": "İşi basitleştiren, zaman kazandıran ve tekrarlayan süreçleri otomatikleştiren pratik dijital araçlar oluşturun.",
+    "toolsAction": "Araç oluştur",
+    "softwareTitle": "İhtiyaçlarınıza göre kurulmuş yazılım.",
+    "softwareDesc": "İşiniz, süreçleriniz ve hedefleriniz etrafında tasarlanmış özel yazılım oluşturun.",
+    "softwareAction": "Yazılım oluştur",
+    "websitesTitle": "İlk izleniminizi unutulmaz kılın.",
+    "websitesDesc": "Markanızı gösteren ve sizi müşterilerle buluşturan güzel, uyumlu web siteleri oluşturun.",
+    "websitesAction": "Web sitesi oluştur",
+    "agentsTitle": "Zekâyı işe koşun.",
+    "agentsDesc": "İletişim kuran, bilgiyi düzenleyen ve desteklenen görevleri otomatikleştiren yapay zekâ asistanları ve ajanları oluşturun.",
+    "agentsAction": "Yapay zekâ ajanı oluştur",
+    "compareAction": "Karşılaştır",
+    "compareAria": "İki başlangıç brief'i karşılaştırılıyor",
+    "compareHint": "Her brief'in neleri kapsadığını görün, ardından istediğinizi oluşturma alanınıza ekleyin.",
+    "compareIncludes": "Bu brief neleri içerir",
+    "compareUse": "Bu brief'i kullan",
+    "compareClear": "Karşılaştırmayı temizle"
+  }
+}

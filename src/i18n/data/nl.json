@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Instellingen",
+    "language": "Taal",
+    "menu": "Menu",
+    "closeMenu": "Menu sluiten",
+    "dark": "Donker",
+    "light": "Licht",
+    "login": "Inloggen",
+    "signUp": "Registreren",
+    "logout": "Uitloggen",
+    "dashboard": "Dashboard",
+    "editor": "Editor",
+    "admin": "Beheer",
+    "upgrade": "Upgraden",
+    "trial": "Proefperiode ({tier})",
+    "layout": "Indeling",
+    "layoutAuto": "Auto",
+    "layoutPhone": "Telefoon",
+    "layoutDesktop": "Desktop",
+    "pricing": "Prijzen",
+    "languageSearch": "Talen zoeken",
+    "languageEmpty": "Geen talen gevonden",
+    "languageEnglishOnly": "Engelse tekst",
+    "languageDetected": "Gedetecteerd via je browser",
+    "languageKeep": "{language} behouden",
+    "languageSeeAll": "Alle talen bekijken",
+    "languageCoverage": "{full} van {total} talen volledig vertaald",
+    "languageScriptOnlyCount": "{count} alleen schrift",
+    "languageFilterFull": "Alleen vertaald",
+    "languageFilterAll": "Alle talen"
+  },
+  "login": {
+    "confirming": "Je account wordt bevestigd en toegang tot AppForge wordt voorbereid…",
+    "forgot": "Wachtwoord vergeten?",
+    "oauthUnavailable": "Deze inlogprovider is nu niet beschikbaar. Gebruik je e-mailadres.",
+    "invalidCredentials": "Deze combinatie van e-mailadres en wachtwoord is niet bekend.",
+    "emailNotConfirmed": "Bevestig eerst je e-mailadres. Zoek de verificatielink van AppForge in je inbox en log daarna opnieuw in.",
+    "rateLimited": "Te veel inlogpogingen. Wacht even en probeer het opnieuw.",
+    "title": "Welkom terug",
+    "subtitle": "Log in om apps te genereren en je werkruimte te beheren.",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "submit": "Inloggen",
+    "pending": "Bezig met inloggen...",
+    "failed": "Inloggen mislukt.",
+    "newTo": "Nieuw bij AppForge?",
+    "createAccount": "Een account aanmaken",
+    "ssoFailed": "Inloggen met bedrijfs-SSO is mislukt. Probeer het opnieuw of gebruik je wachtwoord.",
+    "signInWithSso": "Inloggen met SSO",
+    "ssoUses": "{org} gebruikt bedrijfs-SSO ({provider})."
+  },
+  "signup": {
+    "strength": "Wachtwoordsterkte",
+    "verifyNote": "Voor je veiligheid sturen we je vóór de eerste keer inloggen een verificatielink per e-mail. Is die er na een paar minuten nog niet, kijk dan in je spamfolder.",
+    "title": "Maak je account aan",
+    "subtitle": "Begin met het bouwen van full-stack apps met AI.",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "confirm": "Bevestig wachtwoord",
+    "minChars": "Minimaal 8 tekens.",
+    "submit": "Registreren",
+    "pending": "Account wordt aangemaakt...",
+    "failed": "Registreren mislukt.",
+    "mismatch": "Wachtwoorden komen niet overeen.",
+    "hasAccount": "Heb je al een account?",
+    "logIn": "Inloggen",
+    "checkTitle": "Controleer je e-mail",
+    "checkBody": "We hebben een bevestigingslink gestuurd naar {email}. Bevestig je adres en log daarna in om een sessie te starten.",
+    "goToLogin": "Naar inloggen"
+  },
+  "pricing": {
+    "trialBadge": "Gratis verkennen — betaalde AI-rekenkracht vereist een goedgekeurde limiet",
+    "title": "Kies je plan",
+    "subtitle": "Duidelijke maandelijkse prijzen in USD met een beperkte hoeveelheid inbegrepen credits. Complexer werk kan aparte, door de klant goedgekeurde bijbetalingen vereisen. Nieuwe prijzen staan klaar voor release.",
+    "mostPopular": "MEEST GEKOZEN",
+    "currentPlan": "Huidig plan",
+    "startTrial": "Start gratis proefperiode",
+    "contactSales": "Neem contact op met sales",
+    "loading": "Laden...",
+    "perMonth": "/maand",
+    "freeName": "Gratis",
+    "freeDesc": "Verken het platform en stel een productbrief op",
+    "freeF1": "Productbrief en inschatting van de scope",
+    "freeF2": "Geen belofte van betaalde AI-verwerking",
+    "freeF3": "Voorbeelden en uitleg over het platform",
+    "freeF4": "Communitybronnen",
+    "starterName": "Starter",
+    "starterDesc": "Voor eerste bouwers die een echt productidee verkennen",
+    "starterF1": "Buildaanvragen met afgebakende scope, binnen gemeten gebruikslimieten",
+    "starterF2": "Illustratief intern kostplafond voor derden: USD $12/maand",
+    "starterF3": "Goedgekeurde templates en export van de broncode",
+    "starterF4": "GitHub-export waar ondersteund",
+    "starterF5": "Hulp bij deployment afhankelijk van scope en leverancierskosten",
+    "starterF6": "Credits zijn beperkt; verder bouwen kan een aparte bijbetaling vereisen",
+    "builderName": "Builder",
+    "builderDesc": "Voor ondernemers die een product of bedrijfstool bouwen",
+    "builderF1": "Maandelijkse buildactiviteit met afgebakende scope, nooit onbeperkt",
+    "builderF2": "Illustratief intern kostplafond voor derden: USD $35/maand",
+    "builderF3": "Prioriteit in de planning afhankelijk van capaciteit",
+    "builderF4": "Geavanceerde integraties geprijsd op complexiteit",
+    "builderF5": "Export van de broncode en deploymentopties",
+    "builderF6": "Extra credits moeten apart worden gekocht als ze vóór de verlenging op zijn",
+    "studioName": "Studio",
+    "studioDesc": "Voor teams die meerdere producten bouwen en verbeteren",
+    "studioF1": "Buildaanvragen binnen een vast, gemeten budget",
+    "studioF2": "Illustratief intern kostplafond voor derden: USD $95/maand",
+    "studioF3": "Teamsamenwerking waar ondersteund",
+    "studioF4": "Beveiliging en SSO per contract beoordeeld",
+    "studioF5": "Geplande prioriteitssupport volgens afspraak",
+    "studioF6": "Complexe builds en bijbetalingen midden in de cyclus vereisen goedkeuring en betaling",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Technische en beveiligingsbehoeften op maat voor gevestigde organisaties",
+    "enterpriseF1": "Geen onbeperkte builds of rekenkracht; contractuele limieten vereist",
+    "enterpriseF2": "Vanaf USD $2.499/maand; individuele offerte vereist",
+    "enterpriseF3": "Individuele serviceovereenkomst en SLA",
+    "enterpriseF4": "Toegewijde infrastructuur apart geprijsd",
+    "enterpriseF5": "Supportniveaus contractueel vastgelegd",
+    "enterpriseF6": "Kosten van externe leveranciers gebudgetteerd en vermeld",
+    "buyTitle": "Extra creditbijbetalingen (aparte betaling)",
+    "buySubtitle": "Zijn je credits op vóór je volgende maandelijkse betaling, koop dan apart bij om verder te bouwen. Anders ligt het werk stil tot er weer credits zijn. Bijbetalingen zijn nooit automatisch. Pakketgroottes zijn voorstellen en onder voorbehoud van definitieve goedkeuring.",
+    "packCredits": "{n} credits",
+    "buy": "Kopen",
+    "howTitle": "Hoe credits werken",
+    "howIntro": "Je plan heeft een beperkte maandelijkse creditvergoeding. Builds en wijzigingen gebruiken credits. Zijn ze op vóór de volgende maandelijkse aanvulling, dan pauzeert AppForge werk dat credits kost tot je apart bijkoopt, naar een passend plan upgradet of er nieuwe credits beschikbaar komen.",
+    "planner": "Planner-credits",
+    "coder": "Coder-credits",
+    "reviewer": "Reviewer-credits",
+    "howFooter": "Maandabonnementen bevatten geen onbeperkte builds. Complexe producten kunnen meer credits vragen dan een eenvoudige build. Je ziet de prijzen van creditpakketten vóór aankoop; geen automatische bijbetalingen.",
+    "creditsNote": "Builds reserveren bij de start {buildCost} interne credits; Senior Dev-sessies reserveren {seniorCost}. Extra gebruik kan een aanvullende, apart betaalde bijbetaling vereisen, ook tussen maandelijkse betalingen.",
+    "checkoutNoUrl": "De checkout gaf geen betaal-URL terug.",
+    "checkoutFailed": "Checkout mislukt",
+    "creditCheckoutFailed": "Checkout van credits mislukt"
+  },
+  "credits": {
+    "title": "Credits op — werk gepauzeerd",
+    "body": "Je hebt {credits} credits; deze actie vraagt {cost} om {action}. Om verder te gaan vóór de volgende maandelijkse aanvulling moet je apart extra credits kopen of een passend hoger plan kiezen. Anders blijft het werk gepauzeerd. Geen automatische bijbetalingen.",
+    "subscribe": "Bekijk plannen en creditopties",
+    "buyExtra": "Koop credits apart (USD)",
+    "actionStartBuild": "een build te starten"
+  },
+  "footer": {
+    "about": "Over ons",
+    "tagline": "AI-appbouwer van AppForge — plannen, coderen, reviewen, uitrollen.",
+    "product": "Product",
+    "company": "Bedrijf",
+    "help": "Helpcentrum",
+    "pricing": "Prijzen",
+    "rights": "Alle rechten voorbehouden.",
+    "motionLabel": "Beweging beperken",
+    "motionHint": "Schakelt de logo-kanteling, de glans en andere animaties uit.",
+    "brandProduct": "Een product van TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Nieuw-Zeeland.",
+    "copyright": "© {year} TrillionAI Tech. Alle rechten voorbehouden."
+  },
+  "about": {
+    "title": "Over AppForge",
+    "body": "AppForge is de AI-appbouwer van TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Zwak",
+    "strengthFair": "Redelijk",
+    "strengthGood": "Goed",
+    "strengthStrong": "Sterk",
+    "checkLength": "8+ tekens",
+    "checkMixed": "Hoofd- en kleine letters",
+    "checkNumber": "Een cijfer",
+    "checkSymbol": "Een symbool"
+  },
+  "common": {
+    "orContinueWithEmail": "of ga verder met e-mail",
+    "continueWithGoogle": "Doorgaan met Google",
+    "continueWithGitHub": "Doorgaan met GitHub",
+    "emailInvalid": "Voer een geldig e-mailadres in.",
+    "showPassword": "Wachtwoord tonen",
+    "hidePassword": "Wachtwoord verbergen",
+    "noResults": "Geen resultaten.",
+    "loading": "Laden...",
+    "save": "Opslaan",
+    "cancel": "Annuleren"
+  },
+  "landing": {
+    "metaTitle": "Bouw full-stack apps met AI",
+    "metaDesc": "AppForge maakt van ideeën productiecode met multi-agent-pipelines.",
+    "heroTitle": "Bouw het product dat je in gedachten hebt. Beschrijf het gewoon.",
+    "heroSubtitle": "Maak je ideeën werkelijkheid in gewone taal. Geen programmeerervaring nodig.",
+    "ctaPrimary": "Bouwen met AppForge",
+    "ctaSecondary": "Bekijk prijzen voordat je begint",
+    "allFeatures": "Alle functies verkennen",
+    "viewPlans": "Plannen vergelijken",
+    "heroEyebrow": "Jouw idee. Je volgende product.",
+    "heroPlaceholder": "Beschrijf wat je wilt bouwen…",
+    "heroHelper": "Je idee wordt in deze sessie bewaard. Maak een account aan wanneer je klaar bent om te bouwen.",
+    "heroChip1": "Typ of spreek je idee in",
+    "heroChip2": "Je broncode blijft van jou",
+    "daylightLabel": "Licht",
+    "daylightSunrise": "Zonsopgang",
+    "daylightDay": "Dag",
+    "daylightNight": "Nacht",
+    "daylightHint": "Sleep om de verlichting van de hero te wijzigen.",
+    "daylightPresetsLabel": "Naar een moment van de dag",
+    "daylightAutoHint": "Volgt je lokale tijd — schuif de regelaar om te wijzigen.",
+    "viewPlan": "Bekijk abonnement",
+    "viewTopUps": "Bekijk creditopwaarderingen",
+    "flowLabel": "Van idee tot lancering",
+    "flowStep1Title": "Beschrijf het",
+    "flowStep1Body": "Typ of spreek in wat je wilt, in gewone taal.",
+    "flowStep2Title": "AppForge bouwt",
+    "flowStep2Body": "AppForge plant, bouwt en controleert je project.",
+    "flowStep3Title": "Bekijk en verfijn",
+    "flowStep3Body": "Bekijk je gegenereerde project in de bouwwerkruimte en vraag om wijzigingen.",
+    "flowStep4Title": "Publiceer wanneer je klaar bent",
+    "flowStep4Body": "Implementeer of exporteer wanneer je project klaar is. Releases in appstores vragen extra controles.",
+    "powerTitle": "Kracht van binnen. Eenvoud van buiten.",
+    "powerSubtitle": "Begin met een idee. Ontdek de tools terwijl je product groeit.",
+    "pricingHeading": "Duidelijke prijzen voordat je je vastlegt",
+    "pricingSubheading": "Bekijk de maandprijs, het inbegrepen bouwquotum, rekenkredieten en alle abonnementsvoordelen voordat je begint.",
+    "suggestion1": "Bouw een boekingsapp voor mijn bedrijf",
+    "suggestion2": "Maak een klantenportaal met abonnementen",
+    "suggestion3": "Maak een mobiele app en een webdashboard",
+    "costBadge": "GEEN VERBORGEN BOUWKOSTEN",
+    "costTitle": "Weet wat je bouw kan kosten",
+    "costBody": "Je abonnement bevat een maandelijks bouwquotum en rekenkredieten. Een standaardbouw reserveert bij de start momenteel {buildCost} kredieten. Eenvoudige producten passen in de normale bouwstroom, maar niet elk product vraagt evenveel werk.",
+    "costBody2": "Complexere producten kunnen extra bouwiteraties, meer AI-werk, specialistische of Senior Dev-sessies, grotere integraties of meer rekenkracht vragen dan een standaardbouw. Als je kredieten op zijn vóór je volgende maandelijkse betaling, moet je apart extra kredieten kopen om meteen door te gaan. Anders pauzeert je bouw tot er nieuwe kredieten zijn of je een in aanmerking komend hoger abonnement kiest. Abonnementen beloven geen onbeperkt afgeronde producten.",
+    "promiseTitle": "Onze prijsbelofte",
+    "promise1": "Standaardprijzen en inbegrepen kredieten worden getoond voordat je je abonneert.",
+    "promise2": "Inbegrepen kredieten zijn beperkt. Je moet mogelijk extra kredieten kopen tussen je maandelijkse betalingen.",
+    "promise3": "Om meteen door te gaan na het opraken moet je apart genoeg kredieten betalen. Anders pauzeert het werk tot er weer kredieten zijn.",
+    "promise4": "Opwaarderingen zijn alleen door de klant goedgekeurde aankopen: geen verborgen kosten en geen automatische opwaarderingsbetalingen.",
+    "heroTitleLine1": "Jij beschrijft het.",
+    "heroTitleLine2": "Onze AI bouwt het.",
+    "capabilitiesLabel": "Wat je met AppForge kunt bouwen",
+    "capabilityApps": "Apps",
+    "capabilityGames": "Games",
+    "capabilityTools": "Tools",
+    "capabilitySoftware": "Software",
+    "capabilityWebsites": "Websites",
+    "capabilityAgents": "AI-agenten",
+    "capabilityGamesNote": "In ontwikkeling",
+    "capabilityGamesHint": "Spelontwikkeling met TrillionEngine is nog in ontwikkeling. Een browsergame kun je nu al bouwen.",
+    "starterApps": "Bouw een app voor mijn bedrijf waarin klanten zich aanmelden, mijn diensten bekijken en een afspraak maken.",
+    "starterGames": "Bouw een browsergame met toetsenbord- en touchbediening, een scoreteller en een herstartknop.",
+    "starterTools": "Bouw een interne tool waarin mijn team opdrachten vastlegt, de status volgt en een CSV-rapport exporteert.",
+    "starterSoftware": "Bouw een klein bedrijfssysteem met klanten, facturen en een dashboard met de maandomzet.",
+    "starterWebsites": "Bouw een professionele website voor mijn bedrijf met homepage, diensten, prijzen, reviews en een contactformulier.",
+    "starterAgents": "Bouw een AI-assistent die vragen over mijn bedrijf beantwoordt op basis van mijn eigen documenten en overdraagt aan een persoon bij twijfel.",
+    "quickTitle": "Snelle verbeteringen",
+    "quickHint": "Voeg een verbetering toe aan je brief. Er wordt niets gebouwd tot je op Bouwen drukt.",
+    "quickItems": {
+      "design": {
+        "label": "Algeheel ontwerp verbeteren",
+        "prompt": "Beoordeel de huidige interface en verbeter de visuele hiërarchie, typografie, witruimte, uitlijning, kleurconsistentie en professionele presentatie. Behoud de merkidentiteit, klantgegevens en bestaande functionaliteit."
+      },
+      "mobile": {
+        "label": "Mobiele layout verbeteren",
+        "prompt": "Beoordeel de applicatie op mobiele schermformaten. Los overlopende inhoud, overlappende componenten, navigatieproblemen, typografie, witruimte en aanraakbediening op. Behoud functionaliteit en desktoplayouts en test de wijzigingen op de ondersteunde formaten."
+      },
+      "hero": {
+        "label": "Hero-inhoud animeren",
+        "prompt": "Pas verfijnde, opeenvolgende intree-animaties toe op de kop, beschrijving en primaire knoppen van de startpagina. Behoud snelle laadtijd, leesbaarheid en toegankelijkheid. Respecteer de instelling voor minder beweging en voorkom layoutverschuiving."
+      },
+      "navigation": {
+        "label": "Vastgezette navigatie toevoegen",
+        "prompt": "Implementeer een compacte, responsieve navigatiekop die bereikbaar blijft tijdens scrollen. Behoud bestaande navigatiedoelen en zorg dat deze geen inhoud bedekt en mobiele bediening niet hindert."
+      },
+      "speed": {
+        "label": "Prestaties verbeteren",
+        "prompt": "Identificeer meetbare prestatieknelpunten in het project. Optimaliseer onnodige rendering, beeldlevering, het laden van assets en inefficiënte verzoeken. Behoud functionaliteit en onderbouw verbeteringen met metingen voor en na."
+      },
+      "accessibility": {
+        "label": "Toegankelijkheid verbeteren",
+        "prompt": "Verbeter de toegankelijkheid van de interface: toetsenbordnavigatie, zichtbare focusstatussen, formulierlabels, kleurcontrast en schermlezer-aankondigingen. Behoud het huidige ontwerp en de functionaliteit."
+      }
+    },
+    "aboutEyebrow": "Over AppForge",
+    "aboutHeading1": "Jouw verbeelding.",
+    "aboutHeading2": "Onze techniek.",
+    "aboutP1": "AppForge is een AI-gedreven ontwikkelplatform dat ideeën omzet in websites, applicaties en werkende software.",
+    "aboutP2": "Beschrijf in je eigen woorden wat je wilt maken. AppForge helpt je bouwen, bekijken, verfijnen en het product klaarmaken voor lancering.",
+    "aboutP3": "Of je nu je eerste bedrijf start, een bestaand bedrijf ontwikkelt of je volgende softwareproduct maakt, AppForge maakt ontwikkeling bereikbaar.",
+    "aboutClose1": "Jij brengt het idee.",
+    "aboutClose2": "AppForge helpt het bouwen.",
+    "aboutCardDescribeTitle": "Beschrijf",
+    "aboutCardDescribeBody": "Vertel AppForge wat je wilt maken.",
+    "aboutCardBuildTitle": "Bouw",
+    "aboutCardBuildBody": "Maak van je instructies werkende software.",
+    "aboutCardImproveTitle": "Verbeter",
+    "aboutCardImproveBody": "Verfijn je product met eenvoudige gesprekken.",
+    "aboutCta": "Begin met bouwen",
+    "faqHeading": "Vragen? Duidelijke antwoorden.",
+    "faqSubheading": "Alles wat je moet weten om je volgende product met AppForge te maken, te verbeteren en te lanceren.",
+    "faqContact": "Contact opnemen met AppForge",
+    "faqQ1": "Wat kan ik met AppForge bouwen?",
+    "faqA1": "Websites, webapplicaties, interne tools en bedrijfssoftware. Beschrijf het product in gewone taal; AppForge plant het, bouwt het en toont een werkende preview.",
+    "faqQ2": "Hoe werken bouwtegoeden?",
+    "faqA2": "Elk abonnement bevat een maandelijks tegoed en een bouw reserveert tegoed bij de start. Raakt het op vóór de maandelijkse aanvulling, dan pauzeert het werk tot je een aparte top-up koopt of er nieuw tegoed is. Top-ups zijn nooit automatisch.",
+    "faqQ3": "Kan ik mijn broncode exporteren?",
+    "faqA3": "Ja. Een project kan worden geëxporteerd als broncode die je zelf houdt, zodat de software die je maakt niet vastzit in AppForge.",
+    "faqQ4": "Hoe bereik ik de ondersteuning?",
+    "faqA4": "Mail naar hello@trillionaitech.com en het TrillionAI Tech-team reageert. Vermeld de projectnaam zodat we je werkruimte snel vinden.",
+    "templatesTitle": "Begin met een sjabloon",
+    "templatesHint": "Voegt een startbrief toe aan je vak — er wordt pas gebouwd als je verzendt.",
+    "templatesUse": "Sjabloon gebruiken",
+    "templatesPrev": "Vorige sjablonen",
+    "templatesNext": "Volgende sjablonen",
+    "template1Name": "Bedrijfswebsite",
+    "template1Brief": "Maak een moderne bedrijfswebsite met hero, diensten, klantreviews, contactformulier en footer. Snel en mobielvriendelijk.",
+    "template2Name": "Webshop",
+    "template2Brief": "Maak een webshop met productcatalogus, productpagina's, winkelwagen en afrekenen, plus een beheerdersweergave voor voorraad en orders.",
+    "template3Name": "Boekingsapp",
+    "template3Brief": "Maak een boekingsapp met dienstenlijst, agenda met beschikbare tijden, klantgegevens en bevestigingsmails.",
+    "template4Name": "Klantdashboard",
+    "template4Brief": "Maak een klantdashboard met veilige login, kerncijfers, doorzoekbare gegevenstabel en accountinstellingen.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Maak een portfoliowebsite met projectgalerij, casepagina's, over-sectie en contactformulier."
+  },
+  "settings": {
+    "title": "Instellingen",
+    "displayName": "Weergavenaam",
+    "email": "E-mailadres",
+    "tabs": {
+      "account": "Account",
+      "security": "Beveiliging",
+      "notifications": "Meldingen",
+      "billing": "Facturering",
+      "language": "Taal"
+    }
+  },
+  "help": {
+    "title": "Helpcentrum",
+    "subtitle": "Gidsen, facturering, deploy en agents",
+    "search": "Zoek in helpartikelen…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Aan de slag",
+        "body": "Maak een account, voer je eerste build uit en rol uit."
+      },
+      "billing": {
+        "title": "Facturering en credits",
+        "body": "Plannen, proefperiodes, creditpakketten en gepauzeerde builds."
+      },
+      "deploy": {
+        "title": "Deploy en hosting",
+        "body": "Hosting, omgevingsvariabelen en healthchecks."
+      },
+      "agents": {
+        "title": "AI-agents",
+        "body": "Workflows van Planner, Coder, Reviewer en Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "body": "De pagina die je zoekt bestaat niet of is verplaatst.",
+    "home": "Terug naar home"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Zoek opdrachten…",
+    "notifications": "Meldingen",
+    "profile": "Profiel",
+    "signInPrompt": "Log in om je apps te zien.",
+    "signIn": "Inloggen",
+    "currentPlan": "Huidig plan",
+    "active": "Actief",
+    "buildsThisMonth": "Builds deze maand",
+    "credits": "Credits",
+    "getCredits": "Credits kopen",
+    "upgrade": "Upgraden",
+    "myApps": "Mijn apps",
+    "redeemCode": "Code inwisselen",
+    "newApp": "Nieuwe app",
+    "noApps": "Je hebt nog geen apps gemaakt.",
+    "createFirst": "Maak je eerste app",
+    "viewBuild": "Bekijk build",
+    "improve": "Verbeteren",
+    "newBuild": "Nieuwe build",
+    "stats": {
+      "totalBuilds": "Totaal builds",
+      "successful": "Geslaagd",
+      "successRate": "Slagingspercentage",
+      "deploys": "Deployments"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Multi-agent-orchestrator",
+      "hero": "Planner-, Coder- en Reviewer-agents werken parallel om je app sneller op te leveren."
+    },
+    "livePreview": {
+      "title": "Live preview",
+      "hero": "Zie je app in realtime bijwerken terwijl agents code schrijven — desktop- en mobiele weergave."
+    },
+    "deploy": {
+      "title": "Deploy met één klik",
+      "hero": "Publiceer op je eigen hosting met healthchecks en ondersteuning voor terugdraaien."
+    },
+    "databaseWizard": {
+      "title": "Databasewizard",
+      "hero": "Zet Postgres op, voer migraties uit en koppel auth in enkele minuten."
+    },
+    "templates": {
+      "title": "Templatemarktplaats",
+      "hero": "Start vanuit productieklare basisprojecten voor SaaS, dashboards en meer."
+    },
+    "onboardingAssistant": {
+      "title": "AI-onboardingassistent",
+      "hero": "Begeleide installatie op basis van je stack, doelen en ervaring."
+    }
+  },
+  "voice": {
+    "promptLabel": "Wat wil je bouwen?",
+    "listening": "Luistert…",
+    "start": "Spraakinvoer starten",
+    "unavailable": "Spraakinvoer niet beschikbaar",
+    "unsupported": "Deze browser ondersteunt geen spraakinvoer.",
+    "error": "Spraakherkenning is mislukt. Je kunt je verzoek nog steeds typen.",
+    "micBlocked": "De microfoon kon niet starten. Controleer de browsermachtigingen."
+  },
+  "claims": {
+    "planned": {
+      "label": "Nog niet beschikbaar",
+      "explanation": "De vereiste bewijzen ontbreken, dus AppForge claimt nog geen ondersteuning."
+    },
+    "experimental": {
+      "label": "Experimenteel",
+      "explanation": "Er is bewijs, maar deze mogelijkheid is nog niet klaar voor een productiebelofte."
+    },
+    "structural": {
+      "label": "Basis aanwezig",
+      "explanation": "De vereiste structuur bestaat, maar het end-to-end buildbewijs is onvolledig."
+    },
+    "buildable": {
+      "label": "Buildondersteuning",
+      "explanation": "AppForge heeft buildbewijs, maar het runtimebewijs is nog niet compleet."
+    },
+    "runnable": {
+      "label": "Uitvoerbaar",
+      "explanation": "Het gegenereerde resultaat heeft runtimebewijs, maar het deploymentbewijs is nog niet compleet."
+    },
+    "deployable": {
+      "label": "Uitrolbaar",
+      "explanation": "Er is deploymentbewijs, maar de volledige verificatie is nog niet afgerond."
+    },
+    "verified": {
+      "label": "Geverifieerd",
+      "explanation": "De mogelijkheid heeft actueel verificatiebewijs, maar is niet productiegecertificeerd."
+    },
+    "productionCertified": {
+      "label": "Productiegecertificeerd",
+      "explanation": "Actueel bewijs voor adapter, resources, runtime en platform is productiegecertificeerd."
+    },
+    "regression": {
+      "explanation": "Een regressie heeft de eerdere claim ongeldig gemaakt. AppForge heeft deze mogelijkheid verlaagd tot er vers bewijs is."
+    },
+    "quarantined": {
+      "explanation": "Het bewijs van deze mogelijkheid staat in quarantaine, dus AppForge claimt geen ondersteuning tot een nieuwe verificatie de quarantaine opheft."
+    },
+    "versionMismatch": {
+      "explanation": "Het bewijs komt niet overeen met de aangekondigde versie, dus AppForge neemt de eerdere claim niet over."
+    },
+    "stale": {
+      "explanation": "Het bewijs is verouderd of de actualiteit is onbekend. AppForge heeft de claim verlaagd tot een nieuwe verificatie."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Uitgelichte AppForge-productshowcase",
+    "badge": "ÉÉN IDEE. EINDELOZE MOGELIJKHEDEN.",
+    "title": "Van verbeelding naar creatie.",
+    "lead": "Bouw apps, websites, software, slimme tools en AI-ervaringen met alledaagse taal.",
+    "sublead": "Beschrijf je idee. Zie het vorm krijgen. Verfijn het tot het klopt.",
+    "ctaPrimary": "Begin met bouwen",
+    "ctaSecondary": "Ontdek wat je kunt maken",
+    "imageAlt": "Zwevende laptop, tablet en smartphone van AppForge met gouden draadframes en software-interfaces op middernacht-saffierblauw",
+    "cardTagline": "Plan, bouw en verfijn apps op basis van een bedrijfsomschrijving.",
+    "cardAction": "Open de builder"
+  },
+  "capabilities": {
+    "sectionAria": "Productmogelijkheden",
+    "badge": "PRODUCTEN DIE JE KUNT BOUWEN",
+    "heading": "Maak van ideeën werkende digitale producten.",
+    "subheading": "Kies een kaart hieronder om de architectuur te bekijken of laad direct een bewerkbare startbrief in je builder.",
+    "appsTitle": "Bouw de volgende app waar mensen van houden.",
+    "appsDesc": "Maak van je idee een intuïtieve app, ontworpen rond de mensen die hem gaan gebruiken.",
+    "appsAction": "Bouw een app",
+    "gamesTitle": "Creëer werelden die het verkennen waard zijn.",
+    "gamesDesc": "Breng je game-ideeën tot leven met de toekomstige integratie van TrillionEngine.",
+    "gamesBadge": "In ontwikkeling (TrillionEngine)",
+    "gamesDisabledNote": "TrillionEngine-integratie volgt",
+    "toolsTitle": "Maak dagelijkse taken eenvoudiger.",
+    "toolsDesc": "Maak praktische digitale tools die werk vereenvoudigen, tijd besparen en repetitieve processen automatiseren.",
+    "toolsAction": "Bouw een tool",
+    "softwareTitle": "Software gebouwd rond jouw behoeften.",
+    "softwareDesc": "Maak software op maat, ontworpen rond je bedrijf, je processen en je ambities.",
+    "softwareAction": "Bouw software",
+    "websitesTitle": "Maak je eerste indruk onvergetelijk.",
+    "websitesDesc": "Maak mooie, responsieve websites die je merk laten zien en je met klanten verbinden.",
+    "websitesAction": "Bouw een website",
+    "agentsTitle": "Zet intelligentie aan het werk.",
+    "agentsDesc": "Maak AI-assistenten en agenten die communiceren, informatie ordenen en ondersteunde taken automatiseren.",
+    "agentsAction": "Bouw een AI-agent",
+    "compareAction": "Vergelijken",
+    "compareAria": "Twee startbrieven vergelijken",
+    "compareHint": "Bekijk wat elke brief dekt en voeg de gewenste toe aan je bouwvak.",
+    "compareIncludes": "Wat deze brief bevat",
+    "compareUse": "Gebruik deze brief",
+    "compareClear": "Vergelijking wissen"
+  }
+}

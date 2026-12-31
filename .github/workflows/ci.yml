@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 15
     services:
       manager-test-postgres:
-        image: public.ecr.aws/docker/library/postgres:17-alpine
+        image: docker.io/library/postgres:17-alpine
         env:
           POSTGRES_PASSWORD: fixture-only-password
           POSTGRES_DB: appforge_manager_test

@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Postavke",
+    "language": "Jezik",
+    "menu": "Izbornik",
+    "closeMenu": "Zatvori izbornik",
+    "dark": "Tamno",
+    "light": "Svijetlo",
+    "login": "Prijava",
+    "signUp": "Registracija",
+    "logout": "Odjava",
+    "dashboard": "Nadzorna ploča",
+    "editor": "Uređivač",
+    "admin": "Administracija",
+    "upgrade": "Promijeni plan",
+    "trial": "Probno ({tier})",
+    "layout": "Raspored",
+    "layoutAuto": "Automatski",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Računalo",
+    "pricing": "Cijene",
+    "languageSearch": "Pretraži jezike",
+    "languageEmpty": "Nema pronađenih jezika",
+    "languageEnglishOnly": "Engleski tekst",
+    "languageDetected": "Prepoznato iz vašeg preglednika",
+    "languageKeep": "Zadrži {language}",
+    "languageSeeAll": "Svi jezici",
+    "languageCoverage": "{full} od {total} jezika potpuno je prevedeno",
+    "languageScriptOnlyCount": "{count} samo pismo",
+    "languageFilterFull": "Samo prevedeni",
+    "languageFilterAll": "Svi jezici"
+  },
+  "login": {
+    "confirming": "Potvrđujemo račun i pripremamo pristup AppForgeu…",
+    "forgot": "Zaboravili ste lozinku?",
+    "oauthUnavailable": "Ovaj način prijave trenutačno nije dostupan. Upotrijebite e-poštu.",
+    "invalidCredentials": "Ta kombinacija e-pošte i lozinke nije prepoznata.",
+    "emailNotConfirmed": "Najprije potvrdite adresu e-pošte. Potražite u pošti poveznicu za potvrdu AppForgea, zatim se ponovno prijavite.",
+    "rateLimited": "Previše pokušaja prijave. Pričekajte trenutak i pokušajte ponovno.",
+    "title": "Dobro došli natrag",
+    "subtitle": "Prijavite se za stvaranje aplikacija i upravljanje radnim prostorom.",
+    "email": "E-pošta",
+    "password": "Lozinka",
+    "submit": "Prijava",
+    "pending": "Prijava...",
+    "failed": "Prijava nije uspjela.",
+    "newTo": "Novi ste u AppForgeu?",
+    "createAccount": "Stvorite račun",
+    "ssoFailed": "Prijava putem korporativnog SSO-a nije uspjela. Pokušajte ponovno ili upotrijebite lozinku.",
+    "signInWithSso": "Prijava putem SSO-a",
+    "ssoUses": "{org} koristi korporativni SSO ({provider})."
+  },
+  "signup": {
+    "strength": "Jačina lozinke",
+    "verifyNote": "Radi vaše sigurnosti šaljemo poveznicu za potvrdu prije prve prijave. Ako ne stigne za nekoliko minuta, provjerite mapu neželjene pošte.",
+    "title": "Stvorite svoj račun",
+    "subtitle": "Počnite graditi full-stack aplikacije s AI-jem.",
+    "email": "E-pošta",
+    "password": "Lozinka",
+    "confirm": "Potvrdite lozinku",
+    "minChars": "Najmanje 8 znakova.",
+    "submit": "Registracija",
+    "pending": "Stvaranje računa...",
+    "failed": "Registracija nije uspjela.",
+    "mismatch": "Lozinke se ne podudaraju.",
+    "hasAccount": "Već imate račun?",
+    "logIn": "Prijava",
+    "checkTitle": "Provjerite e-poštu",
+    "checkBody": "Poslali smo poveznicu za potvrdu na {email}. Potvrdite adresu, zatim se prijavite da započnete sesiju.",
+    "goToLogin": "Idi na prijavu"
+  },
+  "pricing": {
+    "trialBadge": "Istražujte besplatno — plaćeno AI računanje zahtijeva odobren limit",
+    "title": "Odaberite plan",
+    "subtitle": "Jasna mjesečna cijena u USD s ograničenim kreditima. Složeniji rad može zahtijevati zasebna, od strane klijenta odobrena dopunjavanja. Nove su cijene pripremljene za objavu.",
+    "mostPopular": "NAJPOPULARNIJE",
+    "currentPlan": "Trenutačni plan",
+    "startTrial": "Započni besplatno probno razdoblje",
+    "contactSales": "Kontaktirajte prodaju",
+    "loading": "Učitavanje...",
+    "perMonth": "/mjesec",
+    "freeName": "Besplatno",
+    "freeDesc": "Istražite platformu i pripremite opis proizvoda",
+    "freeF1": "Opis proizvoda i procjena opsega",
+    "freeF2": "Bez obećanja plaćene AI obrade",
+    "freeF3": "Primjeri i smjernice za platformu",
+    "freeF4": "Sadržaji zajednice",
+    "starterName": "Starter",
+    "starterDesc": "Za one koji prvi put grade stvarni proizvod",
+    "starterF1": "Zahtjevi za izgradnju definiranog opsega, uz mjerljiva ograničenja korištenja",
+    "starterF2": "Ilustrativni interni gornji limit troškova trećih strana: 12 USD/mjesec",
+    "starterF3": "Odobreni predlošci i izvoz izvornog koda",
+    "starterF4": "Izvoz na GitHub gdje je podržan",
+    "starterF5": "Pomoć pri postavljanju prema opsegu i naknadama dobavljača",
+    "starterF6": "Krediti su ograničeni; daljnja izgradnja može zahtijevati zasebno dopunjavanje",
+    "builderName": "Builder",
+    "builderDesc": "Za poduzetnike koji grade proizvod ili alat za mali posao",
+    "builderF1": "Mjesečna aktivnost izgradnje definiranog opsega, nikad neograničena",
+    "builderF2": "Ilustrativni interni gornji limit troškova trećih strana: 35 USD/mjesec",
+    "builderF3": "Prioritetno zakazivanje prema kapacitetu",
+    "builderF4": "Napredne integracije po ponudi prema složenosti",
+    "builderF5": "Izvoz izvornog koda i mogućnosti postavljanja",
+    "builderF6": "Dodatni krediti kupuju se zasebno ako zatrebaju prije obnove",
+    "studioName": "Studio",
+    "studioDesc": "Za timove koji grade i unapređuju više proizvoda",
+    "studioF1": "Zahtjevi za izgradnju unutar strogog mjerljivog proračuna",
+    "studioF2": "Ilustrativni interni gornji limit troškova trećih strana: 95 USD/mjesec",
+    "studioF3": "Timska suradnja gdje je podržana",
+    "studioF4": "Sigurnost i SSO procjenjuju se ugovorom",
+    "studioF5": "Planirana prioritetna podrška prema dogovoru",
+    "studioF6": "Složene izgradnje i dopunjavanja usred ciklusa zahtijevaju odobrenje i plaćanje",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Prilagođene tehničke potrebe i potrebe sigurnosti za etablirane organizacije",
+    "enterpriseF1": "Bez neograničenih izgradnji ili računanja; potrebni su potpisani limiti",
+    "enterpriseF2": "Od 2.499 USD/mjesec; potrebna je pojedinačna ponuda",
+    "enterpriseF3": "Pojedinačni ugovor o usluzi i SLA",
+    "enterpriseF4": "Namjenska infrastruktura s odvojenom cijenom",
+    "enterpriseF5": "Razine podrške definirane ugovorom",
+    "enterpriseF6": "Troškovi vanjskih dobavljača planiraju se i objavljuju",
+    "buyTitle": "Dodatna dopunjavanja kredita (zasebno plaćanje)",
+    "buySubtitle": "Ako potrošite kredite prije sljedećeg mjesečnog plaćanja, kupite dodatne zasebno da nastavite graditi. Inače rad staje dok krediti ponovno ne budu dostupni. Dopunjavanja nikad nisu automatska. Iznosi paketa su predloženi i podliježu konačnom odobrenju.",
+    "packCredits": "{n} kredita",
+    "buy": "Kupi",
+    "howTitle": "Kako rade krediti",
+    "howIntro": "Vaš plan ima ograničen mjesečni fond kredita. Izgradnje i promjene troše kredite. Ako ih potrošite prije mjesečne obnove, AppForge pauzira rad koji troši kredite dok ne kupite zasebno dopunjavanje, ne prijeđete na odgovarajući plan ili ne stignu novi krediti.",
+    "planner": "Krediti planera",
+    "coder": "Krediti kodera",
+    "reviewer": "Krediti recenzenta",
+    "howFooter": "Mjesečne pretplate ne uključuju neograničene izgradnje. Složeni proizvodi mogu zahtijevati više kredita od jednostavne izgradnje. Cijene paketa kredita vidjet ćete prije kupnje; bez automatskih naplata.",
+    "creditsNote": "Izgradnje trenutačno rezerviraju {buildCost} internih kredita na početku; sesije Senior Dev rezerviraju {seniorCost}. Dodatno korištenje može zahtijevati zasebno plaćeno dopunjavanje čak i između mjesečnih plaćanja.",
+    "checkoutNoUrl": "Naplata nije vratila poveznicu za plaćanje.",
+    "checkoutFailed": "Naplata nije uspjela",
+    "creditCheckoutFailed": "Kupnja kredita nije uspjela"
+  },
+  "credits": {
+    "title": "Krediti su potrošeni — rad je pauziran",
+    "body": "Imate {credits} kredita; ova radnja treba {cost} za {action}. Da nastavite prije sljedeće mjesečne obnove, morate zasebno kupiti dodatne kredite ili odabrati odgovarajući viši plan. Inače rad ostaje pauziran. Bez automatskih naplata.",
+    "subscribe": "Pogledajte planove i mogućnosti kredita",
+    "buyExtra": "Kupite kredite zasebno (USD)",
+    "actionStartBuild": "započnete izgradnju"
+  },
+  "footer": {
+    "about": "O nama",
+    "tagline": "AI graditelj aplikacija tvrtke AppForge — planirajte, kodirajte, pregledajte, postavite.",
+    "product": "Proizvod",
+    "company": "Tvrtka",
+    "help": "Centar za pomoć",
+    "pricing": "Cijene",
+    "rights": "Sva prava pridržana.",
+    "motionLabel": "Smanji kretanje",
+    "motionHint": "Isključuje nagib logotipa, sjaj i ostale animacije.",
+    "brandProduct": "Proizvod tvrtke TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Novi Zeland.",
+    "copyright": "© {year} TrillionAI Tech. Sva prava pridržana."
+  },
+  "about": {
+    "title": "O AppForgeu",
+    "body": "AppForge je AI graditelj aplikacija tvrtke TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Slaba",
+    "strengthFair": "Osrednja",
+    "strengthGood": "Dobra",
+    "strengthStrong": "Jaka",
+    "checkLength": "8+ znakova",
+    "checkMixed": "Velika i mala slova",
+    "checkNumber": "Broj",
+    "checkSymbol": "Simbol"
+  },
+  "common": {
+    "orContinueWithEmail": "ili nastavite e-poštom",
+    "continueWithGoogle": "Nastavi s Googleom",
+    "continueWithGitHub": "Nastavi s GitHubom",
+    "emailInvalid": "Unesite valjanu adresu e-pošte.",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "noResults": "Nema rezultata.",
+    "loading": "Učitavanje...",
+    "save": "Spremi",
+    "cancel": "Odustani"
+  },
+  "landing": {
+    "metaTitle": "Gradite full-stack aplikacije s AI-jem",
+    "metaDesc": "AppForge pretvara ideje u produkcijski kod pomoću višeagentskih procesa.",
+    "heroTitle": "Izgradite proizvod koji imate na umu. Samo ga opišite.",
+    "heroSubtitle": "Pretvorite svoje ideje u stvarnost svakodnevnim jezikom. Nije potrebno iskustvo u programiranju.",
+    "ctaPrimary": "Gradite s AppForgeom",
+    "ctaSecondary": "Pogledajte cijene prije gradnje",
+    "allFeatures": "Istražite sve značajke",
+    "viewPlans": "Usporedite planove",
+    "heroEyebrow": "Vaša ideja. Vaš sljedeći proizvod.",
+    "heroPlaceholder": "Opišite što želite izraditi…",
+    "heroHelper": "Vaša se ideja sprema u ovoj sesiji. Stvorite račun kad budete spremni graditi.",
+    "heroChip1": "Upišite ili izgovorite svoju ideju",
+    "heroChip2": "Izvorni kod ostaje vaš",
+    "daylightLabel": "Osvjetljenje",
+    "daylightSunrise": "Izlazak sunca",
+    "daylightDay": "Dan",
+    "daylightNight": "Noć",
+    "daylightHint": "Povucite za promjenu osvjetljenja zaglavlja.",
+    "daylightPresetsLabel": "Idi na dio dana",
+    "daylightAutoHint": "Prati vaše lokalno vrijeme — pomaknite klizač za promjenu.",
+    "viewPlan": "Pogledajte plan",
+    "viewTopUps": "Pogledajte dopune kredita",
+    "flowLabel": "Od ideje do objave",
+    "flowStep1Title": "Opišite",
+    "flowStep1Body": "Upišite ili izgovorite što želite običnim riječima.",
+    "flowStep2Title": "AppForge gradi",
+    "flowStep2Body": "AppForge planira, gradi i provjerava vaš projekt.",
+    "flowStep3Title": "Pregled i dorada",
+    "flowStep3Body": "Pogledajte generirani projekt u radnom prostoru i zatražite promjene.",
+    "flowStep4Title": "Objavite kad ste spremni",
+    "flowStep4Body": "Postavite ili izvezite kad je projekt spreman. Objave u trgovinama aplikacija zahtijevaju dodatne provjere.",
+    "powerTitle": "Snaga ispod. Jednostavnost iznad.",
+    "powerSubtitle": "Započnite s idejom. Istražujte alate kako proizvod raste.",
+    "pricingHeading": "Jasne cijene prije obveze",
+    "pricingSubheading": "Pogledajte mjesečnu cijenu, uključeni opseg izgradnje, kredite za računanje i sve pogodnosti plana prije početka.",
+    "suggestion1": "Napravi aplikaciju za rezervacije za moj posao",
+    "suggestion2": "Stvori klijentski portal s pretplatama",
+    "suggestion3": "Napravi mobilnu aplikaciju i web nadzornu ploču",
+    "costBadge": "BEZ SKRIVENIH TROŠKOVA IZGRADNJE",
+    "costTitle": "Znajte koliko izgradnja može koštati",
+    "costBody": "Vaša pretplata uključuje mjesečni opseg izgradnje i kredite za računanje. Standardna puna izgradnja trenutačno rezervira {buildCost} kredita na početku. Jednostavni su proizvodi predviđeni za uobičajeni tijek izgradnje, ali nije svakom proizvodu potrebna ista količina rada.",
+    "costBody2": "Složeniji proizvodi mogu zahtijevati dodatne iteracije izgradnje, više AI rada, sesije stručnjaka ili Senior Dev, veće integracije ili više računanja od standardne izgradnje. Ako potrošite kredite prije sljedećeg mjesečnog plaćanja, morate zasebno kupiti dodatne kredite da nastavite odmah. Inače izgradnja staje dok ne stignu novi krediti ili ne odaberete odgovarajući viši plan. Pretplate ne obećavaju neograničen broj dovršenih proizvoda.",
+    "promiseTitle": "Naše obećanje o cijenama",
+    "promise1": "Cijene standardnih planova i uključeni krediti prikazani su prije pretplate.",
+    "promise2": "Uključeni su krediti ograničeni. Možda ćete morati kupiti dodatne kredite između mjesečnih plaćanja.",
+    "promise3": "Da nastavite odmah nakon potrošnje, morate zasebno platiti dovoljno kredita. Inače rad staje dok krediti ponovno ne budu dostupni.",
+    "promise4": "Dopunjavanja su samo kupnje koje klijent odobri: bez skrivenih naknada i bez automatskih plaćanja.",
+    "heroTitleLine1": "Vi to opisujete.",
+    "heroTitleLine2": "Naš AI to gradi.",
+    "capabilitiesLabel": "Što možete izraditi s AppForge",
+    "capabilityApps": "Aplikacije",
+    "capabilityGames": "Igre",
+    "capabilityTools": "Alati",
+    "capabilitySoftware": "Softver",
+    "capabilityWebsites": "Web stranice",
+    "capabilityAgents": "AI agenti",
+    "capabilityGamesNote": "U izradi",
+    "capabilityGamesHint": "Razvoj igara s TrillionEngine još je u izradi. Igru za preglednik možete izraditi već danas.",
+    "starterApps": "Izradi aplikaciju za moje poslovanje u kojoj se klijenti registriraju, pregledavaju usluge i rezerviraju termin.",
+    "starterGames": "Izradi igru za preglednik s tipkovničkim i dodirnim upravljanjem, brojačem bodova i gumbom za ponovno pokretanje.",
+    "starterTools": "Izradi interni alat u kojem moj tim bilježi poslove, prati njihov status i izvozi CSV izvještaj.",
+    "starterSoftware": "Izradi mali poslovni sustav s klijentima, fakturama i nadzornom pločom mjesečnih prihoda.",
+    "starterWebsites": "Izradi profesionalnu web stranicu za moje poslovanje s početnom stranicom, uslugama, cijenama, recenzijama i kontakt obrascem.",
+    "starterAgents": "Izradi AI asistenta koji odgovara na pitanja o mom poslovanju iz mojih dokumenata i predaje razgovor osobi kada nije siguran.",
+    "quickTitle": "Brza poboljšanja",
+    "quickHint": "Dodajte poboljšanje u svoj brief. Ništa se ne gradi dok ne pritisnete Izradi.",
+    "quickItems": {
+      "design": {
+        "label": "Poboljšaj cjelokupni dizajn",
+        "prompt": "Pregledajte trenutno sučelje i poboljšajte vizualnu hijerarhiju, tipografiju, razmake, poravnanje, dosljednost boja i profesionalni dojam. Zadržite identitet brenda, podatke korisnika i postojeću funkcionalnost."
+      },
+      "mobile": {
+        "label": "Poboljšaj mobilni raspored",
+        "prompt": "Pregledajte aplikaciju na mobilnim veličinama zaslona. Ispravite sadržaj koji prelazi okvire, preklapajuće komponente, probleme s navigacijom, tipografiju, razmake i dodirne kontrole. Zadržite funkcionalnost i rasporede za stolna računala te testirajte promjene na podržanim veličinama."
+      },
+      "hero": {
+        "label": "Animiraj glavni sadržaj",
+        "prompt": "Primijenite profinjene uzastopne animacije ulaska na naslov, opis i glavne gumbe početne stranice. Zadržite brzo učitavanje, čitljivost i pristupačnost. Poštujte postavku smanjenog kretanja i izbjegnite pomicanje rasporeda."
+      },
+      "navigation": {
+        "label": "Dodaj fiksnu navigaciju",
+        "prompt": "Implementirajte kompaktno prilagodljivo navigacijsko zaglavlje dostupno tijekom pomicanja. Zadržite postojeće navigacijske odredišta i osigurajte da ne prekriva sadržaj ni ne ometa mobilne kontrole."
+      },
+      "speed": {
+        "label": "Poboljšaj performanse",
+        "prompt": "Prepoznajte mjerljiva uska grla u performansama projekta. Optimizirajte nepotrebno renderiranje, dostavu slika, učitavanje resursa i neučinkovite zahtjeve. Zadržite funkcionalnost i dokažite poboljšanja mjerenjima prije i poslije."
+      },
+      "accessibility": {
+        "label": "Poboljšaj pristupačnost",
+        "prompt": "Poboljšajte pristupačnost sučelja: navigaciju tipkovnicom, vidljiva stanja fokusa, oznake obrazaca, kontrast boja i najave za čitače zaslona. Zadržite trenutni dizajn i funkcionalnost."
+      }
+    },
+    "aboutEyebrow": "O AppForgeu",
+    "aboutHeading1": "Vaša mašta.",
+    "aboutHeading2": "Naše inženjerstvo.",
+    "aboutP1": "AppForge je razvojna platforma pokretana AI-jem koja pretvara ideje u web-stranice, aplikacije i funkcionalan softver.",
+    "aboutP2": "Opišite svojim riječima što želite stvoriti. AppForge vam pomaže izgraditi, pregledati, doraditi i pripremiti proizvod za lansiranje.",
+    "aboutP3": "Bilo da pokrećete prvi posao, razvijate postojeću tvrtku ili stvarate svoj sljedeći softverski proizvod, AppForge čini razvoj dostupnim.",
+    "aboutClose1": "Vi donosite ideju.",
+    "aboutClose2": "AppForge pomaže da je izgradite.",
+    "aboutCardDescribeTitle": "Opišite",
+    "aboutCardDescribeBody": "Recite AppForgeu što želite stvoriti.",
+    "aboutCardBuildTitle": "Izgradite",
+    "aboutCardBuildBody": "Pretvorite upute u funkcionalan softver.",
+    "aboutCardImproveTitle": "Poboljšajte",
+    "aboutCardImproveBody": "Doradite proizvod kroz jednostavne razgovore.",
+    "aboutCta": "Počnite graditi",
+    "faqHeading": "Pitanja? Jasni odgovori.",
+    "faqSubheading": "Sve što trebate znati za stvaranje, poboljšanje i lansiranje sljedećeg proizvoda s AppForgeom.",
+    "faqContact": "Kontaktirajte AppForge",
+    "faqQ1": "Što mogu izgraditi s AppForgeom?",
+    "faqA1": "Web-stranice, web-aplikacije, interne alate i poslovni softver. Opišite proizvod svakodnevnim jezikom, a AppForge ga planira, gradi i prikazuje funkcionalan pregled.",
+    "faqQ2": "Kako rade krediti za izgradnju?",
+    "faqA2": "Svaki plan uključuje mjesečnu kvotu kredita, a izgradnja rezervira kredite na početku. Ako se potroše prije mjesečne nadopune, rad se pauzira dok ne kupite zasebnu nadopunu ili ne budu dostupni novi krediti. Nadopune nikada nisu automatske.",
+    "faqQ3": "Mogu li izvesti izvorni kod?",
+    "faqA3": "Da. Projekt se može izvesti kao izvorni kod koji zadržavate, pa softver koji stvorite nije zaključan u AppForgeu.",
+    "faqQ4": "Kako kontaktirati podršku?",
+    "faqA4": "Pišite na hello@trillionaitech.com i tim TrillionAI Tech će odgovoriti. Navedite naziv projekta kako bismo brzo pronašli vaš radni prostor.",
+    "templatesTitle": "Počnite s predloškom",
+    "templatesHint": "Dodaje početni brief u vaše polje — ništa se ne gradi prije slanja.",
+    "templatesUse": "Koristi predložak",
+    "templatesPrev": "Prethodni predlošci",
+    "templatesNext": "Sljedeći predlošci",
+    "template1Name": "Poslovna web stranica",
+    "template1Brief": "Izradite modernu poslovnu web stranicu s uvodnom sekcijom, uslugama, recenzijama, kontakt obrascem i podnožjem. Brzu i prilagođenu mobilnim uređajima.",
+    "template2Name": "Web trgovina",
+    "template2Brief": "Izradite web trgovinu s katalogom proizvoda, stranicama proizvoda, košaricom i plaćanjem te administratorskim prikazom zaliha i narudžbi.",
+    "template3Name": "Aplikacija za rezervacije",
+    "template3Brief": "Izradite aplikaciju za rezervacije s popisom usluga, kalendarom slobodnih termina, podacima klijenta i e-porukama potvrde.",
+    "template4Name": "Nadzorna ploča klijenata",
+    "template4Brief": "Izradite nadzornu ploču klijenata sa sigurnom prijavom, ključnim pokazateljima, tablicom s pretragom i postavkama računa.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Izradite portfolio web stranicu s galerijom projekata, stranicama studija slučaja, odjeljkom o meni i kontakt obrascem."
+  },
+  "settings": {
+    "title": "Postavke",
+    "displayName": "Prikazano ime",
+    "email": "E-pošta",
+    "tabs": {
+      "account": "Račun",
+      "security": "Sigurnost",
+      "notifications": "Obavijesti",
+      "billing": "Naplata",
+      "language": "Jezik"
+    }
+  },
+  "help": {
+    "title": "Centar za pomoć",
+    "subtitle": "Vodiči, naplata, postavljanje i agenti",
+    "search": "Pretraži članke pomoći…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Početak",
+        "body": "Stvorite račun, pokrenite prvu izgradnju i postavite je."
+      },
+      "billing": {
+        "title": "Naplata i krediti",
+        "body": "Planovi, probna razdoblja, paketi kredita i pauzirane izgradnje."
+      },
+      "deploy": {
+        "title": "Postavljanje i hosting",
+        "body": "Hosting, varijable okruženja i provjere stanja."
+      },
+      "agents": {
+        "title": "AI agenti",
+        "body": "Tijekovi Planner, Coder, Reviewer i Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Stranica nije pronađena",
+    "body": "Stranica koju tražite ne postoji ili je premještena.",
+    "home": "Natrag na početnu"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Pretraži naredbe…",
+    "notifications": "Obavijesti",
+    "profile": "Profil",
+    "signInPrompt": "Prijavite se da vidite svoje aplikacije.",
+    "signIn": "Prijava",
+    "currentPlan": "Trenutačni plan",
+    "active": "Aktivan",
+    "buildsThisMonth": "Izgradnje ovaj mjesec",
+    "credits": "Krediti",
+    "getCredits": "Nabavi kredite",
+    "upgrade": "Promijeni plan",
+    "myApps": "Moje aplikacije",
+    "redeemCode": "Iskoristi kod",
+    "newApp": "Nova aplikacija",
+    "noApps": "Još niste stvorili nijednu aplikaciju.",
+    "createFirst": "Stvorite svoju prvu aplikaciju",
+    "viewBuild": "Pogledaj izgradnju",
+    "improve": "Poboljšaj",
+    "newBuild": "Nova izgradnja",
+    "stats": {
+      "totalBuilds": "Ukupno izgradnji",
+      "successful": "Uspješne",
+      "successRate": "Stopa uspjeha",
+      "deploys": "Postavljanja"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Višeagentski orkestrator",
+      "hero": "Agenti Planner, Coder i Reviewer rade paralelno kako biste aplikaciju isporučili brže."
+    },
+    "livePreview": {
+      "title": "Pregled uživo",
+      "hero": "Gledajte kako se aplikacija ažurira u stvarnom vremenu dok agenti pišu kod — prikazi za računalo i telefon."
+    },
+    "deploy": {
+      "title": "Postavljanje jednim klikom",
+      "hero": "Objavite na svojem hostingu uz provjere stanja i podršku za vraćanje."
+    },
+    "databaseWizard": {
+      "title": "Čarobnjak za bazu podataka",
+      "hero": "Pripremite Postgres, pokrenite migracije i povežite autentifikaciju u nekoliko minuta."
+    },
+    "templates": {
+      "title": "Tržnica predložaka",
+      "hero": "Započnite s kosturima spremnima za produkciju za SaaS, nadzorne ploče i više."
+    },
+    "onboardingAssistant": {
+      "title": "AI pomoćnik za početak",
+      "hero": "Vođeno postavljanje prema vašem stacku, ciljevima i iskustvu."
+    }
+  },
+  "voice": {
+    "promptLabel": "Što želite izgraditi?",
+    "listening": "Slušam…",
+    "start": "Pokreni glasovni unos",
+    "unavailable": "Glasovni unos nije dostupan",
+    "unsupported": "Ovaj preglednik ne podržava glasovni unos.",
+    "error": "Prepoznavanje govora nije uspjelo. Zahtjev možete i upisati.",
+    "micBlocked": "Mikrofon se nije pokrenuo. Provjerite dopuštenja preglednika."
+  },
+  "claims": {
+    "planned": {
+      "label": "Još nije dostupno",
+      "explanation": "Nedostaju potrebni dokazi pa AppForge još ne tvrdi podršku."
+    },
+    "experimental": {
+      "label": "Eksperimentalno",
+      "explanation": "Dokazi postoje, ali mogućnost još nije spremna za produkcijsko obećanje."
+    },
+    "structural": {
+      "label": "Osnova je dostupna",
+      "explanation": "Potrebna struktura postoji, ali dokazi o izgradnji od početka do kraja nisu potpuni."
+    },
+    "buildable": {
+      "label": "Podrška za izgradnju",
+      "explanation": "AppForge ima dokaze o izgradnji, ali dokazi o izvođenju još nisu potpuni."
+    },
+    "runnable": {
+      "label": "Izvedivo",
+      "explanation": "Generirani rezultat ima dokaze o izvođenju, ali dokazi o postavljanju još nisu potpuni."
+    },
+    "deployable": {
+      "label": "Može se postaviti",
+      "explanation": "Dokazi o postavljanju postoje, ali potpuna provjera još nije dovršena."
+    },
+    "verified": {
+      "label": "Provjereno",
+      "explanation": "Mogućnost ima aktualne dokaze o provjeri, ali nije certificirana za produkciju."
+    },
+    "productionCertified": {
+      "label": "Certificirano za produkciju",
+      "explanation": "Aktualni dokazi o adapteru, resursima, izvođenju i platformi certificirani su za produkciju."
+    },
+    "regression": {
+      "explanation": "Regresija je poništila prethodnu tvrdnju. AppForge je snizio ovu mogućnost dok ne prođu svježi dokazi."
+    },
+    "quarantined": {
+      "explanation": "Dokazi o mogućnosti su u karanteni pa AppForge ne tvrdi podršku dok se karantena ne ukine novom provjerom."
+    },
+    "versionMismatch": {
+      "explanation": "Dokazi ne odgovaraju oglašenoj verziji pa AppForge ne nasljeđuje prethodnu tvrdnju."
+    },
+    "stale": {
+      "explanation": "Dokazi su zastarjeli ili im je svježina nepoznata. AppForge je snizio tvrdnju dok ne prođe nova provjera."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Predstavljanje AppForge proizvoda",
+    "badge": "JEDNA IDEJA. BESKRAJNE MOGUĆNOSTI.",
+    "title": "Od mašte do stvaranja.",
+    "lead": "Izradite aplikacije, web-stranice, softver, pametne alate i AI iskustva svakodnevnim jezikom.",
+    "sublead": "Opišite svoju ideju. Gledajte kako poprima oblik. Dotjerujte je dok ne bude kako želite.",
+    "ctaPrimary": "Započni izradu",
+    "ctaSecondary": "Istražite što možete stvoriti",
+    "imageAlt": "Lebdeće prijenosno računalo, tablet i pametni telefon AppForge sa zlatnim okvirima i softverskim sučeljima na tamnoplavoj safirnoj podlozi",
+    "cardTagline": "Planirajte, izrađujte i dotjerujte aplikacije iz opisa poslovanja.",
+    "cardAction": "Otvori alat za izradu"
+  },
+  "capabilities": {
+    "sectionAria": "Mogućnosti proizvoda",
+    "badge": "PROIZVODI KOJE MOŽETE IZRADITI",
+    "heading": "Pretvorite ideje u funkcionalne digitalne proizvode.",
+    "subheading": "Odaberite karticu u nastavku da biste istražili njezinu arhitekturu ili odmah učitali početni opis koji možete uređivati u svoj alat za izradu.",
+    "appsTitle": "Izradite sljedeću aplikaciju koju će ljudi voljeti.",
+    "appsDesc": "Pretvorite svoju ideju u intuitivnu aplikaciju osmišljenu oko ljudi koji će je koristiti.",
+    "appsAction": "Izradi aplikaciju",
+    "gamesTitle": "Stvorite svjetove koje vrijedi istražiti.",
+    "gamesDesc": "Oživite svoje ideje za igre kroz buduću integraciju s TrillionEngine.",
+    "gamesBadge": "U razvoju (TrillionEngine)",
+    "gamesDisabledNote": "Integracija s TrillionEngine uskoro",
+    "toolsTitle": "Olakšajte svakodnevne zadatke.",
+    "toolsDesc": "Stvorite praktične digitalne alate koji pojednostavljuju rad, štede vrijeme i automatiziraju ponavljajuće procese.",
+    "toolsAction": "Izradi alat",
+    "softwareTitle": "Softver izgrađen oko vaših potreba.",
+    "softwareDesc": "Izradite softver po mjeri osmišljen oko vašeg poslovanja, procesa i ambicija.",
+    "softwareAction": "Izradi softver",
+    "websitesTitle": "Učinite svoj prvi dojam nezaboravnim.",
+    "websitesDesc": "Izradite lijepe i prilagodljive web-stranice koje predstavljaju vaš brend i povezuju vas s kupcima.",
+    "websitesAction": "Izradi web-stranicu",
+    "agentsTitle": "Stavite inteligenciju na posao.",
+    "agentsDesc": "Izradite AI asistente i agente koji razgovaraju, organiziraju informacije i automatiziraju podržane zadatke.",
+    "agentsAction": "Izradi AI agenta",
+    "compareAction": "Usporedi",
+    "compareAria": "Usporedba dvaju početnih opisa",
+    "compareHint": "Pogledajte što svaki opis pokriva, a zatim dodajte željeni u svoje polje za izradu.",
+    "compareIncludes": "Što ovaj opis uključuje",
+    "compareUse": "Koristi ovaj opis",
+    "compareClear": "Očisti usporedbu"
+  }
+}

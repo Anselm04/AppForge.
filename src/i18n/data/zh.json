@@ -18,7 +18,17 @@
     "layoutAuto": "自动",
     "layoutPhone": "手机",
     "layoutDesktop": "桌面",
-    "pricing": "定价"
+    "pricing": "定价",
+    "languageSearch": "搜索语言",
+    "languageEmpty": "未找到语言",
+    "languageEnglishOnly": "英文内容",
+    "languageDetected": "已从浏览器检测",
+    "languageKeep": "保留{language}",
+    "languageSeeAll": "查看所有语言",
+    "languageCoverage": "{total} 种语言中已有 {full} 种完整翻译",
+    "languageScriptOnlyCount": "{count} 种仅字体",
+    "languageFilterFull": "仅显示已翻译",
+    "languageFilterAll": "所有语言"
   },
   "home": {
     "tagline": "用 AI 构建全栈 Web 应用。描述你的想法，即可获得可上线的代码。",
@@ -182,7 +192,12 @@
     "company": "公司",
     "help": "帮助中心",
     "pricing": "定价",
-    "rights": "保留所有权利。"
+    "rights": "保留所有权利。",
+    "motionLabel": "减少动态效果",
+    "motionHint": "关闭徽标倾斜、金属光泽及其他动画。",
+    "brandProduct": "TrillionAI Tech 旗下产品。",
+    "brandLocation": "新西兰 北帕默斯顿",
+    "copyright": "© {year} TrillionAI Tech. 保留所有权利。"
   },
   "about": {
     "title": "关于 AppForge",
@@ -246,7 +261,132 @@
       "q2A": "可以 — 随时导出到 GitHub 并部署到 Fly.io 或 Vercel。",
       "q3": "积分如何工作？",
       "q3A": "每个构建阶段消耗积分。未使用的积分保留 30 天。"
-    }
+    },
+    "heroEyebrow": "你的想法。你的下一个产品。",
+    "heroPlaceholder": "描述你想构建的内容…",
+    "heroHelper": "你的想法会保存在本次会话中。准备好开始构建时再创建账户。",
+    "heroChip1": "输入或说出你的想法",
+    "heroChip2": "源代码归你所有",
+    "daylightLabel": "光照",
+    "daylightSunrise": "日出",
+    "daylightDay": "白天",
+    "daylightNight": "夜晚",
+    "daylightHint": "滑动以改变首屏光照。",
+    "daylightPresetsLabel": "跳转到一天中的某个时段",
+    "daylightAutoHint": "正在跟随你的本地时间 — 拖动滑块即可更改。",
+    "viewPlan": "查看方案",
+    "viewTopUps": "查看积分充值",
+    "flowLabel": "从想法到上线",
+    "flowStep1Title": "描述需求",
+    "flowStep1Body": "用日常语言输入或说出你想要的东西。",
+    "flowStep2Title": "AppForge 构建",
+    "flowStep2Body": "AppForge 规划、构建并检查你的项目。",
+    "flowStep3Title": "预览与调整",
+    "flowStep3Body": "在构建工作区查看生成的项目并提出修改。",
+    "flowStep4Title": "准备好后发布",
+    "flowStep4Body": "项目就绪后即可部署或导出。应用商店发布需要额外检查。",
+    "powerTitle": "底层强大，表层简洁。",
+    "powerSubtitle": "从一个想法开始。随着产品成长探索更多工具。",
+    "pricingHeading": "承诺之前先看清价格",
+    "pricingSubheading": "开始前即可查看月费、包含的构建额度、计算积分以及全部方案权益。",
+    "suggestion1": "为我的业务做一个预约应用",
+    "suggestion2": "创建一个带订阅的客户门户",
+    "suggestion3": "做一个移动应用和网页仪表盘",
+    "costBadge": "没有隐藏的构建成本",
+    "costTitle": "了解你的构建可能花多少",
+    "costBody": "你的订阅包含每月构建额度和计算积分。一次标准构建在开始时目前预留 {buildCost} 积分。简单产品按常规构建流程设计，但并非每个产品所需工作量都相同。",
+    "costBody2": "更复杂的产品可能需要额外的构建迭代、更多 AI 工作、专家或 Senior Dev 会话、更大的集成，或比标准构建更多的计算量。如果在下次月度订阅付款前积分用完，你必须单独购买额外积分才能立即继续。否则构建会暂停，直到有新积分或你选择符合条件的更高方案。订阅并不承诺无限完成产品。",
+    "promiseTitle": "我们的价格承诺",
+    "promise1": "标准方案价格和包含的积分会在订阅前显示。",
+    "promise2": "包含的积分有限。在月度付款之间，你可能需要购买额外积分。",
+    "promise3": "若要在积分用尽后立即继续，你必须单独支付足够的积分。否则工作会暂停，直到积分再次可用。",
+    "promise4": "充值仅为客户批准的购买：没有隐藏费用，也没有自动充值付款。",
+    "heroTitleLine1": "你来描述。",
+    "heroTitleLine2": "我们的 AI 来构建。",
+    "capabilitiesLabel": "用 AppForge 可以构建什么",
+    "capabilityApps": "应用",
+    "capabilityGames": "游戏",
+    "capabilityTools": "工具",
+    "capabilitySoftware": "软件",
+    "capabilityWebsites": "网站",
+    "capabilityAgents": "AI 智能体",
+    "capabilityGamesNote": "开发中",
+    "capabilityGamesHint": "TrillionEngine 游戏开发仍在开发中。你现在就可以构建浏览器游戏。",
+    "starterApps": "为我的企业构建一个应用，让客户可以注册、浏览我的服务并预约时间。",
+    "starterGames": "构建一个浏览器游戏，支持键盘和触摸操作，带有分数计数和重新开始按钮。",
+    "starterTools": "构建一个内部工具，让我的团队记录工作、跟踪状态并导出 CSV 报告。",
+    "starterSoftware": "构建一个小型企业系统，包含客户、发票和月度收入仪表板。",
+    "starterWebsites": "为我的企业构建一个专业网站，包含首页、服务、价格、客户评价和联系表单。",
+    "starterAgents": "构建一个 AI 助手，根据我自己的文档回答关于我的企业的问题，并在不确定时转接给真人。",
+    "quickTitle": "快速改进",
+    "quickHint": "为你的需求添加一项改进。在你按下“创建”之前不会构建任何内容。",
+    "quickItems": {
+      "design": {
+        "label": "改进整体设计",
+        "prompt": "审视当前界面，改进视觉层级、排版、间距、对齐、色彩一致性和专业观感。保留品牌识别、客户数据和现有功能。"
+      },
+      "mobile": {
+        "label": "改进移动端布局",
+        "prompt": "在移动端屏幕尺寸下检查应用。修复溢出内容、重叠组件、导航问题、排版、间距和触控操作。保留功能和桌面端布局，并在支持的尺寸下测试改动。"
+      },
+      "hero": {
+        "label": "为主视觉添加动画",
+        "prompt": "为主页标题、说明文字和主要按钮添加克制的顺序入场动画。保持快速加载、可读性和无障碍性。尊重“减少动态效果”设置，避免布局位移。"
+      },
+      "navigation": {
+        "label": "添加固定导航",
+        "prompt": "实现一个紧凑、响应式的导航栏，在滚动时保持可用。保留现有导航目标，并确保它不遮挡内容、不干扰移动端操作。"
+      },
+      "speed": {
+        "label": "提升性能",
+        "prompt": "找出项目中可衡量的性能瓶颈。优化不必要的渲染、图片交付、资源加载和低效请求。保留功能，并用改动前后的测量数据证明改进。"
+      },
+      "accessibility": {
+        "label": "提升无障碍性",
+        "prompt": "改进界面的无障碍性：键盘导航、可见的焦点状态、表单标签、颜色对比度和屏幕阅读器提示。保留现有设计和功能。"
+      }
+    },
+    "aboutEyebrow": "关于 AppForge",
+    "aboutHeading1": "你的想象。",
+    "aboutHeading2": "我们的工程。",
+    "aboutP1": "AppForge 是一个由 AI 驱动的开发平台，把想法变成网站、应用和可运行的软件。",
+    "aboutP2": "用你自己的话描述想创造的东西。AppForge 帮你构建、预览、打磨，并为发布做好准备。",
+    "aboutP3": "无论你是创办第一家企业、发展现有公司，还是打造下一个软件产品，AppForge 都让开发过程触手可及。",
+    "aboutClose1": "你带来想法。",
+    "aboutClose2": "AppForge 帮你构建。",
+    "aboutCardDescribeTitle": "描述",
+    "aboutCardDescribeBody": "告诉 AppForge 你想创造什么。",
+    "aboutCardBuildTitle": "构建",
+    "aboutCardBuildBody": "把你的指令变成可运行的软件。",
+    "aboutCardImproveTitle": "改进",
+    "aboutCardImproveBody": "通过简单对话打磨你的产品。",
+    "aboutCta": "开始构建",
+    "faqHeading": "有疑问？清晰解答。",
+    "faqSubheading": "使用 AppForge 创建、改进并发布下一个产品所需了解的一切。",
+    "faqContact": "联系 AppForge",
+    "faqQ1": "我可以用 AppForge 构建什么？",
+    "faqA1": "网站、Web 应用、内部工具和业务软件。用日常语言描述产品，AppForge 会规划、构建并展示可运行的预览。",
+    "faqQ2": "构建额度如何运作？",
+    "faqA2": "每个方案都有每月额度，构建开始时会预留额度。如果在每月补充前用完，工作会暂停，直到你单独购买补充包或有新额度可用。补充包绝不会自动扣费。",
+    "faqQ3": "我可以导出源代码吗？",
+    "faqA3": "可以。项目可以导出为源代码并归你所有，因此你创建的软件不会被锁在 AppForge 里。",
+    "faqQ4": "如何联系支持团队？",
+    "faqA4": "请写信至 hello@trillionaitech.com，TrillionAI Tech 团队会回复。请注明项目名称，以便我们快速找到你的工作区。",
+    "templatesTitle": "从模板开始",
+    "templatesHint": "会向输入框添加一段起始说明——提交前不会开始构建。",
+    "templatesUse": "使用模板",
+    "templatesPrev": "上一组模板",
+    "templatesNext": "下一组模板",
+    "template1Name": "企业网站",
+    "template1Brief": "构建一个现代企业网站，包含首屏、服务介绍、客户评价、联系表单和页脚，并确保加载快速、适配手机。",
+    "template2Name": "在线商店",
+    "template2Brief": "构建一个在线商店，包含商品目录、商品页面、购物车与结账，以及用于管理库存和订单的管理视图。",
+    "template3Name": "预约应用",
+    "template3Brief": "构建一个预约应用，包含服务列表、可预约时段的日历、客户信息和确认邮件。",
+    "template4Name": "客户仪表板",
+    "template4Brief": "构建一个客户仪表板，包含安全登录、关键指标、可搜索的数据表格和账户设置。",
+    "template5Name": "作品集",
+    "template5Brief": "构建一个作品集网站，包含项目画廊、案例页面、关于部分和联系表单。"
   },
   "discover": {
     "title": "发现",
@@ -821,5 +961,103 @@
       "persona2Body": "在组织内标准化构建、计费和部署。",
       "demoIntro": "在下方尝试交互式预览。"
     }
+  },
+  "voice": {
+    "promptLabel": "你想构建什么？",
+    "listening": "正在聆听…",
+    "start": "开始语音输入",
+    "unavailable": "语音输入不可用",
+    "unsupported": "此浏览器不支持语音输入。",
+    "error": "语音识别失败。你仍然可以输入需求。",
+    "micBlocked": "无法启动麦克风。请检查浏览器权限。"
+  },
+  "claims": {
+    "planned": {
+      "label": "暂不可用",
+      "explanation": "缺少必要证据，因此 AppForge 暂不声明支持。"
+    },
+    "experimental": {
+      "label": "实验性",
+      "explanation": "已有证据，但该能力尚不足以作出生产承诺。"
+    },
+    "structural": {
+      "label": "基础可用",
+      "explanation": "所需结构已具备，但端到端构建证据尚不完整。"
+    },
+    "buildable": {
+      "label": "支持构建",
+      "explanation": "AppForge 已有构建证据，但运行证据尚不完整。"
+    },
+    "runnable": {
+      "label": "可运行",
+      "explanation": "生成结果已有运行证据，但部署证据尚不完整。"
+    },
+    "deployable": {
+      "label": "可部署",
+      "explanation": "已有部署证据，但完整验证尚未完成。"
+    },
+    "verified": {
+      "label": "已验证",
+      "explanation": "该能力具有当前验证证据，但尚未通过生产认证。"
+    },
+    "productionCertified": {
+      "label": "已通过生产认证",
+      "explanation": "当前的适配器、资源、运行时和平台证据均已通过生产认证。"
+    },
+    "regression": {
+      "explanation": "一次回归使先前的声明失效。在有新证据之前，AppForge 已下调该能力。"
+    },
+    "quarantined": {
+      "explanation": "该能力的证据已被隔离，因此在新的验证解除隔离之前，AppForge 不声明支持。"
+    },
+    "versionMismatch": {
+      "explanation": "证据与所公布的版本不符，因此 AppForge 不沿用先前的声明。"
+    },
+    "stale": {
+      "explanation": "证据已过期或新鲜度未知。在有新的验证之前，AppForge 已下调该声明。"
+    }
+  },
+  "showcase": {
+    "sectionAria": "AppForge 产品展示",
+    "badge": "一个想法。无限可能。",
+    "title": "从想象到创造。",
+    "lead": "用日常语言构建应用、网站、软件、智能工具和 AI 体验。",
+    "sublead": "描述你的想法。看着它成形。不断打磨，直到满意为止。",
+    "ctaPrimary": "开始构建",
+    "ctaSecondary": "探索你能创造什么",
+    "imageAlt": "深蓝宝石色背景上悬浮的 AppForge 笔记本电脑、平板电脑和智能手机，配以金色线框和软件界面",
+    "cardTagline": "根据业务描述规划、构建并打磨应用。",
+    "cardAction": "打开构建器"
+  },
+  "capabilities": {
+    "sectionAria": "产品能力",
+    "badge": "你可以构建的产品",
+    "heading": "把想法变成可用的数字产品。",
+    "subheading": "选择下方任意卡片查看其架构，或立即将可编辑的起始说明载入构建器。",
+    "appsTitle": "打造人们喜爱的下一款应用。",
+    "appsDesc": "把想法变成围绕使用者设计的直观应用。",
+    "appsAction": "构建应用",
+    "gamesTitle": "创造值得探索的世界。",
+    "gamesDesc": "通过未来与 TrillionEngine 的集成，让游戏构想成为现实。",
+    "gamesBadge": "开发中（TrillionEngine）",
+    "gamesDisabledNote": "TrillionEngine 集成即将推出",
+    "toolsTitle": "让日常工作更轻松。",
+    "toolsDesc": "创建实用的数字工具，简化工作、节省时间并自动化重复流程。",
+    "toolsAction": "构建工具",
+    "softwareTitle": "围绕你的需求打造的软件。",
+    "softwareDesc": "创建围绕你的业务、流程和目标设计的定制软件。",
+    "softwareAction": "构建软件",
+    "websitesTitle": "让第一印象难以忘怀。",
+    "websitesDesc": "创建美观、响应式的网站，展示你的品牌并连接客户。",
+    "websitesAction": "构建网站",
+    "agentsTitle": "让智能投入工作。",
+    "agentsDesc": "创建能够沟通、整理信息并自动化受支持任务的 AI 助手和智能体。",
+    "agentsAction": "构建 AI 智能体",
+    "compareAction": "比较",
+    "compareAria": "正在比较两份起始说明",
+    "compareHint": "查看每份说明涵盖的内容，然后把想要的那份加入构建框。",
+    "compareIncludes": "这份说明包含",
+    "compareUse": "使用这份说明",
+    "compareClear": "清除比较"
   }
 }

@@ -18,7 +18,17 @@
     "layoutAuto": "자동",
     "layoutPhone": "휴대폰",
     "layoutDesktop": "데스크톱",
-    "pricing": "요금"
+    "pricing": "요금",
+    "languageSearch": "언어 검색",
+    "languageEmpty": "언어를 찾을 수 없습니다",
+    "languageEnglishOnly": "영어 텍스트",
+    "languageDetected": "브라우저에서 감지됨",
+    "languageKeep": "{language} 유지",
+    "languageSeeAll": "모든 언어 보기",
+    "languageCoverage": "{total}개 언어 중 {full}개 완전 번역",
+    "languageScriptOnlyCount": "{count}개는 서체만 지원",
+    "languageFilterFull": "번역된 언어만",
+    "languageFilterAll": "모든 언어"
   },
   "home": {
     "tagline": "AI로 풀스택 웹 앱을 만드세요. 아이디어를 설명하면 프로덕션 코드를 받을 수 있습니다.",
@@ -182,7 +192,12 @@
     "company": "회사",
     "help": "고객센터",
     "pricing": "요금",
-    "rights": "모든 권리 보유."
+    "rights": "모든 권리 보유.",
+    "motionLabel": "동작 줄이기",
+    "motionHint": "로고 기울기, 광택 및 기타 애니메이션을 끕니다.",
+    "brandProduct": "TrillionAI Tech 제품입니다.",
+    "brandLocation": "뉴질랜드 파머스턴노스",
+    "copyright": "© {year} TrillionAI Tech. 모든 권리 보유."
   },
   "about": {
     "title": "AppForge 소개",
@@ -246,7 +261,132 @@
       "q2A": "예 — GitHub로 내보내고 Fly.io 또는 Vercel에 배포.",
       "q3": "크레dit은 어떻게 작동하나요?",
       "q3A": "각 빌드 단계에서 크레dit 소비. 미사용 크레dit 30일 이월."
-    }
+    },
+    "heroEyebrow": "당신의 아이디어. 다음 제품.",
+    "heroPlaceholder": "무엇을 만들고 싶은지 설명하세요…",
+    "heroHelper": "아이디어는 이 세션에 저장됩니다. 만들 준비가 되면 계정을 생성하세요.",
+    "heroChip1": "아이디어를 입력하거나 말하세요",
+    "heroChip2": "소스 코드는 당신의 것입니다",
+    "daylightLabel": "조명",
+    "daylightSunrise": "일출",
+    "daylightDay": "낮",
+    "daylightNight": "밤",
+    "daylightHint": "슬라이드하여 히어로 조명을 변경하세요.",
+    "daylightPresetsLabel": "하루 중 시간대로 이동",
+    "daylightAutoHint": "현지 시간을 따르고 있습니다 — 슬라이더로 변경하세요.",
+    "viewPlan": "요금제 보기",
+    "viewTopUps": "크레딧 충전 보기",
+    "flowLabel": "아이디어에서 출시까지",
+    "flowStep1Title": "설명하기",
+    "flowStep1Body": "원하는 것을 일상적인 언어로 입력하거나 말하세요.",
+    "flowStep2Title": "AppForge가 만듭니다",
+    "flowStep2Body": "AppForge가 프로젝트를 계획하고 만들고 점검합니다.",
+    "flowStep3Title": "미리보기와 다듬기",
+    "flowStep3Body": "생성된 프로젝트를 작업 공간에서 확인하고 변경을 요청하세요.",
+    "flowStep4Title": "준비되면 게시",
+    "flowStep4Body": "프로젝트가 준비되면 배포하거나 내보내세요. 앱스토어 출시에는 추가 점검이 필요합니다.",
+    "powerTitle": "속은 강력하게. 겉은 단순하게.",
+    "powerSubtitle": "아이디어에서 시작하세요. 제품이 성장하는 만큼 도구를 살펴보세요.",
+    "pricingHeading": "약정 전에 확인하는 명확한 가격",
+    "pricingSubheading": "시작 전에 월 요금, 포함된 빌드 한도, 컴퓨팅 크레딧, 모든 요금제 혜택을 확인하세요.",
+    "suggestion1": "내 사업을 위한 예약 앱 만들기",
+    "suggestion2": "구독이 있는 고객 포털 만들기",
+    "suggestion3": "모바일 앱과 웹 대시보드 만들기",
+    "costBadge": "숨은 빌드 비용 없음",
+    "costTitle": "빌드에 드는 비용을 미리 확인하세요",
+    "costBody": "구독에는 월간 빌드 한도와 컴퓨팅 크레딧이 포함됩니다. 표준 빌드는 시작할 때 현재 {buildCost} 크레딧을 예약합니다. 단순한 제품은 일반적인 빌드 흐름에 맞게 설계되었지만 모든 제품이 같은 작업량을 필요로 하지는 않습니다.",
+    "costBody2": "더 복잡한 제품은 표준 빌드보다 더 많은 빌드 반복, 추가 AI 작업, 전문가 또는 Senior Dev 세션, 더 큰 통합, 더 많은 컴퓨팅이 필요할 수 있습니다. 다음 월 구독 결제 전에 크레딧이 떨어지면 즉시 계속하기 위해 추가 크레딧을 별도로 구매해야 합니다. 그렇지 않으면 새 크레딧이 생기거나 자격이 되는 상위 요금제를 선택할 때까지 빌드가 일시 중지됩니다. 구독은 무제한 완성 제품을 약속하지 않습니다.",
+    "promiseTitle": "가격 약속",
+    "promise1": "표준 요금제 가격과 포함된 크레딧은 구독 전에 표시됩니다.",
+    "promise2": "포함된 크레딧은 제한적입니다. 월 결제 사이에 추가 크레딧을 구매해야 할 수 있습니다.",
+    "promise3": "크레딧이 떨어진 뒤 즉시 계속하려면 충분한 크레딧을 별도로 결제해야 합니다. 그렇지 않으면 크레딧이 다시 생길 때까지 작업이 중지됩니다.",
+    "promise4": "충전은 고객이 승인한 구매만 해당합니다. 숨은 비용도, 자동 충전 결제도 없습니다.",
+    "heroTitleLine1": "당신이 설명하면,",
+    "heroTitleLine2": "AI가 만들어 줍니다.",
+    "capabilitiesLabel": "AppForge로 만들 수 있는 것",
+    "capabilityApps": "앱",
+    "capabilityGames": "게임",
+    "capabilityTools": "도구",
+    "capabilitySoftware": "소프트웨어",
+    "capabilityWebsites": "웹사이트",
+    "capabilityAgents": "AI 에이전트",
+    "capabilityGamesNote": "개발 중",
+    "capabilityGamesHint": "TrillionEngine 게임 개발은 아직 개발 중입니다. 브라우저 게임은 오늘 바로 만들 수 있습니다.",
+    "starterApps": "고객이 가입하고 서비스를 살펴보고 예약할 수 있는 비즈니스 앱을 만들어 주세요.",
+    "starterGames": "키보드와 터치 조작, 점수 표시, 다시 시작 버튼이 있는 브라우저 게임을 만들어 주세요.",
+    "starterTools": "팀이 작업을 기록하고 상태를 추적하며 CSV 보고서를 내보낼 수 있는 내부 도구를 만들어 주세요.",
+    "starterSoftware": "고객, 인보이스, 월 매출 대시보드를 갖춘 소규모 비즈니스 시스템을 만들어 주세요.",
+    "starterWebsites": "홈페이지, 서비스, 가격, 후기, 문의 양식을 갖춘 비즈니스 웹사이트를 만들어 주세요.",
+    "starterAgents": "내 문서를 바탕으로 비즈니스 질문에 답하고 확신이 없을 때 사람에게 넘기는 AI 어시스턴트를 만들어 주세요.",
+    "quickTitle": "빠른 개선",
+    "quickHint": "브리프에 개선을 추가합니다. 만들기를 누르기 전에는 아무것도 구축되지 않습니다.",
+    "quickItems": {
+      "design": {
+        "label": "전체 디자인 개선",
+        "prompt": "현재 인터페이스를 검토하고 시각적 위계, 타이포그래피, 여백, 정렬, 색상 일관성, 전문적인 인상을 개선하세요. 브랜드 정체성, 고객 데이터, 기존 기능은 유지하세요."
+      },
+      "mobile": {
+        "label": "모바일 레이아웃 개선",
+        "prompt": "모바일 화면 크기에서 앱을 검토하세요. 넘치는 콘텐츠, 겹치는 구성 요소, 탐색 문제, 타이포그래피, 여백, 터치 조작을 수정하세요. 기능과 데스크톱 레이아웃은 유지하고 지원되는 크기에서 변경 사항을 테스트하세요."
+      },
+      "hero": {
+        "label": "히어로 콘텐츠 애니메이션",
+        "prompt": "홈페이지 제목, 설명, 주요 버튼에 절제된 순차 등장 애니메이션을 적용하세요. 빠른 로딩, 가독성, 접근성을 유지하세요. 동작 줄이기 설정을 존중하고 레이아웃 이동을 피하세요."
+      },
+      "navigation": {
+        "label": "고정 내비게이션 추가",
+        "prompt": "스크롤 중에도 사용할 수 있는 간결한 반응형 내비게이션 헤더를 구현하세요. 기존 이동 경로를 유지하고 콘텐츠를 가리거나 모바일 조작을 방해하지 않도록 하세요."
+      },
+      "speed": {
+        "label": "성능 개선",
+        "prompt": "프로젝트에서 측정 가능한 성능 병목을 찾으세요. 불필요한 렌더링, 이미지 전달, 자산 로딩, 비효율적인 요청을 최적화하세요. 기능은 유지하고 변경 전후 측정으로 개선을 입증하세요."
+      },
+      "accessibility": {
+        "label": "접근성 개선",
+        "prompt": "키보드 탐색, 보이는 포커스 상태, 양식 레이블, 색상 대비, 화면 읽기 프로그램 안내 등 인터페이스 접근성을 개선하세요. 현재 디자인과 기능은 유지하세요."
+      }
+    },
+    "aboutEyebrow": "AppForge 소개",
+    "aboutHeading1": "당신의 상상.",
+    "aboutHeading2": "우리의 엔지니어링.",
+    "aboutP1": "AppForge는 아이디어를 웹사이트, 앱, 작동하는 소프트웨어로 바꾸는 AI 기반 개발 플랫폼입니다.",
+    "aboutP2": "만들고 싶은 것을 자신의 말로 설명하세요. AppForge가 구축, 미리보기, 개선, 출시 준비를 돕습니다.",
+    "aboutP3": "첫 사업을 시작하든, 기존 회사를 발전시키든, 다음 소프트웨어 제품을 만들든 AppForge는 개발을 손이 닿는 곳에 둡니다.",
+    "aboutClose1": "아이디어는 당신이.",
+    "aboutClose2": "구축은 AppForge가 돕습니다.",
+    "aboutCardDescribeTitle": "설명하기",
+    "aboutCardDescribeBody": "만들고 싶은 것을 AppForge에 알려 주세요.",
+    "aboutCardBuildTitle": "구축하기",
+    "aboutCardBuildBody": "지시를 작동하는 소프트웨어로 바꿉니다.",
+    "aboutCardImproveTitle": "개선하기",
+    "aboutCardImproveBody": "간단한 대화로 제품을 다듬습니다.",
+    "aboutCta": "구축 시작하기",
+    "faqHeading": "질문이 있나요? 명확한 답변.",
+    "faqSubheading": "AppForge로 다음 제품을 만들고, 개선하고, 출시하는 데 필요한 모든 것.",
+    "faqContact": "AppForge에 문의",
+    "faqQ1": "AppForge로 무엇을 만들 수 있나요?",
+    "faqA1": "웹사이트, 웹 앱, 내부 도구, 비즈니스 소프트웨어입니다. 일상적인 언어로 제품을 설명하면 AppForge가 계획하고 구축하며 작동하는 미리보기를 보여 줍니다.",
+    "faqQ2": "빌드 크레딧은 어떻게 작동하나요?",
+    "faqA2": "모든 플랜에는 월간 크레딧 한도가 있고, 빌드를 시작할 때 크레딧이 예약됩니다. 월간 충전 전에 모두 사용하면 별도 충전을 구매하거나 새 크레딧이 생길 때까지 작업이 일시 중지됩니다. 충전은 자동으로 이루어지지 않습니다.",
+    "faqQ3": "소스 코드를 내보낼 수 있나요?",
+    "faqA3": "예. 프로젝트를 소스 코드로 내보낼 수 있고 그 코드는 고객에게 남습니다. 만든 소프트웨어가 AppForge에 갇히지 않습니다.",
+    "faqQ4": "지원팀에 어떻게 연락하나요?",
+    "faqA4": "hello@trillionaitech.com으로 연락해 주세요. TrillionAI Tech 팀이 답변합니다. 프로젝트 이름을 알려 주시면 작업 공간을 빠르게 찾을 수 있습니다.",
+    "templatesTitle": "템플릿으로 시작하기",
+    "templatesHint": "입력창에 시작 브리프를 추가합니다. 제출하기 전에는 아무것도 빌드되지 않습니다.",
+    "templatesUse": "템플릿 사용",
+    "templatesPrev": "이전 템플릿",
+    "templatesNext": "다음 템플릿",
+    "template1Name": "비즈니스 웹사이트",
+    "template1Brief": "히어로 섹션, 서비스, 고객 후기, 문의 양식, 푸터가 있는 현대적인 비즈니스 웹사이트를 만드세요. 빠르고 모바일에 최적화되어야 합니다.",
+    "template2Name": "온라인 스토어",
+    "template2Brief": "상품 카탈로그, 상품 페이지, 장바구니와 결제, 재고와 주문을 관리하는 관리자 화면이 있는 온라인 스토어를 만드세요.",
+    "template3Name": "예약 앱",
+    "template3Brief": "서비스 목록, 예약 가능한 시간 달력, 고객 정보, 확인 이메일이 있는 예약 앱을 만드세요.",
+    "template4Name": "고객 대시보드",
+    "template4Brief": "안전한 로그인, 주요 지표, 검색 가능한 데이터 표, 계정 설정이 있는 고객 대시보드를 만드세요.",
+    "template5Name": "포트폴리오",
+    "template5Brief": "프로젝트 갤러리, 사례 페이지, 소개 섹션, 문의 양식이 있는 포트폴리오 웹사이트를 만드세요."
   },
   "discover": {
     "title": "탐색",
@@ -821,5 +961,103 @@
       "persona2Body": "조직 전반에서 빌드, 결제, 배포를 표준화.",
       "demoIntro": "아래에서 인터랙티브 미리보기를 사용해 보세요."
     }
+  },
+  "voice": {
+    "promptLabel": "무엇을 만들고 싶으신가요?",
+    "listening": "듣는 중…",
+    "start": "음성 입력 시작",
+    "unavailable": "음성 입력을 사용할 수 없음",
+    "unsupported": "이 브라우저는 음성 입력을 지원하지 않습니다.",
+    "error": "음성 인식에 실패했습니다. 요청을 계속 입력할 수 있습니다.",
+    "micBlocked": "마이크를 시작할 수 없습니다. 브라우저 권한을 확인하세요."
+  },
+  "claims": {
+    "planned": {
+      "label": "아직 사용할 수 없음",
+      "explanation": "필요한 증거가 없어 AppForge는 아직 지원을 주장하지 않습니다."
+    },
+    "experimental": {
+      "label": "실험적",
+      "explanation": "증거는 있지만 이 기능은 아직 프로덕션 약속에 적합하지 않습니다."
+    },
+    "structural": {
+      "label": "기반 제공",
+      "explanation": "필요한 구조는 있지만 엔드투엔드 빌드 증거가 불완전합니다."
+    },
+    "buildable": {
+      "label": "빌드 지원",
+      "explanation": "AppForge에 빌드 증거는 있지만 런타임 증거가 아직 완전하지 않습니다."
+    },
+    "runnable": {
+      "label": "실행 가능",
+      "explanation": "생성된 결과에 런타임 증거는 있지만 배포 증거가 아직 완전하지 않습니다."
+    },
+    "deployable": {
+      "label": "배포 가능",
+      "explanation": "배포 증거는 있지만 전체 검증이 아직 끝나지 않았습니다."
+    },
+    "verified": {
+      "label": "검증됨",
+      "explanation": "이 기능에는 최신 검증 증거가 있지만 프로덕션 인증은 받지 않았습니다."
+    },
+    "productionCertified": {
+      "label": "프로덕션 인증됨",
+      "explanation": "어댑터, 리소스, 런타임, 플랫폼의 최신 증거가 프로덕션 인증을 받았습니다."
+    },
+    "regression": {
+      "explanation": "회귀 문제로 이전 주장이 무효가 되었습니다. AppForge는 새 증거가 나올 때까지 이 기능을 하향 조정했습니다."
+    },
+    "quarantined": {
+      "explanation": "이 기능의 증거가 격리되어 있어, 새 검증으로 격리가 해제될 때까지 AppForge는 지원을 주장하지 않습니다."
+    },
+    "versionMismatch": {
+      "explanation": "증거가 공개된 버전과 일치하지 않아 AppForge는 이전 주장을 승계하지 않습니다."
+    },
+    "stale": {
+      "explanation": "증거가 오래되었거나 최신 여부를 알 수 없습니다. AppForge는 새 검증 전까지 주장을 하향 조정했습니다."
+    }
+  },
+  "showcase": {
+    "sectionAria": "AppForge 제품 쇼케이스",
+    "badge": "하나의 아이디어. 무한한 가능성.",
+    "title": "상상에서 창조로.",
+    "lead": "일상적인 언어로 앱, 웹사이트, 소프트웨어, 스마트 도구, AI 기반 경험을 만드세요.",
+    "sublead": "아이디어를 설명하세요. 형태를 갖추는 모습을 지켜보세요. 원하는 모습이 될 때까지 다듬으세요.",
+    "ctaPrimary": "만들기 시작",
+    "ctaSecondary": "무엇을 만들 수 있는지 살펴보기",
+    "imageAlt": "짙은 사파이어 블루 배경 위에 떠 있는 AppForge의 노트북, 태블릿, 스마트폰과 금빛 와이어프레임 및 소프트웨어 화면",
+    "cardTagline": "사업 설명만으로 앱을 기획하고 만들고 다듬습니다.",
+    "cardAction": "빌더 열기"
+  },
+  "capabilities": {
+    "sectionAria": "제품 기능",
+    "badge": "만들 수 있는 제품",
+    "heading": "아이디어를 실제로 작동하는 디지털 제품으로 바꾸세요.",
+    "subheading": "아래 카드를 선택해 구조를 살펴보거나, 편집 가능한 시작 브리프를 빌더에 바로 불러오세요.",
+    "appsTitle": "사람들이 사랑할 다음 앱을 만드세요.",
+    "appsDesc": "사용자를 중심으로 설계된 직관적인 앱으로 아이디어를 바꾸세요.",
+    "appsAction": "앱 만들기",
+    "gamesTitle": "탐험할 가치가 있는 세계를 만드세요.",
+    "gamesDesc": "TrillionEngine의 향후 통합을 통해 게임 아이디어를 실현하세요.",
+    "gamesBadge": "개발 중 (TrillionEngine)",
+    "gamesDisabledNote": "TrillionEngine 통합 예정",
+    "toolsTitle": "일상 업무를 더 쉽게.",
+    "toolsDesc": "업무를 단순하게 하고 시간을 절약하며 반복 작업을 자동화하는 실용적인 디지털 도구를 만드세요.",
+    "toolsAction": "도구 만들기",
+    "softwareTitle": "필요에 맞춰 만든 소프트웨어.",
+    "softwareDesc": "비즈니스, 프로세스, 목표에 맞춰 설계된 맞춤 소프트웨어를 만드세요.",
+    "softwareAction": "소프트웨어 만들기",
+    "websitesTitle": "첫인상을 잊을 수 없게 만드세요.",
+    "websitesDesc": "브랜드를 보여주고 고객과 연결해 주는 아름답고 반응형인 웹사이트를 만드세요.",
+    "websitesAction": "웹사이트 만들기",
+    "agentsTitle": "지능을 일에 활용하세요.",
+    "agentsDesc": "대화하고 정보를 정리하며 지원되는 작업을 자동화하는 AI 어시스턴트와 에이전트를 만드세요.",
+    "agentsAction": "AI 에이전트 만들기",
+    "compareAction": "비교",
+    "compareAria": "두 시작 브리프 비교",
+    "compareHint": "각 브리프에 무엇이 포함되는지 확인하고 원하는 브리프를 빌드 상자에 추가하세요.",
+    "compareIncludes": "이 브리프에 포함된 내용",
+    "compareUse": "이 브리프 사용",
+    "compareClear": "비교 지우기"
   }
 }

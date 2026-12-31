@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Asetukset",
+    "language": "Kieli",
+    "menu": "Valikko",
+    "closeMenu": "Sulje valikko",
+    "dark": "Tumma",
+    "light": "Vaalea",
+    "login": "Kirjaudu sisään",
+    "signUp": "Luo tili",
+    "logout": "Kirjaudu ulos",
+    "dashboard": "Yleiskatsaus",
+    "editor": "Editori",
+    "admin": "Ylläpito",
+    "upgrade": "Päivitä",
+    "trial": "Kokeilujakso ({tier})",
+    "layout": "Asettelu",
+    "layoutAuto": "Automaattinen",
+    "layoutPhone": "Puhelin",
+    "layoutDesktop": "Työpöytä",
+    "pricing": "Hinnoittelu",
+    "languageSearch": "Hae kieliä",
+    "languageEmpty": "Kieliä ei löytynyt",
+    "languageEnglishOnly": "Englanninkielinen teksti",
+    "languageDetected": "Tunnistettu selaimestasi",
+    "languageKeep": "Pidä {language}",
+    "languageSeeAll": "Näytä kaikki kielet",
+    "languageCoverage": "{full} / {total} kieltä täysin käännetty",
+    "languageScriptOnlyCount": "{count} vain kirjoitus",
+    "languageFilterFull": "Vain käännetyt",
+    "languageFilterAll": "Kaikki kielet"
+  },
+  "login": {
+    "confirming": "Vahvistetaan tiliäsi ja valmistellaan AppForge-yhteyttä…",
+    "forgot": "Unohditko salasanan?",
+    "oauthUnavailable": "Tämä kirjautumispalvelu ei ole juuri nyt käytettävissä. Käytä sähköpostia.",
+    "invalidCredentials": "Tätä sähköpostin ja salasanan yhdistelmää ei tunnisteta.",
+    "emailNotConfirmed": "Vahvista ensin sähköpostiosoitteesi. Etsi AppForgen vahvistuslinkki postilaatikostasi ja kirjaudu uudelleen.",
+    "rateLimited": "Liian monta kirjautumisyritystä. Odota hetki ja yritä uudelleen.",
+    "title": "Tervetuloa takaisin",
+    "subtitle": "Kirjaudu sisään luodaksesi sovelluksia ja hallitaksesi työtilaasi.",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "submit": "Kirjaudu sisään",
+    "pending": "Kirjaudutaan...",
+    "failed": "Kirjautuminen epäonnistui.",
+    "newTo": "Uusi AppForgessa?",
+    "createAccount": "Luo tili",
+    "ssoFailed": "Yrityksen SSO-kirjautuminen epäonnistui. Yritä uudelleen tai käytä salasanaa.",
+    "signInWithSso": "Kirjaudu SSO:lla",
+    "ssoUses": "{org} käyttää yrityksen SSO:ta ({provider})."
+  },
+  "signup": {
+    "strength": "Salasanan vahvuus",
+    "verifyNote": "Turvallisuutesi vuoksi lähetämme vahvistuslinkin sähköpostitse ennen ensimmäistä kirjautumista. Jos se ei saavu muutamassa minuutissa, tarkista roskaposti.",
+    "title": "Luo tilisi",
+    "subtitle": "Aloita full-stack-sovellusten rakentaminen tekoälyllä.",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "confirm": "Vahvista salasana",
+    "minChars": "Vähintään 8 merkkiä.",
+    "submit": "Luo tili",
+    "pending": "Luodaan tiliä...",
+    "failed": "Rekisteröityminen epäonnistui.",
+    "mismatch": "Salasanat eivät täsmää.",
+    "hasAccount": "Onko sinulla jo tili?",
+    "logIn": "Kirjaudu sisään",
+    "checkTitle": "Tarkista sähköpostisi",
+    "checkBody": "Lähetimme vahvistuslinkin osoitteeseen {email}. Vahvista osoitteesi ja kirjaudu sitten sisään aloittaaksesi istunnon.",
+    "goToLogin": "Siirry kirjautumiseen"
+  },
+  "pricing": {
+    "trialBadge": "Tutustu ilmaiseksi — maksullinen tekoälylaskenta vaatii hyväksytyn kiintiön",
+    "title": "Valitse suunnitelmasi",
+    "subtitle": "Selkeät kuukausihinnat USD-määräisinä ja rajoitetut sisältyvät krediitit. Monimutkaisempi työ voi vaatia erillisiä, asiakkaan hyväksymiä lisälatauksia. Uudet hinnat ovat valmiina julkaisuun.",
+    "mostPopular": "SUOSITUIN",
+    "currentPlan": "Nykyinen suunnitelma",
+    "startTrial": "Aloita ilmainen kokeilu",
+    "contactSales": "Ota yhteyttä myyntiin",
+    "loading": "Ladataan...",
+    "perMonth": "/kk",
+    "freeName": "Ilmainen",
+    "freeDesc": "Tutustu alustaan ja valmistele tuotekuvaus",
+    "freeF1": "Tuotekuvaus ja laajuusarvio",
+    "freeF2": "Ei luvattua maksullista tekoälykäsittelyä",
+    "freeF3": "Esimerkkejä ja alustan opas",
+    "freeF4": "Yhteisön resurssit",
+    "starterName": "Starter",
+    "starterDesc": "Ensimmäistä todellista tuoteideaa rakentavalle",
+    "starterF1": "Laajuudeltaan määritellyt rakennuspyynnöt mitattujen käyttörajojen puitteissa",
+    "starterF2": "Ohjeellinen sisäisten kolmannen osapuolen kulujen yläraja: 12 USD/kk",
+    "starterF3": "Hyväksytyt mallipohjat ja lähdekoodin vienti",
+    "starterF4": "GitHub-vienti tuen ollessa saatavilla",
+    "starterF5": "Julkaisuapua laajuuden ja toimittajakulujen mukaan",
+    "starterF6": "Krediitit ovat rajallisia; lisärakentaminen voi vaatia erillisen lisälatauksen",
+    "builderName": "Builder",
+    "builderDesc": "Yrittäjille, jotka rakentavat tuotetta tai yritystyökalua",
+    "builderF1": "Kuukausittainen, laajuudeltaan määritelty rakentaminen — ei koskaan rajaton",
+    "builderF2": "Ohjeellinen sisäisten kolmannen osapuolen kulujen yläraja: 35 USD/kk",
+    "builderF3": "Etusijainen ajoitus kapasiteetin mukaan",
+    "builderF4": "Edistyneet integraatiot hinnoitellaan monimutkaisuuden mukaan",
+    "builderF5": "Lähdekoodin vienti ja julkaisuvaihtoehdot",
+    "builderF6": "Lisäkrediitit on ostettava erikseen, jos ne käytetään ennen uusintaa",
+    "studioName": "Studio",
+    "studioDesc": "Tiimeille, jotka rakentavat ja parantavat useita tuotteita",
+    "studioF1": "Rakennuspyynnöt kiinteän mitatun budjetin puitteissa",
+    "studioF2": "Ohjeellinen sisäisten kolmannen osapuolen kulujen yläraja: 95 USD/kk",
+    "studioF3": "Tiimiyhteistyö tuen ollessa saatavilla",
+    "studioF4": "Tietoturva ja SSO arvioidaan sopimuksittain",
+    "studioF5": "Suunniteltu etusijatuki sopimuksen mukaan",
+    "studioF6": "Monimutkaiset rakennukset ja kesken kauden tehtävät lisälataukset vaativat hyväksynnän ja maksun",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Räätälöidyt tekniset ja tietoturvatarpeet vakiintuneille organisaatioille",
+    "enterpriseF1": "Ei rajattomia rakennuksia tai laskentaa; sovitut ylärajat vaaditaan",
+    "enterpriseF2": "Alkaen 2 499 USD/kk; yksilöllinen tarjous vaaditaan",
+    "enterpriseF3": "Yksilöllinen palvelusopimus ja SLA",
+    "enterpriseF4": "Oma infrastruktuuri hinnoitellaan erikseen",
+    "enterpriseF5": "Tukitasot määritellään sopimuksessa",
+    "enterpriseF6": "Ulkoisten toimittajien kulut budjetoidaan ja ilmoitetaan",
+    "buyTitle": "Lisäkrediittien lataukset (erillinen maksu)",
+    "buySubtitle": "Jos krediitit loppuvat ennen seuraavaa kuukausimaksua, voit ostaa niitä erikseen jatkaaksesi rakentamista. Muuten työ keskeytyy, kunnes uusia krediittejä on saatavilla. Lisälataukset eivät koskaan tapahdu automaattisesti. Pakettien koot ovat ehdotuksia ja vaativat lopullisen hyväksynnän.",
+    "packCredits": "{n} krediittiä",
+    "buy": "Osta",
+    "howTitle": "Näin krediitit toimivat",
+    "howIntro": "Suunnitelmassasi on rajoitettu kuukausittainen krediittikiintiö. Rakennukset ja muutokset kuluttavat krediittejä. Jos ne loppuvat ennen seuraavaa kuukausittaista täydennystä, AppForge keskeyttää krediittejä kuluttavan työn, kunnes ostat erillisen lisälatauksen, päivität kelpoiseen suunnitelmaan tai uusia krediittejä tulee saataville.",
+    "planner": "Suunnittelijan krediitit",
+    "coder": "Koodarin krediitit",
+    "reviewer": "Arvioijan krediitit",
+    "howFooter": "Kuukausitilaukset eivät sisällä rajattomia rakennuksia. Monimutkaiset tuotteet voivat vaatia enemmän krediittejä kuin suoraviivainen rakennus. Näet krediittipakettien hinnat ennen ostoa; automaattisia lisälatausmaksuja ei ole.",
+    "creditsNote": "Rakennukset varaavat tällä hetkellä {buildCost} sisäistä krediittiä alkaessaan; Senior Dev -istunnot varaavat {seniorCost}. Lisäkäyttö voi vaatia erikseen maksettavan lisälatauksen myös kuukausimaksujen välillä.",
+    "checkoutNoUrl": "Kassa ei palauttanut maksuosoitetta.",
+    "checkoutFailed": "Kassa epäonnistui",
+    "creditCheckoutFailed": "Krediittien kassa epäonnistui"
+  },
+  "credits": {
+    "title": "Krediitit loppu — työ keskeytetty",
+    "body": "Sinulla on {credits} krediittiä; tämä toiminto tarvitsee {cost} krediittiä, jotta voit {action}. Jatkaaksesi ennen seuraavaa kuukausittaista täydennystä sinun on ostettava lisää krediittejä erikseen tai valittava kelpoinen korkeampi suunnitelma. Muuten työ pysyy keskeytettynä. Automaattisia lisälatausmaksuja ei ole.",
+    "subscribe": "Katso suunnitelmat ja krediittivaihtoehdot",
+    "buyExtra": "Osta krediittejä erikseen (USD)",
+    "actionStartBuild": "aloittaa rakennus"
+  },
+  "footer": {
+    "about": "Tietoja",
+    "tagline": "Tekoälypohjainen sovellusrakentaja AppForgelta — suunnittele, koodaa, arvioi, julkaise.",
+    "product": "Tuote",
+    "company": "Yritys",
+    "help": "Ohjekeskus",
+    "pricing": "Hinnoittelu",
+    "rights": "Kaikki oikeudet pidätetään.",
+    "motionLabel": "Vähennä liikettä",
+    "motionHint": "Poistaa logon kallistuksen, kiillon ja muut animaatiot käytöstä.",
+    "brandProduct": "TrillionAI Tech -tuote.",
+    "brandLocation": "Palmerston North, Uusi-Seelanti.",
+    "copyright": "© {year} TrillionAI Tech. Kaikki oikeudet pidätetään."
+  },
+  "about": {
+    "title": "Tietoja AppForgesta",
+    "body": "AppForge on TrillionAI Techin tekoälypohjainen sovellusrakentaja."
+  },
+  "auth": {
+    "strengthWeak": "Heikko",
+    "strengthFair": "Kohtalainen",
+    "strengthGood": "Hyvä",
+    "strengthStrong": "Vahva",
+    "checkLength": "8+ merkkiä",
+    "checkMixed": "Isoja ja pieniä kirjaimia",
+    "checkNumber": "Numero",
+    "checkSymbol": "Erikoismerkki"
+  },
+  "common": {
+    "orContinueWithEmail": "tai jatka sähköpostilla",
+    "continueWithGoogle": "Jatka Googlella",
+    "continueWithGitHub": "Jatka GitHubilla",
+    "emailInvalid": "Anna kelvollinen sähköpostiosoite.",
+    "showPassword": "Näytä salasana",
+    "hidePassword": "Piilota salasana",
+    "noResults": "Ei tuloksia.",
+    "loading": "Ladataan...",
+    "save": "Tallenna",
+    "cancel": "Peruuta"
+  },
+  "landing": {
+    "metaTitle": "Rakenna full-stack-sovelluksia tekoälyllä",
+    "metaDesc": "AppForge muuttaa ideat tuotantokoodiksi moniagenttiputkilla.",
+    "heroTitle": "Rakenna tuote, joka sinulla on mielessä. Kuvaile se.",
+    "heroSubtitle": "Muuta ideasi todellisuudeksi arkikielellä. Ohjelmointikokemusta ei tarvita.",
+    "ctaPrimary": "Rakenna AppForgella",
+    "ctaSecondary": "Katso hinnat ennen aloittamista",
+    "allFeatures": "Tutustu kaikkiin ominaisuuksiin",
+    "viewPlans": "Vertaa suunnitelmia",
+    "heroEyebrow": "Ideasi. Seuraava tuotteesi.",
+    "heroPlaceholder": "Kuvaile, mitä haluat rakentaa…",
+    "heroHelper": "Ideasi tallennetaan tähän istuntoon. Luo tili, kun olet valmis rakentamaan.",
+    "heroChip1": "Kirjoita tai puhu ideasi",
+    "heroChip2": "Lähdekoodi pysyy sinulla",
+    "daylightLabel": "Valaistus",
+    "daylightSunrise": "Auringonnousu",
+    "daylightDay": "Päivä",
+    "daylightNight": "Yö",
+    "daylightHint": "Liu'uta muuttaaksesi hero-osan valaistusta.",
+    "daylightPresetsLabel": "Siirry vuorokaudenaikaan",
+    "daylightAutoHint": "Seuraa paikallista aikaasi — muuta liukusäätimellä.",
+    "viewPlan": "Näytä suunnitelma",
+    "viewTopUps": "Näytä krediittien lisälataukset",
+    "flowLabel": "Ideasta julkaisuun",
+    "flowStep1Title": "Kuvaile se",
+    "flowStep1Body": "Kirjoita tai sano, mitä haluat, tavallisella kielellä.",
+    "flowStep2Title": "AppForge rakentaa",
+    "flowStep2Body": "AppForge suunnittelee, rakentaa ja tarkistaa projektisi.",
+    "flowStep3Title": "Esikatsele ja hio",
+    "flowStep3Body": "Katso luotu projekti rakennustyötilassa ja pyydä muutoksia.",
+    "flowStep4Title": "Julkaise, kun olet valmis",
+    "flowStep4Body": "Julkaise tai vie, kun projektisi on valmis. Sovelluskaupan julkaisut vaativat lisätarkistuksia.",
+    "powerTitle": "Voimaa pinnan alla. Yksinkertaisuutta päällä.",
+    "powerSubtitle": "Aloita ideasta. Tutustu työkaluihin tuotteen kasvaessa.",
+    "pricingHeading": "Selkeät hinnat ennen sitoutumista",
+    "pricingSubheading": "Näe kuukausihinta, sisältyvä rakennuskiintiö, laskentakrediitit ja kaikki suunnitelman edut ennen aloittamista.",
+    "suggestion1": "Rakenna varaussovellus yritykselleni",
+    "suggestion2": "Luo asiakasportaali tilauksilla",
+    "suggestion3": "Tee mobiilisovellus ja verkkohallintapaneeli",
+    "costBadge": "EI PIILOTETTUJA RAKENNUSKULUJA",
+    "costTitle": "Tiedä, mitä rakennuksesi voi maksaa",
+    "costBody": "Tilauksesi sisältää kuukausittaisen rakennuskiintiön ja laskentakrediittejä. Tavallinen rakennus varaa tällä hetkellä {buildCost} krediittiä alkaessaan. Suoraviivaiset tuotteet on suunniteltu mahtumaan normaaliin rakennusvirtaan, mutta kaikki tuotteet eivät vaadi samaa työmäärää.",
+    "costBody2": "Monimutkaisemmat tuotteet voivat vaatia lisää rakennusiteraatioita, lisää tekoälytyötä, asiantuntija- tai Senior Dev -istuntoja, suurempia integraatioita tai enemmän laskentaa kuin tavallinen rakennus. Jos krediitit loppuvat ennen seuraavaa kuukausittaista tilausmaksua, sinun on ostettava lisäkrediittejä erikseen jatkaaksesi heti. Muuten rakennuksesi keskeytyy, kunnes uusia krediittejä on saatavilla tai valitset kelpoisen korkeamman suunnitelman. Tilaukset eivät lupaa rajattomasti valmiita tuotteita.",
+    "promiseTitle": "Hintalupauksemme",
+    "promise1": "Suunnitelmien vakiohinnat ja sisältyvät krediitit näytetään ennen tilaamista.",
+    "promise2": "Sisältyvät krediitit ovat rajallisia. Saatat joutua ostamaan lisäkrediittejä kuukausimaksujen välillä.",
+    "promise3": "Jatkaaksesi heti krediittien loputtua sinun on maksettava erikseen riittävästi krediittejä. Muuten työ keskeytyy, kunnes uusia krediittejä on saatavilla.",
+    "promise4": "Lisälataukset ovat vain asiakkaan hyväksymiä ostoja: ei piilomaksuja eikä automaattisia lisälatausmaksuja.",
+    "heroTitleLine1": "Sinä kuvailet.",
+    "heroTitleLine2": "Meidän AI rakentaa.",
+    "capabilitiesLabel": "Mitä voit rakentaa AppForgella",
+    "capabilityApps": "Sovellukset",
+    "capabilityGames": "Pelit",
+    "capabilityTools": "Työkalut",
+    "capabilitySoftware": "Ohjelmistot",
+    "capabilityWebsites": "Verkkosivut",
+    "capabilityAgents": "AI-agentit",
+    "capabilityGamesNote": "Kehitteillä",
+    "capabilityGamesHint": "Pelinkehitys TrillionEnginellä on vielä kehitteillä. Selainpelin voit rakentaa jo tänään.",
+    "starterApps": "Rakenna yritykselleni sovellus, jossa asiakkaat voivat rekisteröityä, selata palveluitani ja varata ajan.",
+    "starterGames": "Rakenna selainpeli, jossa on näppäimistö- ja kosketusohjaus, pistelaskuri ja uudelleenkäynnistyspainike.",
+    "starterTools": "Rakenna sisäinen työkalu, jossa tiimini kirjaa työt, seuraa niiden tilaa ja vie CSV-raportin.",
+    "starterSoftware": "Rakenna pieni yritysjärjestelmä, jossa on asiakkaat, laskut ja kuukausitulon kojelauta.",
+    "starterWebsites": "Rakenna yritykselleni ammattimainen verkkosivusto, jossa on etusivu, palvelut, hinnat, suositukset ja yhteydenottolomake.",
+    "starterAgents": "Rakenna AI-avustaja, joka vastaa yritystäni koskeviin kysymyksiin omista asiakirjoistani ja siirtää keskustelun ihmiselle, kun se on epävarma.",
+    "quickTitle": "Nopeat parannukset",
+    "quickHint": "Lisää parannus toimeksiantoosi. Mitään ei rakenneta ennen kuin painat Luo.",
+    "quickItems": {
+      "design": {
+        "label": "Paranna kokonaisilmettä",
+        "prompt": "Käy läpi nykyinen käyttöliittymä ja paranna visuaalista hierarkiaa, typografiaa, välistyksiä, kohdistusta, värien johdonmukaisuutta ja ammattimaista vaikutelmaa. Säilytä brändi-identiteetti, asiakastiedot ja nykyinen toiminnallisuus."
+      },
+      "mobile": {
+        "label": "Paranna mobiiliasettelua",
+        "prompt": "Tarkista sovellus mobiilinäytön kokoisena. Korjaa ylivuotava sisältö, päällekkäiset komponentit, navigointiongelmat, typografia, välistykset ja kosketusohjaimet. Säilytä toiminnallisuus ja työpöytäasettelut ja testaa muutokset tuetuilla näyttöko'oilla."
+      },
+      "hero": {
+        "label": "Animoi pääosio",
+        "prompt": "Lisää hienovaraiset, peräkkäiset sisääntuloanimaatiot etusivun otsikkoon, kuvaukseen ja ensisijaisiin painikkeisiin. Säilytä nopea lataus, luettavuus ja saavutettavuus. Kunnioita vähennetyn liikkeen asetusta ja vältä asettelun siirtymistä."
+      },
+      "navigation": {
+        "label": "Lisää kiinnittyvä navigointi",
+        "prompt": "Toteuta kompakti, responsiivinen navigointipalkki, joka pysyy käytettävissä vieritettäessä. Säilytä nykyiset navigointikohteet ja varmista, ettei se peitä sisältöä tai haittaa mobiiliohjaimia."
+      },
+      "speed": {
+        "label": "Paranna suorituskykyä",
+        "prompt": "Tunnista projektin mitattavat suorituskykyongelmat. Optimoi tarpeeton renderöinti, kuvien toimitus, resurssien lataus ja tehottomat pyynnöt. Säilytä toiminnallisuus ja osoita parannukset ennen ja jälkeen -mittauksilla."
+      },
+      "accessibility": {
+        "label": "Paranna saavutettavuutta",
+        "prompt": "Paranna käyttöliittymän saavutettavuutta: näppäimistönavigointi, näkyvät kohdistustilat, lomakkeiden nimikkeet, värikontrasti ja ruudunlukijan ilmoitukset. Säilytä nykyinen ulkoasu ja toiminnallisuus."
+      }
+    },
+    "aboutEyebrow": "Tietoja AppForgesta",
+    "aboutHeading1": "Sinun mielikuvituksesi.",
+    "aboutHeading2": "Meidän tekniikkamme.",
+    "aboutP1": "AppForge on tekoälypohjainen kehitysalusta, joka muuttaa ideat verkkosivuiksi, sovelluksiksi ja toimivaksi ohjelmistoksi.",
+    "aboutP2": "Kuvaile omin sanoin, mitä haluat luoda. AppForge auttaa rakentamaan, esikatselemaan, hiomaan ja valmistelemaan tuotteen julkaisuun.",
+    "aboutP3": "Aloitatpa ensimmäistä yritystä, kehitätkö olemassa olevaa yritystä tai luot seuraavaa ohjelmistotuotetta, AppForge tuo kehityksen ulottuvillesi.",
+    "aboutClose1": "Sinä tuot idean.",
+    "aboutClose2": "AppForge auttaa rakentamaan sen.",
+    "aboutCardDescribeTitle": "Kuvaile",
+    "aboutCardDescribeBody": "Kerro AppForgelle, mitä haluat luoda.",
+    "aboutCardBuildTitle": "Rakenna",
+    "aboutCardBuildBody": "Muuta ohjeet toimivaksi ohjelmistoksi.",
+    "aboutCardImproveTitle": "Paranna",
+    "aboutCardImproveBody": "Hio tuotetta yksinkertaisissa keskusteluissa.",
+    "aboutCta": "Aloita rakentaminen",
+    "faqHeading": "Kysymyksiä? Selkeitä vastauksia.",
+    "faqSubheading": "Kaikki mitä tarvitset seuraavan tuotteesi luomiseen, parantamiseen ja julkaisemiseen AppForgella.",
+    "faqContact": "Ota yhteyttä AppForgeen",
+    "faqQ1": "Mitä voin rakentaa AppForgella?",
+    "faqA1": "Verkkosivuja, verkkosovelluksia, sisäisiä työkaluja ja yritysohjelmistoja. Kuvaile tuote arkikielellä – AppForge suunnittelee, rakentaa ja näyttää toimivan esikatselun.",
+    "faqQ2": "Miten rakennuskrediitit toimivat?",
+    "faqA2": "Jokaisessa tilauksessa on kuukausittainen krediittikiintiö, ja rakennus varaa krediittejä alkaessaan. Jos ne loppuvat ennen kuukausittaista täydennystä, työ keskeytyy, kunnes ostat erillisen lisäpaketin tai uusia krediittejä on saatavilla. Täydennykset eivät ole koskaan automaattisia.",
+    "faqQ3": "Voinko viedä lähdekoodini?",
+    "faqA3": "Kyllä. Projekti voidaan viedä lähdekoodina, joka jää sinulle, joten luomasi ohjelmisto ei jää AppForgeen.",
+    "faqQ4": "Miten otan yhteyttä tukeen?",
+    "faqA4": "Kirjoita osoitteeseen hello@trillionaitech.com, niin TrillionAI Techin tiimi vastaa. Mainitse projektin nimi, jotta löydämme työtilasi nopeasti.",
+    "templatesTitle": "Aloita mallista",
+    "templatesHint": "Lisää aloitusbriefin kenttään — mitään ei rakenneta ennen lähetystä.",
+    "templatesUse": "Käytä mallia",
+    "templatesPrev": "Edelliset mallit",
+    "templatesNext": "Seuraavat mallit",
+    "template1Name": "Yrityssivusto",
+    "template1Brief": "Rakenna moderni yrityssivusto, jossa on hero-osio, palvelut, asiakaspalautteet, yhteydenottolomake ja alatunniste. Nopea ja mobiiliystävällinen.",
+    "template2Name": "Verkkokauppa",
+    "template2Brief": "Rakenna verkkokauppa, jossa on tuoteluettelo, tuotesivut, ostoskori ja kassa sekä ylläpitonäkymä varastolle ja tilauksille.",
+    "template3Name": "Varaussovellus",
+    "template3Brief": "Rakenna varaussovellus, jossa on palveluluettelo, kalenteri vapaista ajoista, asiakastiedot ja vahvistussähköpostit.",
+    "template4Name": "Asiakaspaneeli",
+    "template4Brief": "Rakenna asiakaspaneeli, jossa on turvallinen kirjautuminen, avainluvut, haettava taulukko ja tilin asetukset.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Rakenna portfoliosivusto, jossa on projektigalleria, case-sivut, tietoa-osio ja yhteydenottolomake."
+  },
+  "settings": {
+    "title": "Asetukset",
+    "displayName": "Näyttönimi",
+    "email": "Sähköposti",
+    "tabs": {
+      "account": "Tili",
+      "security": "Turvallisuus",
+      "notifications": "Ilmoitukset",
+      "billing": "Laskutus",
+      "language": "Kieli"
+    }
+  },
+  "help": {
+    "title": "Ohjekeskus",
+    "subtitle": "Oppaat, laskutus, julkaisu ja agentit",
+    "search": "Hae ohjeartikkeleita…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Aloittaminen",
+        "body": "Luo tili, tee ensimmäinen rakennus ja julkaise."
+      },
+      "billing": {
+        "title": "Laskutus ja krediitit",
+        "body": "Suunnitelmat, kokeilujaksot, krediittipaketit ja keskeytetyt rakennukset."
+      },
+      "deploy": {
+        "title": "Julkaisu ja hosting",
+        "body": "Hosting, ympäristömuuttujat ja kunnon tarkistukset."
+      },
+      "agents": {
+        "title": "Tekoälyagentit",
+        "body": "Planner-, Coder-, Reviewer- ja Senior Dev -työnkulut."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Sivua ei löytynyt",
+    "body": "Etsimääsi sivua ei ole tai se on siirretty.",
+    "home": "Takaisin etusivulle"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Hae komentoja…",
+    "notifications": "Ilmoitukset",
+    "profile": "Profiili",
+    "signInPrompt": "Kirjaudu sisään nähdäksesi sovelluksesi.",
+    "signIn": "Kirjaudu sisään",
+    "currentPlan": "Nykyinen suunnitelma",
+    "active": "Aktiivinen",
+    "buildsThisMonth": "Rakennukset tässä kuussa",
+    "credits": "Krediitit",
+    "getCredits": "Hanki krediittejä",
+    "upgrade": "Päivitä",
+    "myApps": "Omat sovellukset",
+    "redeemCode": "Lunasta koodi",
+    "newApp": "Uusi sovellus",
+    "noApps": "Et ole vielä luonut sovelluksia.",
+    "createFirst": "Luo ensimmäinen sovelluksesi",
+    "viewBuild": "Näytä rakennus",
+    "improve": "Paranna",
+    "newBuild": "Uusi rakennus",
+    "stats": {
+      "totalBuilds": "Rakennukset yhteensä",
+      "successful": "Onnistuneet",
+      "successRate": "Onnistumisaste",
+      "deploys": "Julkaisut"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Moniagenttinen orkestraattori",
+      "hero": "Agentit Planner, Coder ja Reviewer työskentelevät rinnakkain, jotta sovelluksesi valmistuu nopeammin."
+    },
+    "livePreview": {
+      "title": "Live-esikatselu",
+      "hero": "Katso, miten sovelluksesi päivittyy reaaliajassa agenttien kirjoittaessa koodia — työpöytä- ja mobiilinäkymässä."
+    },
+    "deploy": {
+      "title": "Julkaisu yhdellä klikkauksella",
+      "hero": "Julkaise omalle hostingillesi kunnon tarkistuksilla ja palautustuella."
+    },
+    "databaseWizard": {
+      "title": "Tietokantaohjelmisto",
+      "hero": "Ota Postgres käyttöön, aja migraatiot ja kytke tunnistautuminen minuuteissa."
+    },
+    "templates": {
+      "title": "Mallipohjakirjasto",
+      "hero": "Aloita tuotantovalmiista pohjista SaaS-tuotteisiin, paneeleihin ja muuhun."
+    },
+    "onboardingAssistant": {
+      "title": "Tekoälypohjainen käyttöönottoavustaja",
+      "hero": "Opastettu käyttöönotto stackisi, tavoitteidesi ja kokemuksesi mukaan."
+    }
+  },
+  "voice": {
+    "promptLabel": "Mitä haluat rakentaa?",
+    "listening": "Kuuntelee…",
+    "start": "Aloita puhesyöttö",
+    "unavailable": "Puhesyöttö ei ole käytettävissä",
+    "unsupported": "Tämä selain ei tue puhesyöttöä.",
+    "error": "Puheentunnistus epäonnistui. Voit silti kirjoittaa pyyntösi.",
+    "micBlocked": "Mikrofonia ei voitu käynnistää. Tarkista selaimen käyttöoikeudet."
+  },
+  "claims": {
+    "planned": {
+      "label": "Ei vielä saatavilla",
+      "explanation": "Tarvittavat todisteet puuttuvat, joten AppForge ei vielä väitä tukea."
+    },
+    "experimental": {
+      "label": "Kokeellinen",
+      "explanation": "Todisteita on, mutta ominaisuus ei ole valmis tuotantolupaukseen."
+    },
+    "structural": {
+      "label": "Perusta saatavilla",
+      "explanation": "Tarvittava rakenne on olemassa, mutta päästä päähän -build-todisteet ovat puutteellisia."
+    },
+    "buildable": {
+      "label": "Build-tuki",
+      "explanation": "AppForgella on build-todisteita, mutta ajonaikaiset todisteet eivät ole vielä täydellisiä."
+    },
+    "runnable": {
+      "label": "Ajettava",
+      "explanation": "Luotu tulos sisältää ajonaikaisia todisteita, mutta käyttöönottotodisteet eivät ole vielä täydellisiä."
+    },
+    "deployable": {
+      "label": "Käyttöön otettava",
+      "explanation": "Käyttöönottotodisteita on, mutta täydellinen varmennus ei ole valmis."
+    },
+    "verified": {
+      "label": "Varmennettu",
+      "explanation": "Ominaisuudella on ajantasaiset varmennustodisteet, mutta se ei ole tuotantosertifioitu."
+    },
+    "productionCertified": {
+      "label": "Tuotantosertifioitu",
+      "explanation": "Ajantasaiset todisteet sovittimesta, resursseista, ajonaikaisuudesta ja alustasta on tuotantosertifioitu."
+    },
+    "regression": {
+      "explanation": "Regressio mitätöi aiemman väitteen. AppForge on laskenut tämän ominaisuuden tasoa, kunnes tuoreita todisteita on."
+    },
+    "quarantined": {
+      "explanation": "Ominaisuuden todisteet ovat karanteenissa, joten AppForge ei väitä tukea ennen kuin uusi varmennus purkaa karanteenin."
+    },
+    "versionMismatch": {
+      "explanation": "Todisteet eivät vastaa ilmoitettua versiota, joten AppForge ei peri aiempaa väitettä."
+    },
+    "stale": {
+      "explanation": "Todisteet ovat vanhentuneita tai niiden tuoreus on tuntematon. AppForge on laskenut väitteen tasoa uuteen varmennukseen asti."
+    }
+  },
+  "showcase": {
+    "sectionAria": "AppForge-tuote-esittely",
+    "badge": "YKSI IDEA. LOPUTTOMAT MAHDOLLISUUDET.",
+    "title": "Mielikuvituksesta toteutukseksi.",
+    "lead": "Rakenna sovelluksia, verkkosivuja, ohjelmistoja, älykkäitä työkaluja ja AI-kokemuksia arkikielellä.",
+    "sublead": "Kuvaile ideasi. Katso, miten se saa muodon. Hio sitä, kunnes se tuntuu oikealta.",
+    "ctaPrimary": "Aloita rakentaminen",
+    "ctaSecondary": "Tutustu siihen, mitä voit luoda",
+    "imageAlt": "AppForge-leijuvat kannettava, tabletti ja älypuhelin kultaisin kehyksin ja ohjelmistokäyttöliittymin keskiyön safiirinsinisellä",
+    "cardTagline": "Suunnittele, rakenna ja hio sovelluksia liiketoimintakuvauksesta.",
+    "cardAction": "Avaa rakentaja"
+  },
+  "capabilities": {
+    "sectionAria": "Tuotteen ominaisuudet",
+    "badge": "TUOTTEITA, JOITA VOIT RAKENTAA",
+    "heading": "Muuta ideat toimiviksi digitaalisiksi tuotteiksi.",
+    "subheading": "Valitse kortti alta tutustuaksesi sen rakenteeseen tai ladataksesi muokattavan aloituskuvauksen suoraan rakentajaan.",
+    "appsTitle": "Rakenna seuraava sovellus, jota ihmiset rakastavat.",
+    "appsDesc": "Muuta ideasi intuitiiviseksi sovellukseksi, joka on suunniteltu sen käyttäjien ympärille.",
+    "appsAction": "Rakenna sovellus",
+    "gamesTitle": "Luo maailmoja, joita kannattaa tutkia.",
+    "gamesDesc": "Herätä peli-ideasi eloon TrillionEnginen tulevalla integraatiolla.",
+    "gamesBadge": "Kehitteillä (TrillionEngine)",
+    "gamesDisabledNote": "TrillionEngine-integraatio tulossa",
+    "toolsTitle": "Tee arjen tehtävistä helpompia.",
+    "toolsDesc": "Luo käytännöllisiä digitaalisia työkaluja, jotka yksinkertaistavat työtä, säästävät aikaa ja automatisoivat toistuvia prosesseja.",
+    "toolsAction": "Rakenna työkalu",
+    "softwareTitle": "Tarpeidesi ympärille rakennettu ohjelmisto.",
+    "softwareDesc": "Luo räätälöityä ohjelmistoa liiketoimintasi, prosessiesi ja tavoitteidesi ympärille.",
+    "softwareAction": "Rakenna ohjelmisto",
+    "websitesTitle": "Tee ensivaikutelmastasi unohtumaton.",
+    "websitesDesc": "Luo kauniita ja responsiivisia verkkosivuja, jotka esittelevät brändisi ja yhdistävät sinut asiakkaisiin.",
+    "websitesAction": "Rakenna verkkosivu",
+    "agentsTitle": "Laita älykkyys töihin.",
+    "agentsDesc": "Luo AI-avustajia ja agentteja, jotka viestivät, järjestävät tietoa ja automatisoivat tuettuja tehtäviä.",
+    "agentsAction": "Rakenna AI-agentti",
+    "compareAction": "Vertaa",
+    "compareAria": "Kahden aloituskuvauksen vertailu",
+    "compareHint": "Katso, mitä kukin kuvaus kattaa, ja lisää haluamasi rakennuskenttään.",
+    "compareIncludes": "Mitä tämä kuvaus sisältää",
+    "compareUse": "Käytä tätä kuvausta",
+    "compareClear": "Tyhjennä vertailu"
+  }
+}

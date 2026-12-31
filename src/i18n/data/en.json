@@ -18,7 +18,17 @@
     "layoutAuto": "Auto",
     "layoutPhone": "Phone",
     "layoutDesktop": "Desktop",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "languageSearch": "Search languages",
+    "languageEmpty": "No languages found",
+    "languageEnglishOnly": "English text",
+    "languageDetected": "Detected from your browser",
+    "languageKeep": "Keep {language}",
+    "languageSeeAll": "See all languages",
+    "languageCoverage": "{full} of {total} languages fully translated",
+    "languageScriptOnlyCount": "{count} script-only",
+    "languageFilterFull": "Fully translated only",
+    "languageFilterAll": "All languages"
   },
   "home": {
     "tagline": "Build full-stack web apps with AI. Describe your idea, get production code.",
@@ -182,7 +192,12 @@
     "company": "Company",
     "help": "Help Center",
     "pricing": "Pricing",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "motionLabel": "Reduce motion",
+    "motionHint": "Turns off the logo tilt, sheen and other animations.",
+    "brandProduct": "A TrillionAI Tech product.",
+    "brandLocation": "Palmerston North, New Zealand.",
+    "copyright": "© {year} TrillionAI Tech. All rights reserved."
   },
   "about": {
     "title": "About AppForge",
@@ -246,7 +261,132 @@
       "q2A": "Yes — export to GitHub and deploy to Fly.io or Vercel anytime.",
       "q3": "How do credits work?",
       "q3A": "Each build phase consumes credits. Unused credits roll over for 30 days."
-    }
+    },
+    "heroEyebrow": "Your idea. Your next product.",
+    "heroPlaceholder": "Describe what you want to build…",
+    "heroHelper": "Your idea is saved in this session. Create an account when you are ready to build.",
+    "heroChip1": "Type or speak your idea",
+    "heroChip2": "Keep your source code",
+    "daylightLabel": "Daylight",
+    "daylightSunrise": "Sunrise",
+    "daylightDay": "Day",
+    "daylightNight": "Night",
+    "daylightHint": "Slide to change the hero lighting.",
+    "daylightPresetsLabel": "Jump to a time of day",
+    "daylightAutoHint": "Following your local time — move the slider to override.",
+    "viewPlan": "View plan",
+    "viewTopUps": "View credit top-ups",
+    "flowLabel": "From idea to launch",
+    "flowStep1Title": "Describe it",
+    "flowStep1Body": "Type or speak what you want in normal language.",
+    "flowStep2Title": "AppForge builds",
+    "flowStep2Body": "AppForge plans, builds, and checks your project.",
+    "flowStep3Title": "Preview and refine",
+    "flowStep3Body": "See your generated project in the build workspace and ask for changes.",
+    "flowStep4Title": "Publish when ready",
+    "flowStep4Body": "Deploy or export when your project is ready. App-store releases need additional checks.",
+    "powerTitle": "Power underneath. Simplicity on top.",
+    "powerSubtitle": "Start with an idea. Explore the tools as your product grows.",
+    "pricingHeading": "Clear prices before you commit",
+    "pricingSubheading": "See the standard monthly price, included build allowance, compute credits, and full plan benefits before you start.",
+    "suggestion1": "Build a booking app for my business",
+    "suggestion2": "Create a customer portal with subscriptions",
+    "suggestion3": "Make a mobile app and web dashboard",
+    "costBadge": "NO HIDDEN BUILD-COST SURPRISES",
+    "costTitle": "Know what your build can cost",
+    "costBody": "Your subscription includes a monthly build allowance and compute credits. A standard full build currently reserves {buildCost} credits when it starts. Straightforward products are designed to fit the normal build flow, but not every product requires the same amount of work.",
+    "costBody2": "More complex products can require extra build iterations, additional AI work, specialist or Senior Dev sessions, larger integrations, or more compute than a standard build. If you run out of credits before your next monthly subscription payment, you must buy extra top-up credits separately to keep building right away. Otherwise your build pauses until new credits become available, or you choose an eligible higher plan. Subscriptions do not promise unlimited completed products.",
+    "promiseTitle": "Our pricing promise",
+    "promise1": "Standard plan prices and included credits are shown before you subscribe.",
+    "promise2": "Included credits are limited. You may need to buy extra top-up credits between your monthly subscription payments.",
+    "promise3": "To continue immediately after running out, you must pay separately for enough credits. Otherwise work pauses until credits become available again.",
+    "promise4": "Top-ups are customer-approved purchases only: no hidden charges and no automatic top-up payments.",
+    "heroTitleLine1": "You describe it.",
+    "heroTitleLine2": "Our AI builds it.",
+    "capabilitiesLabel": "What you can build with AppForge",
+    "capabilityApps": "Apps",
+    "capabilityGames": "Games",
+    "capabilityTools": "Tools",
+    "capabilitySoftware": "Software",
+    "capabilityWebsites": "Websites",
+    "capabilityAgents": "AI Agents",
+    "capabilityGamesNote": "In development",
+    "capabilityGamesHint": "TrillionEngine game development is still in development. You can build a browser game today.",
+    "starterApps": "Build an app for my business where customers can sign up, browse my services and book an appointment.",
+    "starterGames": "Build a browser game with keyboard and touch controls, a score counter and a restart button.",
+    "starterTools": "Build an internal tool where my team can record jobs, track their status and export a CSV report.",
+    "starterSoftware": "Build a small business system with customers, invoices and a dashboard showing monthly revenue.",
+    "starterWebsites": "Build a professional website for my business with a homepage, services, pricing, testimonials and a contact form.",
+    "starterAgents": "Build an AI assistant that answers questions about my business from my own documents and hands over to a person when it is unsure.",
+    "quickTitle": "Quick improvements",
+    "quickHint": "Add an improvement to your brief. Nothing is built until you press Build.",
+    "quickItems": {
+      "design": {
+        "label": "Improve overall design",
+        "prompt": "Review the current interface and improve its visual hierarchy, typography, spacing, alignment and colour consistency. Preserve the existing brand identity, customer data and application functionality."
+      },
+      "mobile": {
+        "label": "Improve mobile layout",
+        "prompt": "Review the current application across mobile screen sizes. Correct overflowing content, overlapping components, navigation problems, typography, spacing and touch controls. Preserve existing functionality and desktop layouts, then test the changes across supported mobile viewports."
+      },
+      "hero": {
+        "label": "Animate hero content",
+        "prompt": "Apply refined sequential entrance animations to the homepage headline, supporting description and primary action buttons. Maintain fast loading, readability and accessibility. Respect reduced-motion preferences and avoid layout movement."
+      },
+      "navigation": {
+        "label": "Add sticky navigation",
+        "prompt": "Implement a compact responsive navigation header that remains accessible while scrolling. Preserve existing navigation destinations and ensure it does not obscure page content or interfere with mobile controls."
+      },
+      "speed": {
+        "label": "Improve performance",
+        "prompt": "Identify measurable performance bottlenecks in the current project. Optimise unnecessary rendering, image delivery, asset loading and inefficient requests. Preserve functionality and report verified improvements using before-and-after measurements."
+      },
+      "accessibility": {
+        "label": "Improve accessibility",
+        "prompt": "Improve accessibility across the current interface: keyboard navigation, visible focus states, form labels, colour contrast and screen-reader announcements. Preserve the existing visual design and functionality."
+      }
+    },
+    "aboutEyebrow": "About AppForge",
+    "aboutHeading1": "Your imagination.",
+    "aboutHeading2": "Our engineering.",
+    "aboutP1": "AppForge is an AI-powered development platform designed to turn ideas into websites, applications and working software.",
+    "aboutP2": "Describe what you want to create in your own words. AppForge helps you build, preview, refine and prepare your product for launch.",
+    "aboutP3": "Whether you are starting your first business, developing an existing company or creating your next software product, AppForge puts the development process within reach.",
+    "aboutClose1": "You bring the idea.",
+    "aboutClose2": "AppForge helps you build it.",
+    "aboutCardDescribeTitle": "Describe",
+    "aboutCardDescribeBody": "Tell AppForge what you want to create.",
+    "aboutCardBuildTitle": "Build",
+    "aboutCardBuildBody": "Turn your instructions into working software.",
+    "aboutCardImproveTitle": "Improve",
+    "aboutCardImproveBody": "Refine your product through simple conversations.",
+    "aboutCta": "Start Building",
+    "faqHeading": "Questions? Straight answers.",
+    "faqSubheading": "Everything you need to know about creating, improving and launching your next product with AppForge.",
+    "faqContact": "Contact AppForge",
+    "faqQ1": "What can I build with AppForge?",
+    "faqA1": "Websites, web applications, internal tools and business software. Describe the product in everyday language and AppForge plans it, builds it and shows you a working preview.",
+    "faqQ2": "How do build credits work?",
+    "faqA2": "Every plan includes a monthly credit allowance, and a build reserves credits when it starts. If you run out before your next monthly refill, work pauses until you buy a separate top-up or new credits become available. Top-ups are never automatic.",
+    "faqQ3": "Can I export my source code?",
+    "faqA3": "Yes. Your project can be exported as source code that you keep, so the software you create is never locked into AppForge.",
+    "faqQ4": "How do I contact support?",
+    "faqA4": "Email hello@trillionaitech.com and a member of the TrillionAI Tech team will reply. Include your project name so we can find your workspace quickly.",
+    "templatesTitle": "Start from a template",
+    "templatesHint": "Adds a starter brief to your box — nothing is built until you submit.",
+    "templatesUse": "Use template",
+    "templatesPrev": "Previous templates",
+    "templatesNext": "Next templates",
+    "template1Name": "Business website",
+    "template1Brief": "Build a modern business website with a hero section, services, testimonials, a contact form and a footer. Make it fast and mobile-friendly.",
+    "template2Name": "Online store",
+    "template2Brief": "Build an online store with a product catalogue, product pages, a cart and checkout, plus an admin view for stock and orders.",
+    "template3Name": "Booking app",
+    "template3Brief": "Build a booking app with a service list, a calendar of available time slots, customer details and confirmation emails.",
+    "template4Name": "Customer dashboard",
+    "template4Brief": "Build a customer dashboard with secure sign-in, key metrics, a searchable data table and account settings.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Build a portfolio website with a project gallery, case study pages, an about section and a contact form."
   },
   "discover": {
     "title": "Discover",
@@ -821,5 +961,103 @@
       "builds": "+15%",
       "deploys": "+5%"
     }
+  },
+  "voice": {
+    "promptLabel": "What do you want to build?",
+    "listening": "Listening…",
+    "start": "Start voice input",
+    "unavailable": "Voice input unavailable",
+    "unsupported": "Voice input is not supported by this browser",
+    "error": "Voice recognition failed. You can still type your request.",
+    "micBlocked": "Microphone could not start. Check your browser permissions."
+  },
+  "claims": {
+    "planned": {
+      "label": "Not yet available",
+      "explanation": "Required evidence is missing, so AppForge does not claim support yet."
+    },
+    "experimental": {
+      "label": "Experimental",
+      "explanation": "Evidence exists, but this capability is not ready for a production promise."
+    },
+    "structural": {
+      "label": "Foundation available",
+      "explanation": "The required structure exists, but end-to-end build evidence is incomplete."
+    },
+    "buildable": {
+      "label": "Build support",
+      "explanation": "AppForge has build evidence, but runtime evidence is not yet complete."
+    },
+    "runnable": {
+      "label": "Runnable",
+      "explanation": "The generated result has runtime evidence, but deployment evidence is not yet complete."
+    },
+    "deployable": {
+      "label": "Deployable",
+      "explanation": "Deployment evidence exists, but full verification is not yet complete."
+    },
+    "verified": {
+      "label": "Verified",
+      "explanation": "The capability has current verification evidence, but is not production-certified."
+    },
+    "productionCertified": {
+      "label": "Production certified",
+      "explanation": "Current adapter, resource, runtime and platform evidence is production-certified."
+    },
+    "regression": {
+      "explanation": "A regression invalidated the previous claim. AppForge has downgraded this capability until fresh evidence passes."
+    },
+    "quarantined": {
+      "explanation": "Capability evidence is quarantined, so AppForge does not claim support until the quarantine is cleared by fresh verification."
+    },
+    "versionMismatch": {
+      "explanation": "Capability evidence does not match the advertised version, so AppForge does not inherit the previous claim."
+    },
+    "stale": {
+      "explanation": "Capability evidence is stale or its freshness is unknown. AppForge has downgraded the claim until fresh verification passes."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Featured AppForge Product Showcase",
+    "badge": "ONE IDEA. ENDLESS POSSIBILITIES.",
+    "title": "From imagination to creation.",
+    "lead": "Build apps, websites, software, intelligent tools and AI-powered experiences using everyday language.",
+    "sublead": "Describe your idea. Watch it take shape. Refine it until it feels right.",
+    "ctaPrimary": "Start Building",
+    "ctaSecondary": "Explore What You Can Create",
+    "imageAlt": "AppForge floating laptop, tablet and smartphone with golden wireframes and software interfaces on midnight sapphire blue",
+    "cardTagline": "Plan, build and refine apps from a business brief.",
+    "cardAction": "View builder"
+  },
+  "capabilities": {
+    "sectionAria": "Product Capabilities",
+    "badge": "PRODUCTS YOU CAN BUILD",
+    "heading": "Turn ideas into working digital products.",
+    "subheading": "Choose any capability card below to explore its architecture or instantly load an editable starter brief into your builder.",
+    "appsTitle": "Build the next app people love.",
+    "appsDesc": "Turn your idea into an intuitive application designed around the people who will use it.",
+    "appsAction": "Build an App",
+    "gamesTitle": "Create worlds worth exploring.",
+    "gamesDesc": "Bring your gaming concepts to life through the future integration of TrillionEngine.",
+    "gamesBadge": "In Development (TrillionEngine)",
+    "gamesDisabledNote": "Upcoming TrillionEngine Integration",
+    "toolsTitle": "Make everyday tasks easier.",
+    "toolsDesc": "Create practical digital tools that simplify work, save time and automate repetitive processes.",
+    "toolsAction": "Build a Tool",
+    "softwareTitle": "Software built around your needs.",
+    "softwareDesc": "Create custom software designed around your business, your processes and your ambitions.",
+    "softwareAction": "Build Software",
+    "websitesTitle": "Make your first impression unforgettable.",
+    "websitesDesc": "Create beautiful, responsive websites that showcase your brand and connect you with customers.",
+    "websitesAction": "Build a Website",
+    "agentsTitle": "Put intelligence to work.",
+    "agentsDesc": "Create AI assistants and agents designed to communicate, organise information and automate supported tasks.",
+    "agentsAction": "Build an AI Agent",
+    "compareAction": "Compare",
+    "compareAria": "Comparing two starter briefs",
+    "compareHint": "See what each brief covers, then add the one you want to your build box.",
+    "compareIncludes": "What this brief includes",
+    "compareUse": "Use this brief",
+    "compareClear": "Clear comparison"
   }
 }

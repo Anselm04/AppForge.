@@ -18,7 +18,17 @@
     "layoutAuto": "Auto",
     "layoutPhone": "Téléphone",
     "layoutDesktop": "Bureau",
-    "pricing": "Tarifs"
+    "pricing": "Tarifs",
+    "languageSearch": "Rechercher des langues",
+    "languageEmpty": "Aucune langue trouvée",
+    "languageEnglishOnly": "Texte en anglais",
+    "languageDetected": "Détecté depuis votre navigateur",
+    "languageKeep": "Conserver {language}",
+    "languageSeeAll": "Voir toutes les langues",
+    "languageCoverage": "{full} langues sur {total} entièrement traduites",
+    "languageScriptOnlyCount": "{count} en écriture seule",
+    "languageFilterFull": "Uniquement traduites",
+    "languageFilterAll": "Toutes les langues"
   },
   "home": {
     "tagline": "Créez des apps full-stack avec l'IA. Décrivez votre idée, obtenez du code prêt pour la production.",
@@ -182,7 +192,12 @@
     "company": "Entreprise",
     "help": "Centre d'aide",
     "pricing": "Tarifs",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "motionLabel": "Réduire les animations",
+    "motionHint": "Désactive l'inclinaison du logo, son reflet et les autres animations.",
+    "brandProduct": "Un produit TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Nouvelle-Zélande.",
+    "copyright": "© {year} TrillionAI Tech. Tous droits réservés."
   },
   "about": {
     "title": "À propos d'AppForge",
@@ -246,7 +261,132 @@
       "q2A": "Oui — export GitHub et déploiement Fly.io ou Vercel à tout moment.",
       "q3": "Comment fonctionnent les crédits ?",
       "q3A": "Chaque phase de build consomme des crédits. Les crédits non utilisés sont reportés 30 jours."
-    }
+    },
+    "heroEyebrow": "Votre idée. Votre prochain produit.",
+    "heroPlaceholder": "Décrivez ce que vous voulez créer…",
+    "heroHelper": "Votre idée est enregistrée dans cette session. Créez un compte quand vous serez prêt à construire.",
+    "heroChip1": "Tapez ou dictez votre idée",
+    "heroChip2": "Le code source reste à vous",
+    "daylightLabel": "Lumière",
+    "daylightSunrise": "Lever du soleil",
+    "daylightDay": "Jour",
+    "daylightNight": "Nuit",
+    "daylightHint": "Faites glisser pour changer la lumière de la bannière.",
+    "daylightPresetsLabel": "Aller à un moment de la journée",
+    "daylightAutoHint": "Selon votre heure locale — déplacez le curseur pour changer.",
+    "viewPlan": "Voir l'offre",
+    "viewTopUps": "Voir les recharges de crédits",
+    "flowLabel": "De l'idée au lancement",
+    "flowStep1Title": "Décrivez-le",
+    "flowStep1Body": "Tapez ou dictez ce que vous voulez, en langage courant.",
+    "flowStep2Title": "AppForge construit",
+    "flowStep2Body": "AppForge planifie, construit et vérifie votre projet.",
+    "flowStep3Title": "Aperçu et ajustements",
+    "flowStep3Body": "Consultez votre projet généré dans l'espace de build et demandez des modifications.",
+    "flowStep4Title": "Publiez quand vous êtes prêt",
+    "flowStep4Body": "Déployez ou exportez lorsque votre projet est prêt. Les publications en boutique d'applications demandent des vérifications supplémentaires.",
+    "powerTitle": "La puissance dessous. La simplicité dessus.",
+    "powerSubtitle": "Commencez par une idée. Explorez les outils au fur et à mesure que votre produit grandit.",
+    "pricingHeading": "Des prix clairs avant de vous engager",
+    "pricingSubheading": "Consultez le prix mensuel, le quota de builds inclus, les crédits de calcul et tous les avantages de l'offre avant de commencer.",
+    "suggestion1": "Créer une application de réservation pour mon entreprise",
+    "suggestion2": "Créer un portail client avec abonnements",
+    "suggestion3": "Créer une application mobile et un tableau de bord web",
+    "costBadge": "AUCUN COÛT DE BUILD CACHÉ",
+    "costTitle": "Sachez ce que votre build peut coûter",
+    "costBody": "Votre abonnement comprend un quota mensuel de builds et des crédits de calcul. Un build standard réserve actuellement {buildCost} crédits à son démarrage. Les produits simples sont conçus pour le flux de build normal, mais tous les produits ne demandent pas le même travail.",
+    "costBody2": "Les produits plus complexes peuvent nécessiter des itérations de build supplémentaires, davantage de travail d'IA, des sessions spécialisées ou Senior Dev, des intégrations plus lourdes ou plus de calcul qu'un build standard. Si vous manquez de crédits avant votre prochain paiement mensuel, vous devez acheter séparément des crédits supplémentaires pour continuer immédiatement. Sinon, votre build est suspendu jusqu'à ce que de nouveaux crédits soient disponibles ou que vous choisissiez une offre supérieure éligible. Les abonnements ne promettent pas de produits finis illimités.",
+    "promiseTitle": "Notre promesse tarifaire",
+    "promise1": "Les prix standards et les crédits inclus sont affichés avant votre abonnement.",
+    "promise2": "Les crédits inclus sont limités. Vous devrez peut-être acheter des crédits supplémentaires entre vos paiements mensuels.",
+    "promise3": "Pour continuer immédiatement après épuisement, vous devez payer séparément suffisamment de crédits. Sinon, le travail est suspendu jusqu'à ce que des crédits soient de nouveau disponibles.",
+    "promise4": "Les recharges sont uniquement des achats approuvés par le client : aucun frais caché et aucun paiement automatique.",
+    "heroTitleLine1": "Vous le décrivez.",
+    "heroTitleLine2": "Notre IA le construit.",
+    "capabilitiesLabel": "Ce que vous pouvez créer avec AppForge",
+    "capabilityApps": "Apps",
+    "capabilityGames": "Jeux",
+    "capabilityTools": "Outils",
+    "capabilitySoftware": "Logiciels",
+    "capabilityWebsites": "Sites web",
+    "capabilityAgents": "Agents IA",
+    "capabilityGamesNote": "En développement",
+    "capabilityGamesHint": "Le développement de jeux avec TrillionEngine est encore en développement. Vous pouvez déjà créer un jeu pour navigateur.",
+    "starterApps": "Créez une application pour mon entreprise où les clients peuvent s’inscrire, consulter mes services et prendre rendez-vous.",
+    "starterGames": "Créez un jeu pour navigateur avec commandes au clavier et au tactile, un compteur de score et un bouton de redémarrage.",
+    "starterTools": "Créez un outil interne où mon équipe enregistre des interventions, suit leur statut et exporte un rapport CSV.",
+    "starterSoftware": "Créez un petit système de gestion avec clients, factures et un tableau de bord du chiffre d’affaires mensuel.",
+    "starterWebsites": "Créez un site web professionnel pour mon entreprise avec accueil, services, tarifs, témoignages et formulaire de contact.",
+    "starterAgents": "Créez un assistant IA qui répond aux questions sur mon entreprise à partir de mes propres documents et passe la main à une personne en cas de doute.",
+    "quickTitle": "Améliorations rapides",
+    "quickHint": "Ajoutez une amélioration à votre brief. Rien n’est construit avant que vous appuyiez sur Créer.",
+    "quickItems": {
+      "design": {
+        "label": "Améliorer le design général",
+        "prompt": "Examinez l’interface actuelle et améliorez la hiérarchie visuelle, la typographie, les espacements, l’alignement, la cohérence des couleurs et la présentation professionnelle. Préservez l’identité de marque, les données clients et les fonctionnalités existantes."
+      },
+      "mobile": {
+        "label": "Améliorer la mise en page mobile",
+        "prompt": "Examinez l’application sur les tailles d’écran mobiles. Corrigez les contenus qui débordent, les composants qui se chevauchent, les problèmes de navigation, la typographie, les espacements et les commandes tactiles. Préservez les fonctionnalités et les mises en page bureau, puis testez les modifications sur les tailles prises en charge."
+      },
+      "hero": {
+        "label": "Animer le contenu principal",
+        "prompt": "Appliquez des animations d’entrée séquentielles et sobres au titre, à la description et aux boutons principaux de la page d’accueil. Maintenez un chargement rapide, la lisibilité et l’accessibilité. Respectez le réglage de mouvement réduit et évitez les décalages de mise en page."
+      },
+      "navigation": {
+        "label": "Ajouter une navigation fixe",
+        "prompt": "Mettez en place un en-tête de navigation compact et responsive qui reste accessible pendant le défilement. Préservez les destinations existantes et assurez-vous qu’il ne masque pas le contenu et ne gêne pas les commandes mobiles."
+      },
+      "speed": {
+        "label": "Améliorer les performances",
+        "prompt": "Identifiez les goulots d’étranglement mesurables du projet. Optimisez le rendu inutile, la livraison des images, le chargement des ressources et les requêtes inefficaces. Préservez les fonctionnalités et démontrez les gains par des mesures avant et après."
+      },
+      "accessibility": {
+        "label": "Améliorer l’accessibilité",
+        "prompt": "Améliorez l’accessibilité de l’interface : navigation au clavier, états de focus visibles, libellés de formulaire, contraste des couleurs et annonces pour lecteurs d’écran. Préservez le design et les fonctionnalités actuels."
+      }
+    },
+    "aboutEyebrow": "À propos d’AppForge",
+    "aboutHeading1": "Votre imagination.",
+    "aboutHeading2": "Notre ingénierie.",
+    "aboutP1": "AppForge est une plateforme de développement assistée par IA qui transforme les idées en sites web, applications et logiciels fonctionnels.",
+    "aboutP2": "Décrivez avec vos propres mots ce que vous voulez créer. AppForge vous aide à construire, prévisualiser, affiner et préparer votre produit pour le lancement.",
+    "aboutP3": "Que vous lanciez votre première entreprise, développiez une société existante ou créiez votre prochain logiciel, AppForge rend le développement accessible.",
+    "aboutClose1": "Vous apportez l’idée.",
+    "aboutClose2": "AppForge vous aide à la construire.",
+    "aboutCardDescribeTitle": "Décrivez",
+    "aboutCardDescribeBody": "Dites à AppForge ce que vous voulez créer.",
+    "aboutCardBuildTitle": "Construisez",
+    "aboutCardBuildBody": "Transformez vos instructions en logiciel fonctionnel.",
+    "aboutCardImproveTitle": "Améliorez",
+    "aboutCardImproveBody": "Affinez votre produit au fil de conversations simples.",
+    "aboutCta": "Commencer à construire",
+    "faqHeading": "Des questions ? Des réponses claires.",
+    "faqSubheading": "Tout ce qu’il faut savoir pour créer, améliorer et lancer votre prochain produit avec AppForge.",
+    "faqContact": "Contacter AppForge",
+    "faqQ1": "Que puis-je construire avec AppForge ?",
+    "faqA1": "Des sites web, des applications web, des outils internes et des logiciels métier. Décrivez le produit en langage courant : AppForge le planifie, le construit et affiche un aperçu fonctionnel.",
+    "faqQ2": "Comment fonctionnent les crédits de création ?",
+    "faqA2": "Chaque offre comprend une allocation mensuelle de crédits, et une création réserve des crédits à son démarrage. S’ils sont épuisés avant la recharge mensuelle, le travail est suspendu jusqu’à l’achat d’une recharge séparée ou de nouveaux crédits. Les recharges ne sont jamais automatiques.",
+    "faqQ3": "Puis-je exporter mon code source ?",
+    "faqA3": "Oui. Un projet peut être exporté sous forme de code source que vous conservez : le logiciel que vous créez n’est donc pas enfermé dans AppForge.",
+    "faqQ4": "Comment contacter le support ?",
+    "faqA4": "Écrivez à hello@trillionaitech.com et l’équipe TrillionAI Tech répondra. Indiquez le nom du projet pour que nous trouvions rapidement votre espace de travail.",
+    "templatesTitle": "Partez d'un modèle",
+    "templatesHint": "Ajoute un brief de départ à votre zone de texte — rien n'est construit avant l'envoi.",
+    "templatesUse": "Utiliser le modèle",
+    "templatesPrev": "Modèles précédents",
+    "templatesNext": "Modèles suivants",
+    "template1Name": "Site vitrine",
+    "template1Brief": "Créez un site vitrine moderne avec une section d'accueil, des services, des témoignages, un formulaire de contact et un pied de page. Rapide et adapté au mobile.",
+    "template2Name": "Boutique en ligne",
+    "template2Brief": "Créez une boutique en ligne avec catalogue, fiches produit, panier et paiement, plus une vue d'administration pour le stock et les commandes.",
+    "template3Name": "Application de réservation",
+    "template3Brief": "Créez une application de réservation avec liste de services, calendrier des créneaux disponibles, coordonnées du client et e-mails de confirmation.",
+    "template4Name": "Tableau de bord client",
+    "template4Brief": "Créez un tableau de bord client avec connexion sécurisée, indicateurs clés, tableau de données filtrable et paramètres du compte.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Créez un portfolio avec galerie de projets, pages d'études de cas, section à propos et formulaire de contact."
   },
   "discover": {
     "title": "Découvrir",
@@ -338,7 +478,31 @@
     "step": "Étape {n}",
     "bestResults": "Meilleurs résultats",
     "whoItsFor": "Pour qui",
-    "interactive": "Démo interactive"
+    "interactive": "Démo interactive",
+    "orchestrator": {
+      "title": "Orchestrateur multi-agents",
+      "hero": "Les agents Planificateur, Codeur et Réviseur travaillent en parallèle pour livrer votre application plus vite."
+    },
+    "livePreview": {
+      "title": "Aperçu en direct",
+      "hero": "Voyez votre application se mettre à jour en temps réel pendant que les agents écrivent le code — vues bureau et mobile."
+    },
+    "deploy": {
+      "title": "Déploiement en un clic",
+      "hero": "Publiez sur Fly.io ou Vercel avec contrôles de santé et prise en charge du retour arrière."
+    },
+    "databaseWizard": {
+      "title": "Assistant base de données",
+      "hero": "Provisionnez Postgres, exécutez les migrations et connectez l'authentification en quelques minutes."
+    },
+    "templates": {
+      "title": "Place de marché de modèles",
+      "hero": "Démarrez à partir de squelettes prêts pour la production : SaaS, tableaux de bord et plus encore."
+    },
+    "onboardingAssistant": {
+      "title": "Assistant d'intégration IA",
+      "hero": "Bénéficiez d'une configuration guidée selon votre stack, vos objectifs et votre niveau d'expérience."
+    }
   },
   "onboarding": {
     "title": "Bienvenue sur AppForge",
@@ -442,7 +606,11 @@
       "builds": "Builds ce mois",
       "forecast": "Prévision (30j)"
     },
-    "values": { "credits": "142", "builds": "8 / 66", "forecast": "~24 $" },
+    "values": {
+      "credits": "142",
+      "builds": "8 / 66",
+      "forecast": "~24 $"
+    },
     "chartTitle": "Utilisation des crédits",
     "chartSubtitle": "6 derniers mois",
     "months": {
@@ -475,5 +643,103 @@
       "builds": "+15 %",
       "deploys": "+5 %"
     }
+  },
+  "voice": {
+    "promptLabel": "Que voulez-vous créer ?",
+    "listening": "Écoute…",
+    "start": "Démarrer la saisie vocale",
+    "unavailable": "Saisie vocale indisponible",
+    "unsupported": "Ce navigateur ne prend pas en charge la saisie vocale.",
+    "error": "La reconnaissance vocale a échoué. Vous pouvez toujours saisir votre demande.",
+    "micBlocked": "Le microphone n'a pas pu démarrer. Vérifiez les autorisations du navigateur."
+  },
+  "claims": {
+    "planned": {
+      "label": "Pas encore disponible",
+      "explanation": "Les preuves requises manquent, donc AppForge ne revendique pas encore cette prise en charge."
+    },
+    "experimental": {
+      "label": "Expérimental",
+      "explanation": "Des preuves existent, mais cette capacité n'est pas prête pour une promesse de production."
+    },
+    "structural": {
+      "label": "Socle disponible",
+      "explanation": "La structure requise existe, mais les preuves de build de bout en bout sont incomplètes."
+    },
+    "buildable": {
+      "label": "Prise en charge du build",
+      "explanation": "AppForge dispose de preuves de build, mais les preuves d'exécution ne sont pas encore complètes."
+    },
+    "runnable": {
+      "label": "Exécutable",
+      "explanation": "Le résultat généré dispose de preuves d'exécution, mais les preuves de déploiement ne sont pas encore complètes."
+    },
+    "deployable": {
+      "label": "Déployable",
+      "explanation": "Des preuves de déploiement existent, mais la vérification complète n'est pas terminée."
+    },
+    "verified": {
+      "label": "Vérifié",
+      "explanation": "La capacité dispose de preuves de vérification à jour, mais n'est pas certifiée pour la production."
+    },
+    "productionCertified": {
+      "label": "Certifié pour la production",
+      "explanation": "Les preuves actuelles d'adaptateur, de ressources, d'exécution et de plateforme sont certifiées pour la production."
+    },
+    "regression": {
+      "explanation": "Une régression a invalidé la revendication précédente. AppForge a rétrogradé cette capacité jusqu'à de nouvelles preuves."
+    },
+    "quarantined": {
+      "explanation": "Les preuves de cette capacité sont en quarantaine : AppForge ne revendique donc aucune prise en charge tant qu'une nouvelle vérification n'a pas levé la quarantaine."
+    },
+    "versionMismatch": {
+      "explanation": "Les preuves ne correspondent pas à la version annoncée, donc AppForge n'hérite pas de la revendication précédente."
+    },
+    "stale": {
+      "explanation": "Les preuves sont obsolètes ou leur fraîcheur est inconnue. AppForge a rétrogradé la revendication jusqu'à une nouvelle vérification."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Vitrine des produits AppForge",
+    "badge": "UNE IDÉE. DES POSSIBILITÉS INFINIES.",
+    "title": "De l'imagination à la création.",
+    "lead": "Créez des applications, des sites web, des logiciels, des outils intelligents et des expériences propulsées par l'IA avec des mots de tous les jours.",
+    "sublead": "Décrivez votre idée. Regardez-la prendre forme. Affinez-la jusqu'à ce qu'elle vous ressemble.",
+    "ctaPrimary": "Commencer à créer",
+    "ctaSecondary": "Découvrez ce que vous pouvez créer",
+    "imageAlt": "Ordinateur portable, tablette et smartphone flottants AppForge avec des trames dorées et des interfaces logicielles sur bleu saphir nocturne",
+    "cardTagline": "Planifiez, créez et affinez des applications à partir d'un descriptif métier.",
+    "cardAction": "Ouvrir le constructeur"
+  },
+  "capabilities": {
+    "sectionAria": "Capacités du produit",
+    "badge": "DES PRODUITS QUE VOUS POUVEZ CRÉER",
+    "heading": "Transformez vos idées en produits numériques fonctionnels.",
+    "subheading": "Choisissez une carte ci-dessous pour explorer son architecture ou charger immédiatement un brief de départ modifiable dans votre constructeur.",
+    "appsTitle": "Créez la prochaine application que les gens adoreront.",
+    "appsDesc": "Transformez votre idée en une application intuitive pensée autour des personnes qui l'utiliseront.",
+    "appsAction": "Créer une application",
+    "gamesTitle": "Créez des mondes qui méritent d'être explorés.",
+    "gamesDesc": "Donnez vie à vos concepts de jeu grâce à la future intégration de TrillionEngine.",
+    "gamesBadge": "En développement (TrillionEngine)",
+    "gamesDisabledNote": "Intégration TrillionEngine à venir",
+    "toolsTitle": "Simplifiez les tâches du quotidien.",
+    "toolsDesc": "Créez des outils numériques pratiques qui simplifient le travail, font gagner du temps et automatisent les processus répétitifs.",
+    "toolsAction": "Créer un outil",
+    "softwareTitle": "Un logiciel pensé autour de vos besoins.",
+    "softwareDesc": "Créez un logiciel sur mesure conçu autour de votre activité, de vos processus et de vos ambitions.",
+    "softwareAction": "Créer un logiciel",
+    "websitesTitle": "Rendez votre première impression inoubliable.",
+    "websitesDesc": "Créez des sites web élégants et responsives qui mettent votre marque en valeur et vous rapprochent de vos clients.",
+    "websitesAction": "Créer un site web",
+    "agentsTitle": "Mettez l'intelligence au travail.",
+    "agentsDesc": "Créez des assistants et des agents IA conçus pour dialoguer, organiser l'information et automatiser les tâches prises en charge.",
+    "agentsAction": "Créer un agent IA",
+    "compareAction": "Comparer",
+    "compareAria": "Comparaison de deux briefs de départ",
+    "compareHint": "Voyez ce que couvre chaque brief, puis ajoutez celui que vous voulez à votre zone de création.",
+    "compareIncludes": "Ce que contient ce brief",
+    "compareUse": "Utiliser ce brief",
+    "compareClear": "Effacer la comparaison"
   }
 }

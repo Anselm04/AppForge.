@@ -1,3 +1,5 @@
+import { messages } from "../i18n/messages.js";
+import { getLocaleFontStack } from "../i18n/localePresentation.js";
 import { useEffect, useRef, useState } from "react";
 import { LOCALES } from "../i18n/locales.js";
 import { useLocale } from "../i18n/LocaleContext.js";
@@ -76,6 +78,7 @@ export function LanguageSwitcher({
                 role="option"
                 aria-selected={locale === item.code}
                 lang={item.code}
+                style={{ fontFamily: getLocaleFontStack(item.code) }}
                 dir={item.dir}
                 onMouseDown={(event) => {
                   event.preventDefault();
@@ -94,6 +97,12 @@ export function LanguageSwitcher({
                 }`}
               >
                 {item.nativeName}
+                {!messages[item.code] && (
+                  <small lang="en" dir="ltr">
+                    {" "}
+                    (English fallback)
+                  </small>
+                )}
               </button>
             </li>
           ))}
