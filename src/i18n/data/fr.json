@@ -13,7 +13,7 @@
     "editor": "Éditeur",
     "admin": "Admin",
     "upgrade": "Mettre à niveau",
-    "trial": "Essai",
+    "trial": "Essai ({tier})",
     "layout": "Disposition",
     "layoutAuto": "Auto",
     "layoutPhone": "Téléphone",

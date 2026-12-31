@@ -439,12 +439,14 @@ const CAPABILITY_SIGNALS: Array<{
     capability: "authentication",
     patterns: [
       /\b(auth|authentication|login|log in|sign in|sign up|signup|password|oauth|sso)\b/i,
+      /(?<!\b(?:no|without|not) )\b(?:authenticated (?:users?|access|sessions?)|user accounts?|signed[- ]in users?|sign-in|sign-up)\b/i,
     ],
   },
   {
     capability: "database",
     patterns: [
       /\b(database|postgres|postgresql|mysql|sqlite|mongodb|supabase|persist|persistence|store data)\b/i,
+      /(?<!\b(?:no|without|not|non)[ -])\b(?:persistent (?:inventory|stock|bookings?|reservations?|records?|storage|data)|(?:inventory|stock|bookings?|reservations?|records?|data) (?:must )?(?:persist|survive) (?:across )?restarts?)\b/i,
     ],
   },
   {

@@ -280,3 +280,51 @@ describe("prompt understanding", () => {
     expect(rendered).toContain('"productType": "ai_agent"');
   });
 });
+
+describe("persistent business workflows from customer briefs", () => {
+  it("routes persistent inventory and authenticated users into the Flutter/Node contract", () => {
+    const contract = buildProductContract(
+      "Build a Flutter mobile app with a Node.js backend for persistent inventory, authenticated users and stock changes that survive restarts.",
+    );
+    expect(contract.selectedTechnologyStack).toBe("flutter-node");
+    expect(contract.secondaryCapabilities).toEqual(
+      expect.arrayContaining(["authentication", "database"]),
+    );
+    expect(contract.functionalRequirements).toContainEqual(
+      expect.objectContaining({
+        priority: "must",
+        text: expect.stringMatching(
+          /inventory persistence.*restart.*concurrent stock/i,
+        ),
+      }),
+    );
+  });
+  it("requires an atomic conflict check for the last slot, not just a calendar", () => {
+    const contract = buildProductContract(
+      "Build a booking app with user accounts, persistent bookings and no double booking.",
+    );
+    expect(contract.secondaryCapabilities).toEqual(
+      expect.arrayContaining(["authentication", "database"]),
+    );
+    expect(contract.functionalRequirements).toContainEqual(
+      expect.objectContaining({
+        priority: "must",
+        text: expect.stringMatching(
+          /last available slot.*Exactly one.*adjacent slots.*restart/,
+        ),
+      }),
+    );
+  });
+  it("does not add data or accounts to a read-only example", () => {
+    expect(
+      detectSecondaryCapabilities(
+        "A static brochure without user accounts and no persistent storage",
+      ),
+    ).not.toContain("database");
+    expect(
+      detectSecondaryCapabilities(
+        "A static brochure without user accounts and no persistent storage",
+      ),
+    ).not.toContain("authentication");
+  });
+});

@@ -82,3 +82,69 @@ describe("AppForge locale integration", () => {
     expect(screen.getByText("Accedi")).toBeTruthy();
   });
 });
+
+describe("searchable language selection", () => {
+  function openPicker() {
+    vi.mocked(localStorage.getItem).mockReturnValue("en");
+    render(
+      <LocaleProvider>
+        <Probe />
+      </LocaleProvider>,
+    );
+    const trigger = screen.getByRole("button", { name: "Language" });
+    fireEvent.click(trigger);
+    const search = screen.getByRole("combobox");
+    expect(search).toHaveFocus();
+    return { trigger, search };
+  }
+
+  it("finds Māori without a macron and applies the selection by keyboard", () => {
+    const { trigger, search } = openPicker();
+    fireEvent.change(search, { target: { value: "maori" } });
+    expect(screen.getByRole("option", { name: "Māori" })).toBeVisible();
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(document.documentElement.lang).toBe("mi");
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("navigates, reports no matches and cancels without committing a locale", () => {
+    const { trigger, search } = openPicker();
+    fireEvent.keyDown(search, { key: "ArrowDown" });
+    expect(search).toHaveAttribute(
+      "aria-activedescendant",
+      screen.getByRole("option", { name: "Māori" }).id,
+    );
+    fireEvent.keyDown(search, { key: "ArrowUp" });
+    expect(search).toHaveAttribute(
+      "aria-activedescendant",
+      screen.getByRole("option", { name: "English" }).id,
+    );
+    fireEvent.change(search, { target: { value: "zzzz-no-match" } });
+    expect(screen.getByText("No languages found")).toBeVisible();
+    expect(search).not.toHaveAttribute("aria-activedescendant");
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(search).toHaveFocus();
+    fireEvent.keyDown(search, { key: "Escape" });
+    expect(document.documentElement.lang).toBe("en");
+    expect(trigger).toHaveFocus();
+  });
+
+  it("distinguishes missing, partial and complete key sets and supports RTL selection", () => {
+    const { search } = openPicker();
+    expect(screen.getAllByRole("option")).toHaveLength(130);
+    expect(screen.getByRole("option", { name: "English" })).not.toHaveAttribute(
+      "aria-describedby",
+    );
+    expect(
+      screen.getByRole("option", { name: "Italiano" }),
+    ).toHaveAccessibleDescription(/English text \d+\/\d+/);
+    expect(
+      screen.getByRole("option", { name: "Afrikaans" }),
+    ).toHaveAccessibleDescription(/English text (\d+)\/\1$/);
+    fireEvent.change(search, { target: { value: "Arabic" } });
+    fireEvent.click(screen.getByRole("option", { name: "العربية" }));
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(document.documentElement.lang).toBe("ar");
+  });
+});
