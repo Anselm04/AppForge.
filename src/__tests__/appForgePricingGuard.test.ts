@@ -1,3 +1,9 @@
+import { createElement } from "react";
+import { render, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { messages, en } from "../i18n/messages.js";
+import { LocaleProvider } from "../i18n/LocaleContext.js";
+import { LandingPage } from "../pages/LandingPage.js";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -111,15 +117,52 @@ describe("AppForge margin-protective checkout terms", () => {
       resolve(process.cwd(), "src/pages/Pricing.tsx"),
       "utf8",
     );
-    const landing = readFileSync(
-      resolve(process.cwd(), "src/pages/LandingPage.tsx"),
-      "utf8",
+    // Check the text customers see, including locale lookup and interpolation.
+    const { container } = render(
+      createElement(LocaleProvider, {
+        children: createElement(MemoryRouter, null, createElement(LandingPage)),
+      }),
     );
+    const landing = container.querySelector("section#pricing");
+    expect(landing).toBeVisible();
     expect(pricing).toContain("before your next monthly subscription payment");
     expect(pricing).toContain("must separately purchase");
     expect(pricing).toContain("Top-ups are never automatic");
-    expect(landing).toContain("before your next monthly subscription payment");
-    expect(landing).toContain("must buy extra top-up credits separately");
+    if (!landing) throw new Error("Missing landing pricing section");
+    const section = within(landing as HTMLElement);
+    const warning = section.getByText(
+      /before your next monthly subscription payment/,
+    );
+    expect(warning).toBeVisible();
+    expect(warning).toHaveTextContent(
+      "must buy extra top-up credits separately",
+    );
+    expect(section.getByText(/no automatic top-up payments/)).toBeVisible();
+  });
+
+  it("keeps translated usage limits and top-up units aligned with the pricing policy", () => {
+    for (const [code, entry] of Object.entries(messages)) {
+      const { pricing, home } = entry as Partial<typeof en>;
+      expect(pricing?.packCredits.match(/\{n\}/g), code).toHaveLength(1);
+      expect(pricing?.packCredits, code).not.toMatch(/[$€£]/);
+      for (const key of ["starterF2", "builderF2", "studioF2"] as const) {
+        expect(pricing?.[key].match(/\d+/g), code).toEqual(
+          en.pricing[key].match(/\d+/g),
+        );
+      }
+      for (const key of [
+        "freeF1",
+        "starterF1",
+        "builderF1",
+        "studioF1",
+        "enterpriseF1",
+      ] as const) {
+        expect(pricing?.[key], code).not.toMatch(/\d/);
+      }
+      expect(home?.planStudio ?? en.home.planStudio, code).toContain(
+        "{credits}",
+      );
+    }
   });
 
   it("blocks creation and redemption of new unlimited lifetime codes", () => {
