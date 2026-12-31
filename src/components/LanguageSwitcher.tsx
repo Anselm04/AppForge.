@@ -177,7 +177,12 @@ export function LanguageSwitcher({
                       ? listId + "-note-" + item.code
                       : undefined
                   }
-                  onMouseDown={(event) => event.preventDefault()}
+                  onMouseDown={(event) => {
+                    if (event.button !== 0) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    pick(item.code);
+                  }}
                   onClick={() => pick(item.code)}
                   className={`cursor-pointer px-4 py-3 text-start text-sm text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 ${current?.code === item.code ? "bg-slate-100 dark:bg-slate-700 outline -outline-offset-2" : ""}`}
                 >
