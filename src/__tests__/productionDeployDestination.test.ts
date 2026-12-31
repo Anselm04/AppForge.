@@ -73,7 +73,9 @@ describe("production deploy destination contract", () => {
   });
 
   it("fails closed for a destination with no customer-owned implementation", () => {
-    expect(() => assertCustomerDeployAuthorized({ destination: "fly" })).toThrow(
+    expect(() =>
+      assertCustomerDeployAuthorized({ destination: "fly" }),
+    ).toThrow(
       "Production destination fly has no customer-owned deployment implementation",
     );
     expect(() =>
@@ -84,7 +86,8 @@ describe("production deploy destination contract", () => {
   it("records the customer destination in the production manifest", () => {
     const scaffold = {
       ...getStackScaffold("api-service", "api"),
-      "migrations/001_init.sql": "create table if not exists app_tenant (id uuid);",
+      "migrations/001_init.sql":
+        "create table if not exists app_tenant (id uuid);",
     };
     const files = prepareProductionFiles(scaffold, "api-service", contract);
     const manifest = JSON.parse(files["appforge.production.json"] ?? "{}");

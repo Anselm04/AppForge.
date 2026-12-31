@@ -184,7 +184,8 @@ export async function deployValidatedProject(opts: {
   vercelAuthorization?: { token: string; teamId?: string };
 }): Promise<ProductionCertification> {
   const contract = validateProductContract(opts.productContract);
-  const destination: TrustedProductionDestination = opts.destination ?? "vercel";
+  const destination: TrustedProductionDestination =
+    opts.destination ?? "vercel";
   if (opts.snapshot) {
     assertArtifactIntegrity({
       files: opts.files,
@@ -441,7 +442,7 @@ export async function deployValidatedProject(opts: {
       projectId: opts.projectId,
       kind: "deployment",
       artifactVersion: opts.snapshot?.version ?? null,
-      payload: { success: true, destination, ...certification },
+      payload: { success: true, ...certification },
     });
     return certification;
   }
@@ -494,7 +495,7 @@ export async function deployValidatedProject(opts: {
     projectId: opts.projectId,
     kind: "deployment",
     artifactVersion: opts.snapshot?.version ?? null,
-    payload: { success: true, destination, ...certification },
+    payload: { success: true, ...certification },
   });
   return certification;
 }
