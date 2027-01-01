@@ -55,9 +55,12 @@ export function Home() {
   // The lock spans the session check, the mutation and successful navigation.
   const attempt = useRef<symbol | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  useEffect(() => () => {
-    attempt.current = null;
-  }, []);
+  useEffect(
+    () => () => {
+      attempt.current = null;
+    },
+    [],
+  );
 
   const { data: user } = useQuery({
     queryKey: ["auth", "me"],
@@ -106,7 +109,13 @@ export function Home() {
   const overLimit = description.length > PROMPT_MAX_CHARS;
 
   const startBuild = async (productType?: ProductType) => {
-    if (attempt.current || isBuilding || outOfCredits || !description.trim() || overLimit) {
+    if (
+      attempt.current ||
+      isBuilding ||
+      outOfCredits ||
+      !description.trim() ||
+      overLimit
+    ) {
       return;
     }
     const current = Symbol();
@@ -168,7 +177,8 @@ export function Home() {
   };
 
   const busy = submitting || createProjectMutation.isPending || isBuilding;
-  const generateDisabled = !description.trim() || busy || overLimit || outOfCredits;
+  const generateDisabled =
+    !description.trim() || busy || overLimit || outOfCredits;
 
   const submitLabel = outOfCredits
     ? t("home.pausedCta")

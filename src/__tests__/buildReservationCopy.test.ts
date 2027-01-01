@@ -14,20 +14,31 @@ describe("metered build disclosure", () => {
       expect(fields(home.planEnterprise)).toEqual(["{credits}"]);
       expect(fields(pricing.howIntro)).toEqual(["{cost}"]);
       expect(fields(pricing.howFooter)).toEqual(["{seniorCost}"]);
-      expect(fields(pricing.creditsNote)).toEqual(["{buildCost}", "{seniorCost}"]);
+      expect(fields(pricing.creditsNote)).toEqual([
+        "{buildCost}",
+        "{seniorCost}",
+      ]);
       expect(fields(pricing.packCredits)).toEqual(["{n}"]);
-      for (const text of [pricing.checkoutNoUrl, pricing.checkoutFailed, pricing.creditCheckoutFailed]) {
+      for (const text of [
+        pricing.checkoutNoUrl,
+        pricing.checkoutFailed,
+        pricing.creditCheckoutFailed,
+      ]) {
         expect(text.trim()).not.toBe("");
       }
     });
   }
   it("reserves one amount for the build and separates optional work", () => {
     const { home, pricing } = messages.en!;
-    expect(home.buildReservation.replace("{cost}", String(BUILD_CREDIT_COST)))
-      .toContain(`reserves ${BUILD_CREDIT_COST} credits`);
+    expect(
+      home.buildReservation.replace("{cost}", String(BUILD_CREDIT_COST)),
+    ).toContain(`reserves ${BUILD_CREDIT_COST} credits`);
     expect(pricing.howIntro).toContain("Phases are not billed separately");
-    expect(pricing.howFooter.replace("{seniorCost}", String(SENIOR_DEV_CREDIT_COST)))
-      .toContain(`Senior Dev requires ${SENIOR_DEV_CREDIT_COST} credits`);
-    expect([home.planStudio, home.planEnterprise].join(" ")).not.toMatch(/unlimited/i);
+    expect(
+      pricing.howFooter.replace("{seniorCost}", String(SENIOR_DEV_CREDIT_COST)),
+    ).toContain(`Senior Dev requires ${SENIOR_DEV_CREDIT_COST} credits`);
+    expect([home.planStudio, home.planEnterprise].join(" ")).not.toMatch(
+      /unlimited/i,
+    );
   });
 });

@@ -385,7 +385,6 @@ it("refuses create before reservations, project writes or enrichment when runtim
   expect(queued).toHaveLength(previousQueue);
 });
 
-
 /**
  * Regression: the Home intake must be single-flight while the session check is
  * pending. `startBuild` awaits `ensureFreshSession()` before the create
@@ -426,8 +425,9 @@ describe("Home intake single-flight around the session check", () => {
 
     const button = await renderAuthenticatedHome();
 
-    expect(screen.getByTestId("home-build-reservation"))
-      .toHaveTextContent(`Reserve ${BUILD_CREDIT_COST} credits`);
+    expect(screen.getByTestId("home-build-reservation")).toHaveTextContent(
+      `Reserve ${BUILD_CREDIT_COST} credits`,
+    );
     // Two rapid submit attempts while the session check is still unresolved:
     // a second click on the control and a direct form submission (the keyboard
     // / programmatic submit path that bypasses a disabled button).
@@ -479,11 +479,15 @@ describe("Home intake single-flight around the session check", () => {
     const { trpc } = await import("../utils/trpc.js");
     const create = vi.spyOn(trpc.projects.create, "mutate");
     try {
-      create.mockRejectedValueOnce(Object.assign(new Error("Denied"), {
-        data: { code: "UNAUTHORIZED" },
-      }));
+      create.mockRejectedValueOnce(
+        Object.assign(new Error("Denied"), {
+          data: { code: "UNAUTHORIZED" },
+        }),
+      );
       await submitFromHome(PROMPT);
-      await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith("/login?next=/"));
+      await waitFor(() =>
+        expect(navigateSpy).toHaveBeenCalledWith("/login?next=/"),
+      );
       expect(create).toHaveBeenCalledTimes(1);
       expect(auth.refreshSession).not.toHaveBeenCalled();
       expect(db.deductCredits).not.toHaveBeenCalled();
