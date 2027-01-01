@@ -80,5 +80,19 @@
     "loading": "Inapakia…",
     "save": "Hifadhi",
     "cancel": "Ghairi"
+  },
+  "home": {
+    "planStudio": "Studio · vitengo {credits}"
+  },
+  "pricing": {
+    "freeF1": "Muhtasari wa bidhaa na makadirio ya kazi",
+    "starterF1": "Maombi yenye wigo maalumu kulingana na vipimo vya matumizi",
+    "builderF1": "Ujenzi wa programu kwa mwezi una mipaka",
+    "studioF1": "Maombi yanategemea bajeti yenye kikomo na matumizi yanayopimwa",
+    "enterpriseF1": "Ujenzi na uchakataji vina mipaka inayohitaji makubaliano yaliyotiwa saini",
+    "packCredits": "Salio la vitengo {n}",
+    "starterF2": "Mfano wa kikomo cha gharama za huduma za nje kwa mwezi: USD $12",
+    "builderF2": "Mfano wa kikomo cha gharama za huduma za nje kwa mwezi: USD $35",
+    "studioF2": "Mfano wa kikomo cha gharama za huduma za nje kwa mwezi: USD $95"
   }
 }

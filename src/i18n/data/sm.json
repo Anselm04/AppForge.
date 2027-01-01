@@ -80,5 +80,19 @@
     "loading": "O lo'o utaina…",
     "save": "Teu",
     "cancel": "Fa'aleaogā"
+  },
+  "home": {
+    "planStudio": "Studio · {credits} togi"
+  },
+  "pricing": {
+    "freeF1": "Aotelega o le oloa ma le fua o le galuega",
+    "starterF1": "Talosaga mo galuega ua fa'amatalaina, e tusa ma tapula'a o le fa'aaogāina",
+    "builderF1": "E iai le tapula'a o galuega e faia i le masina",
+    "studioF1": "E fua le fa'aaogāina o galuega i se paketi fa'atapula'a",
+    "enterpriseF1": "E iai tapula'a o galuega ma le fa'aaogāina o komepiuta e tatau ona sainia",
+    "packCredits": "{n} togi",
+    "starterF2": "Fa'ata'ita'iga o le tapula'a o tau i isi kamupani i le masina: USD $12",
+    "builderF2": "Fa'ata'ita'iga o le tapula'a o tau i isi kamupani i le masina: USD $35",
+    "studioF2": "Fa'ata'ita'iga o le tapula'a o tau i isi kamupani i le masina: USD $95"
   }
 }
