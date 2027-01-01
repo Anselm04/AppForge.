@@ -11,9 +11,10 @@ const captured = vi.hoisted(() => ({
   },
 }));
 vi.mock("@trpc/client", () => ({
-  httpBatchLink: (options: typeof captured.transport) => {
-    captured.transport = options;
-    return options;
+  httpBatchLink: (options: typeof captured.transport) => options,
+  splitLink: (links: { true: typeof captured.transport }) => {
+    captured.transport = links.true;
+    return links;
   },
   createTRPCProxyClient: () => ({}),
 }));

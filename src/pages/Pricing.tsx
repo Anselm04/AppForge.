@@ -426,28 +426,11 @@ export function Pricing() {
 
         <GlassCard className="mt-8 max-w-3xl mx-auto" hover={false}>
           <h3 className="forge-h2 mb-4">{t("pricing.howTitle")}</h3>
-          <p className="text-forge-text-muted mb-4">{t("pricing.howIntro")}</p>
-          <div className="grid grid-cols-3 gap-4 mb-6">
-            {[
-              { value: 2, label: t("pricing.planner") },
-              { value: 3, label: t("pricing.coder") },
-              { value: 1, label: t("pricing.reviewer") },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-forge-border bg-forge-bg/40 p-4 text-center"
-              >
-                <div className="text-2xl font-bold text-forge-cyan">
-                  {item.value}
-                </div>
-                <div className="text-sm text-forge-text-muted">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="text-forge-text-muted mb-4">
+            {t("pricing.howIntro", { cost: BUILD_CREDIT_COST })}
+          </p>
           <p className="text-forge-text-muted text-sm">
-            {t("pricing.howFooter")}
+            {t("pricing.howFooter", { seniorCost: SENIOR_DEV_CREDIT_COST })}
           </p>
         </GlassCard>
       </div>

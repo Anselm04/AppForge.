@@ -17,7 +17,9 @@ import {
   it,
   vi,
 } from "vitest";
+import type { AppForgeSession } from "../lib/auth.js";
 import type { ProductContract } from "../lib/productContract.js";
+import { BUILD_CREDIT_COST } from "../lib/credits.js";
 import { buildJobSchema } from "../lib/buildJob.js";
 
 const created: Array<{ techStack: string; productContract: ProductContract }> =
@@ -113,7 +115,11 @@ vi.mock("../components/CreditsPauseBanner.js", () => ({
   CreditsPauseBanner: () => null,
 }));
 vi.mock("../i18n/LocaleContext.js", () => ({
-  useLocale: () => ({ t: (key: string) => key, locale: "en" }),
+  useLocale: () => ({
+    t: (key: string, vars?: { cost?: number }) =>
+      key === "home.buildReservation" ? `Reserve ${vars?.cost} credits` : key,
+    locale: "en",
+  }),
 }));
 vi.mock("react-router-dom", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router-dom")>()),
@@ -389,6 +395,10 @@ it("refuses create before reservations, project writes or enrichment when runtim
  */
 describe("Home intake single-flight around the session check", () => {
   const PROMPT = "Marketing website for my bakery";
+  const sessionValue: AppForgeSession = {
+    user: { id: "test-identity-7" },
+    accessToken: "token",
+  };
 
   function deferred<T>() {
     let resolve!: (value: T) => void;
@@ -411,15 +421,19 @@ describe("Home intake single-flight around the session check", () => {
   it("starts exactly one build when two submit attempts race an unresolved session check", async () => {
     const auth = await import("../lib/auth.js");
     const db = await import("../db.js");
-    const session = deferred<{ accessToken: string } | null>();
-    vi.mocked(auth.ensureFreshSession).mockReturnValue(session.promise);
+    const session = deferred<AppForgeSession | null>();
+    vi.mocked(auth.ensureFreshSession).mockReturnValueOnce(session.promise);
 
     const button = await renderAuthenticatedHome();
 
+    expect(screen.getByTestId("home-build-reservation"))
+      .toHaveTextContent(`Reserve ${BUILD_CREDIT_COST} credits`);
     // Two rapid submit attempts while the session check is still unresolved:
     // a second click on the control and a direct form submission (the keyboard
     // / programmatic submit path that bypasses a disabled button).
     fireEvent.click(button);
+    expect(button).toBeDisabled();
+    expect(screen.getByTestId("hero-app-idea-textarea")).toBeDisabled();
     fireEvent.submit(screen.getByTestId("build-prompt-form"));
 
     // Nothing may be created, queued, charged or navigated while pending, and
@@ -430,16 +444,54 @@ describe("Home intake single-flight around the session check", () => {
     expect(vi.mocked(db.deductCredits)).not.toHaveBeenCalled();
     expect(navigateSpy).not.toHaveBeenCalled();
 
-    session.resolve({ accessToken: "token" });
+    session.resolve(sessionValue);
 
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith("/build/1"));
-    // Let any second, wrongly-started build settle before counting effects.
-    await new Promise((resolve) => setTimeout(resolve, 25));
+    expect(button).toBeDisabled();
 
     expect(created).toHaveLength(1);
     expect(queued).toHaveLength(1);
     expect(vi.mocked(db.deductCredits)).toHaveBeenCalledTimes(1);
     expect(navigateSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not submit after leaving the page during session refresh", async () => {
+    const auth = await import("../lib/auth.js");
+    const session = deferred<AppForgeSession | null>();
+    vi.mocked(auth.ensureFreshSession).mockReturnValueOnce(session.promise);
+    const page = renderHome();
+    fireEvent.change(screen.getByTestId("hero-app-idea-textarea"), {
+      target: { value: PROMPT },
+    });
+    fireEvent.submit(screen.getByTestId("build-prompt-form"));
+    expect(auth.ensureFreshSession).toHaveBeenCalledTimes(1);
+    page.unmount();
+    session.resolve(sessionValue);
+    await session.promise;
+    expect(created).toHaveLength(0);
+    expect(queued).toHaveLength(0);
+    expect(navigateSpy).not.toHaveBeenCalled();
+  });
+
+  it("requires a new deliberate submit after a denied creation", async () => {
+    const auth = await import("../lib/auth.js");
+    const db = await import("../db.js");
+    const { trpc } = await import("../utils/trpc.js");
+    const create = vi.spyOn(trpc.projects.create, "mutate");
+    try {
+      create.mockRejectedValueOnce(Object.assign(new Error("Denied"), {
+        data: { code: "UNAUTHORIZED" },
+      }));
+      await submitFromHome(PROMPT);
+      await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith("/login?next=/"));
+      expect(create).toHaveBeenCalledTimes(1);
+      expect(auth.refreshSession).not.toHaveBeenCalled();
+      expect(db.deductCredits).not.toHaveBeenCalled();
+      expect(queued).toHaveLength(0);
+      expect(screen.getByTestId("hero-app-idea-textarea")).toHaveValue(PROMPT);
+    } finally {
+      create.mockRestore();
+    }
   });
 
   it("clears busy, keeps the draft and allows a deliberate retry when the session check throws", async () => {
@@ -473,13 +525,11 @@ describe("Home intake single-flight around the session check", () => {
 
     // A deliberate retry now starts exactly one build, with no spurious charge
     // or mutation left over from the failed attempt.
-    vi.mocked(auth.ensureFreshSession).mockResolvedValue({
-      accessToken: "token",
-    });
+    vi.mocked(auth.ensureFreshSession).mockResolvedValueOnce(sessionValue);
     fireEvent.click(screen.getByTestId("home-generate-button"));
 
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith("/build/1"));
-    await new Promise((resolve) => setTimeout(resolve, 25));
+    expect(button).toBeDisabled();
 
     expect(created).toHaveLength(1);
     expect(queued).toHaveLength(1);
