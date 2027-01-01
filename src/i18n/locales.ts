@@ -1,3 +1,4 @@
+import { applyLocaleFont } from "./localePresentation.js";
 export const LOCALE_STORAGE_KEY = "appforge.locale";
 
 export const LOCALES = [
@@ -182,6 +183,7 @@ export function applyDocumentLocale(code: LocaleCode) {
     document.documentElement.lang = code;
     document.documentElement.dir = meta.dir;
     document.documentElement.setAttribute("data-locale", code);
+    applyLocaleFont(code);
   } catch {
     /* some WebKit builds reject html dir/lang writes during render */
   }

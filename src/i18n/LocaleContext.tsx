@@ -1,3 +1,4 @@
+import { resolveTranslation } from "./translation.js";
 import {
   createContext,
   useCallback,
@@ -94,7 +95,11 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
           unwrapMessages(messages[locale]) ??
           unwrapMessages(messages[DEFAULT_LOCALE]);
         const fallback = unwrapMessages(messages[DEFAULT_LOCALE]);
-        const raw = lookup(catalog, key) ?? lookup(fallback, key) ?? key;
+        const raw = resolveTranslation(
+          key,
+          lookup(fallback, key),
+          lookup(catalog, key),
+        );
         return interpolate(raw, vars);
       } catch {
         return key;

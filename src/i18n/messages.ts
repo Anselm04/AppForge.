@@ -1,16 +1,6 @@
-import type { LocaleCode } from "./locales.js";
+import { usableTranslation } from "./translation.js";
+import { LOCALES, type LocaleCode } from "./locales.js";
 import enJson from "./data/en.json";
-import mi from "./data/mi.json";
-import zh from "./data/zh.json";
-import es from "./data/es.json";
-import hi from "./data/hi.json";
-import ar from "./data/ar.json";
-import fr from "./data/fr.json";
-import pt from "./data/pt.json";
-import ja from "./data/ja.json";
-import ko from "./data/ko.json";
-import de from "./data/de.json";
-
 type DeepString<T> = {
   [K in keyof T]: T[K] extends string ? string : DeepString<T[K]>;
 };
@@ -18,21 +8,39 @@ type DeepString<T> = {
 export type Messages = DeepString<typeof enJson>;
 export const en: Messages = enJson;
 
-/**
- * Eleven locales currently have complete, reviewed catalogs.
- * The wider language menu is intentionally allowed to fall back to English
- * until a reviewed catalog exists rather than shipping fabricated translations.
- */
-export const messages: Partial<Record<LocaleCode, Messages>> = {
-  en,
-  mi: mi as Messages,
-  zh: zh as Messages,
-  es: es as Messages,
-  hi: hi as Messages,
-  ar: ar as Messages,
-  fr: fr as Messages,
-  pt: pt as Messages,
-  ja: ja as Messages,
-  ko: ko as Messages,
-  de: de as Messages,
-};
+// A catalogue may be partial. LocaleContext falls back per key, never by
+// replacing a whole customer session with a different language.
+const catalogs = import.meta.glob("./data/*.json", {
+  eager: true,
+  import: "default",
+});
+export const messages: Partial<Record<LocaleCode, unknown>> = { en };
+for (const { code } of LOCALES) {
+  const catalog = catalogs["./data/" + code + ".json"];
+  if (catalog) messages[code] = catalog;
+}
+
+// Count only usable strings at the same path as the English source. Extra
+// keys, blank strings and missing interpolation variables cannot fill gaps.
+function usableKeys(source: unknown, target: unknown): number {
+  if (typeof source === "string") {
+    return usableTranslation(source, target) ? 1 : 0;
+  }
+  if (
+    !source ||
+    !target ||
+    typeof source !== "object" ||
+    typeof target !== "object"
+  )
+    return 0;
+  return Object.entries(source).reduce(
+    (sum, [key, child]) =>
+      sum + usableKeys(child, (target as Record<string, unknown>)[key]),
+    0,
+  );
+}
+
+export const sourceKeyCount = usableKeys(en, en);
+export const localeKeyCounts = new Map(
+  LOCALES.map(({ code }) => [code, usableKeys(en, messages[code])] as const),
+);

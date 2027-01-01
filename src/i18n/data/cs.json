@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Nastavení",
+    "language": "Jazyk",
+    "menu": "Menu",
+    "closeMenu": "Zavřít menu",
+    "dark": "Tmavý",
+    "light": "Světlý",
+    "login": "Přihlásit se",
+    "signUp": "Vytvořit účet",
+    "logout": "Odhlásit se",
+    "dashboard": "Přehled",
+    "editor": "Editor",
+    "admin": "Správa",
+    "upgrade": "Vylepšit",
+    "trial": "Zkušební období ({tier})",
+    "layout": "Rozvržení",
+    "layoutAuto": "Auto",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Počítač",
+    "pricing": "Ceny",
+    "languageSearch": "Hledat jazyky",
+    "languageEmpty": "Žádné jazyky nenalezeny",
+    "languageEnglishOnly": "Anglický text",
+    "languageDetected": "Rozpoznáno z vašeho prohlížeče",
+    "languageKeep": "Ponechat {language}",
+    "languageSeeAll": "Zobrazit všechny jazyky",
+    "languageCoverage": "{full} z {total} jazyků plně přeloženo",
+    "languageScriptOnlyCount": "{count} jen písmo",
+    "languageFilterFull": "Jen přeložené",
+    "languageFilterAll": "Všechny jazyky"
+  },
+  "login": {
+    "confirming": "Potvrzujeme váš účet a připravujeme přístup do AppForge…",
+    "forgot": "Zapomněli jste heslo?",
+    "oauthUnavailable": "Tento přihlašovací poskytovatel teď není dostupný. Použijte e-mail.",
+    "invalidCredentials": "Tuto kombinaci e-mailu a hesla neznáme.",
+    "emailNotConfirmed": "Nejprve potvrďte svou e-mailovou adresu. Najděte v doručené poště ověřovací odkaz AppForge a přihlaste se znovu.",
+    "rateLimited": "Příliš mnoho pokusů o přihlášení. Chvíli počkejte a zkuste to znovu.",
+    "title": "Vítejte zpět",
+    "subtitle": "Přihlaste se a vytvářejte aplikace a spravujte svůj pracovní prostor.",
+    "email": "E-mail",
+    "password": "Heslo",
+    "submit": "Přihlásit se",
+    "pending": "Přihlašování...",
+    "failed": "Přihlášení se nezdařilo.",
+    "newTo": "Jste v AppForge noví?",
+    "createAccount": "Vytvořit účet",
+    "ssoFailed": "Podnikové SSO přihlášení se nezdařilo. Zkuste to znovu nebo použijte heslo.",
+    "signInWithSso": "Přihlásit se přes SSO",
+    "ssoUses": "{org} používá podnikové SSO ({provider})."
+  },
+  "signup": {
+    "strength": "Síla hesla",
+    "verifyNote": "Pro vaši bezpečnost posíláme před prvním přihlášením ověřovací odkaz e-mailem. Pokud nedorazí do několika minut, zkontrolujte složku se spamem.",
+    "title": "Vytvořte si účet",
+    "subtitle": "Začněte vytvářet full-stack aplikace s AI.",
+    "email": "E-mail",
+    "password": "Heslo",
+    "confirm": "Potvrdit heslo",
+    "minChars": "Alespoň 8 znaků.",
+    "submit": "Vytvořit účet",
+    "pending": "Vytváření účtu...",
+    "failed": "Registrace se nezdařila.",
+    "mismatch": "Hesla se neshodují.",
+    "hasAccount": "Už máte účet?",
+    "logIn": "Přihlásit se",
+    "checkTitle": "Zkontrolujte e-mail",
+    "checkBody": "Poslali jsme potvrzovací odkaz na {email}. Potvrďte svou adresu a poté se přihlaste pro zahájení relace.",
+    "goToLogin": "Přejít k přihlášení"
+  },
+  "pricing": {
+    "trialBadge": "Prozkoumejte zdarma — placený výpočet AI vyžaduje schválenou kvótu",
+    "title": "Vyberte si plán",
+    "subtitle": "Přehledné měsíční ceny v USD s omezenými zahrnutými kredity. Složitější práce může vyžadovat samostatné dobití schválené zákazníkem. Nové ceny jsou připraveny k vydání.",
+    "mostPopular": "NEJOBLÍBENĚJŠÍ",
+    "currentPlan": "Aktuální plán",
+    "startTrial": "Zahájit zkušební období",
+    "contactSales": "Kontaktovat obchod",
+    "loading": "Načítání...",
+    "perMonth": "/měsíc",
+    "freeName": "Zdarma",
+    "freeDesc": "Prozkoumejte platformu a připravte zadání produktu",
+    "freeF1": "Zadání produktu a odhad rozsahu",
+    "freeF2": "Žádné slibované placené AI zpracování",
+    "freeF3": "Příklady a průvodce platformou",
+    "freeF4": "Komunitní zdroje",
+    "starterName": "Starter",
+    "starterDesc": "Pro ty, kdo staví první skutečný produktový nápad",
+    "starterF1": "Požadavky na stavbu s vymezeným rozsahem, v rámci měřených limitů",
+    "starterF2": "Ilustrativní strop interních nákladů třetích stran: 12 USD/měsíc",
+    "starterF3": "Schválené šablony a export zdrojového kódu",
+    "starterF4": "Export na GitHub tam, kde je podporován",
+    "starterF5": "Pomoc s nasazením podle rozsahu a nákladů dodavatele",
+    "starterF6": "Kredity jsou omezené; další stavba může vyžadovat samostatné dobití",
+    "builderName": "Builder",
+    "builderDesc": "Pro podnikatele, kteří staví produkt nebo firemní nástroj",
+    "builderF1": "Měsíční stavební aktivita s vymezeným rozsahem, nikdy neomezená",
+    "builderF2": "Ilustrativní strop interních nákladů třetích stran: 35 USD/měsíc",
+    "builderF3": "Prioritní plánování podle kapacity",
+    "builderF4": "Pokročilé integrace naceněné podle složitosti",
+    "builderF5": "Export zdrojového kódu a možnosti nasazení",
+    "builderF6": "Extra kredity je nutné koupit samostatně, pokud je vyčerpáte před obnovením",
+    "studioName": "Studio",
+    "studioDesc": "Pro týmy, které staví a vylepšují více produktů",
+    "studioF1": "Požadavky na stavbu v rámci pevného měřeného rozpočtu",
+    "studioF2": "Ilustrativní strop interních nákladů třetích stran: 95 USD/měsíc",
+    "studioF3": "Týmová spolupráce tam, kde je podporována",
+    "studioF4": "Zabezpečení a SSO posuzovány podle smlouvy",
+    "studioF5": "Plánovaná prioritní podpora podle dohody",
+    "studioF6": "Složité stavby a dobití uprostřed cyklu vyžadují schválení a platbu",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Technické a bezpečnostní potřeby na míru pro zavedené organizace",
+    "enterpriseF1": "Žádné neomezené stavby ani výpočet; vyžadují se smluvní stropy",
+    "enterpriseF2": "Od 2 499 USD/měsíc; vyžaduje se individuální nabídka",
+    "enterpriseF3": "Individuální servisní smlouva a SLA",
+    "enterpriseF4": "Vyhrazená infrastruktura naceněná zvlášť",
+    "enterpriseF5": "Úrovně podpory definované smlouvou",
+    "enterpriseF6": "Náklady externích dodavatelů rozpočtované a zveřejněné",
+    "buyTitle": "Další dobití kreditů (samostatná platba)",
+    "buySubtitle": "Pokud vám kredity dojdou před další měsíční platbou, kupte si další samostatně, abyste mohli pokračovat. Jinak se práce pozastaví, dokud nebudou k dispozici nové kredity. Dobití nikdy neprobíhá automaticky. Velikosti balíčků jsou návrhy a vyžadují konečné schválení.",
+    "packCredits": "{n} kreditů",
+    "buy": "Koupit",
+    "howTitle": "Jak kredity fungují",
+    "howIntro": "Váš plán má omezenou měsíční kvótu kreditů. Stavby a změny kredity spotřebovávají. Pokud je vyčerpáte před dalším měsíčním doplněním, AppForge pozastaví práci spotřebovávající kredity, dokud si nekoupíte samostatné dobití, nepřejdete na způsobilý plán nebo nebudou k dispozici nové kredity.",
+    "planner": "Kredity plánovače",
+    "coder": "Kredity kodéra",
+    "reviewer": "Kredity recenzenta",
+    "howFooter": "Měsíční předplatná nezahrnují neomezené stavby. Složité produkty mohou vyžadovat více kreditů než přímočará stavba. Ceny kreditových balíčků uvidíte před nákupem; žádné automatické poplatky za dobití.",
+    "creditsNote": "Stavby si při spuštění aktuálně rezervují {buildCost} interních kreditů; relace Senior Dev si rezervují {seniorCost}. Další využití může vyžadovat dodatečné, samostatně placené dobití i mezi měsíčními platbami.",
+    "checkoutNoUrl": "Pokladna nevrátila platební adresu.",
+    "checkoutFailed": "Platba se nezdařila",
+    "creditCheckoutFailed": "Platba kreditů se nezdařila"
+  },
+  "credits": {
+    "title": "Došly kredity — práce pozastavena",
+    "body": "Máte {credits} kreditů; tato akce potřebuje {cost}, abyste mohli {action}. Chcete-li pokračovat před dalším měsíčním doplněním, musíte si samostatně koupit další kredity nebo zvolit způsobilý vyšší plán. Jinak práce zůstane pozastavena. Žádné automatické poplatky za dobití.",
+    "subscribe": "Zobrazit plány a možnosti kreditů",
+    "buyExtra": "Koupit kredity samostatně (USD)",
+    "actionStartBuild": "zahájit stavbu"
+  },
+  "footer": {
+    "about": "O nás",
+    "tagline": "AI tvůrce aplikací od AppForge — plánujte, kódujte, recenzujte, nasazujte.",
+    "product": "Produkt",
+    "company": "Společnost",
+    "help": "Centrum nápovědy",
+    "pricing": "Ceny",
+    "rights": "Všechna práva vyhrazena.",
+    "motionLabel": "Omezit pohyb",
+    "motionHint": "Vypne naklápění loga, lesk a další animace.",
+    "brandProduct": "Produkt TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Nový Zéland.",
+    "copyright": "© {year} TrillionAI Tech. Všechna práva vyhrazena."
+  },
+  "about": {
+    "title": "O AppForge",
+    "body": "AppForge je AI tvůrce aplikací od TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Slabé",
+    "strengthFair": "Průměrné",
+    "strengthGood": "Dobré",
+    "strengthStrong": "Silné",
+    "checkLength": "8+ znaků",
+    "checkMixed": "Velká a malá písmena",
+    "checkNumber": "Číslo",
+    "checkSymbol": "Symbol"
+  },
+  "common": {
+    "orContinueWithEmail": "nebo pokračujte e-mailem",
+    "continueWithGoogle": "Pokračovat přes Google",
+    "continueWithGitHub": "Pokračovat přes GitHub",
+    "emailInvalid": "Zadejte platnou e-mailovou adresu.",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo",
+    "noResults": "Žádné výsledky.",
+    "loading": "Načítání...",
+    "save": "Uložit",
+    "cancel": "Zrušit"
+  },
+  "landing": {
+    "metaTitle": "Vytvářejte full-stack aplikace s AI",
+    "metaDesc": "AppForge mění nápady na produkční kód pomocí multiagentních pipeline.",
+    "heroTitle": "Vytvořte produkt, který máte v hlavě. Stačí ho popsat.",
+    "heroSubtitle": "Proměňte své nápady ve skutečnost běžným jazykem. Bez zkušeností s programováním.",
+    "ctaPrimary": "Stavět s AppForge",
+    "ctaSecondary": "Prohlédněte si ceny před začátkem",
+    "allFeatures": "Prozkoumat všechny funkce",
+    "viewPlans": "Porovnat plány",
+    "heroEyebrow": "Váš nápad. Váš další produkt.",
+    "heroPlaceholder": "Popište, co chcete vytvořit…",
+    "heroHelper": "Váš nápad se uloží v tomto sezení. Vytvořte si účet, až budete připraveni stavět.",
+    "heroChip1": "Napište nebo řekněte svůj nápad",
+    "heroChip2": "Zdrojový kód zůstává váš",
+    "daylightLabel": "Osvětlení",
+    "daylightSunrise": "Východ slunce",
+    "daylightDay": "Den",
+    "daylightNight": "Noc",
+    "daylightHint": "Posunutím změníte osvětlení úvodní sekce.",
+    "daylightPresetsLabel": "Přejít na část dne",
+    "daylightAutoHint": "Podle vašeho místního času — změňte posunem jezdce.",
+    "viewPlan": "Zobrazit plán",
+    "viewTopUps": "Zobrazit dobití kreditů",
+    "flowLabel": "Od nápadu ke spuštění",
+    "flowStep1Title": "Popište to",
+    "flowStep1Body": "Napište nebo řekněte, co chcete, běžným jazykem.",
+    "flowStep2Title": "AppForge staví",
+    "flowStep2Body": "AppForge plánuje, staví a kontroluje váš projekt.",
+    "flowStep3Title": "Náhled a ladění",
+    "flowStep3Body": "Prohlédněte si vygenerovaný projekt v pracovním prostoru a požádejte o změny.",
+    "flowStep4Title": "Publikujte, až budete připraveni",
+    "flowStep4Body": "Nasaďte nebo exportujte, až bude projekt hotový. Vydání v app storech vyžadují další kontroly.",
+    "powerTitle": "Síla pod povrchem. Jednoduchost navrch.",
+    "powerSubtitle": "Začněte nápadem. Prozkoumejte nástroje, jak produkt roste.",
+    "pricingHeading": "Jasné ceny, než se zavážete",
+    "pricingSubheading": "Před začátkem vidíte měsíční cenu, zahrnutou kvótu staveb, výpočetní kredity a všechny výhody plánu.",
+    "suggestion1": "Vytvořte rezervační aplikaci pro mou firmu",
+    "suggestion2": "Vytvořte zákaznický portál s předplatnými",
+    "suggestion3": "Vytvořte mobilní aplikaci a webový dashboard",
+    "costBadge": "ŽÁDNÉ SKRYTÉ NÁKLADY NA STAVBU",
+    "costTitle": "Vězte, co vás stavba může stát",
+    "costBody": "Vaše předplatné zahrnuje měsíční kvótu staveb a výpočetní kredity. Standardní stavba si při spuštění aktuálně rezervuje {buildCost} kreditů. Přímočaré produkty jsou navrženy tak, aby se vešly do běžného stavebního postupu, ale ne každý produkt vyžaduje stejně práce.",
+    "costBody2": "Složitější produkty mohou vyžadovat další stavební iterace, více AI práce, specializované relace nebo relace Senior Dev, větší integrace či více výpočtu než standardní stavba. Pokud vám kredity dojdou před další měsíční platbou předplatného, musíte si samostatně koupit další kredity, abyste mohli okamžitě pokračovat. Jinak se stavba pozastaví, dokud nebudou k dispozici nové kredity nebo nezvolíte způsobilý vyšší plán. Předplatná neslibují neomezené dokončené produkty.",
+    "promiseTitle": "Náš cenový slib",
+    "promise1": "Standardní ceny plánů a zahrnuté kredity jsou zobrazeny před předplatným.",
+    "promise2": "Zahrnuté kredity jsou omezené. Mezi měsíčními platbami může být nutné dokoupit další kredity.",
+    "promise3": "Chcete-li po vyčerpání okamžitě pokračovat, musíte samostatně zaplatit dostatek kreditů. Jinak se práce pozastaví, dokud nebudou kredity opět k dispozici.",
+    "promise4": "Dobití jsou pouze nákupy schválené zákazníkem: žádné skryté poplatky a žádné automatické platby za dobití.",
+    "heroTitleLine1": "Vy to popíšete.",
+    "heroTitleLine2": "Naše AI to postaví.",
+    "capabilitiesLabel": "Co můžete s AppForge vytvořit",
+    "capabilityApps": "Aplikace",
+    "capabilityGames": "Hry",
+    "capabilityTools": "Nástroje",
+    "capabilitySoftware": "Software",
+    "capabilityWebsites": "Weby",
+    "capabilityAgents": "AI agenti",
+    "capabilityGamesNote": "Ve vývoji",
+    "capabilityGamesHint": "Vývoj her s TrillionEngine je stále ve vývoji. Hru do prohlížeče už dnes vytvořit můžete.",
+    "starterApps": "Vytvoř aplikaci pro mou firmu, kde se zákazníci zaregistrují, prohlédnou služby a rezervují termín.",
+    "starterGames": "Vytvoř hru do prohlížeče s ovládáním klávesnicí i dotykem, počítadlem skóre a tlačítkem pro restart.",
+    "starterTools": "Vytvoř interní nástroj, kde můj tým eviduje zakázky, sleduje jejich stav a exportuje CSV report.",
+    "starterSoftware": "Vytvoř malý firemní systém se zákazníky, fakturami a panelem měsíčních příjmů.",
+    "starterWebsites": "Vytvoř profesionální web pro mou firmu s úvodní stránkou, službami, ceníkem, referencemi a kontaktním formulářem.",
+    "starterAgents": "Vytvoř AI asistenta, který odpovídá na otázky o mé firmě z mých vlastních dokumentů a při nejistotě předá konverzaci člověku.",
+    "quickTitle": "Rychlá vylepšení",
+    "quickHint": "Přidejte vylepšení do svého zadání. Nic se nevytvoří, dokud nestisknete Vytvořit.",
+    "quickItems": {
+      "design": {
+        "label": "Vylepšit celkový design",
+        "prompt": "Projděte aktuální rozhraní a vylepšete vizuální hierarchii, typografii, rozestupy, zarovnání, konzistenci barev a profesionální dojem. Zachovejte identitu značky, zákaznická data a stávající funkčnost."
+      },
+      "mobile": {
+        "label": "Vylepšit mobilní rozložení",
+        "prompt": "Zkontrolujte aplikaci na mobilních velikostech obrazovky. Opravte přetékající obsah, překrývající se komponenty, problémy s navigací, typografii, rozestupy a dotykové ovládání. Zachovejte funkčnost i desktopová rozložení a změny otestujte na podporovaných velikostech."
+      },
+      "hero": {
+        "label": "Animovat hlavní sekci",
+        "prompt": "Přidejte jemné, postupné vstupní animace k nadpisu, popisu a hlavním tlačítkům domovské stránky. Zachovejte rychlé načítání, čitelnost a přístupnost. Respektujte nastavení omezeného pohybu a vyhněte se posunu rozložení."
+      },
+      "navigation": {
+        "label": "Přidat přichycenou navigaci",
+        "prompt": "Nasaďte kompaktní responzivní navigační hlavičku, která zůstane dostupná při posouvání. Zachovejte stávající cíle navigace a zajistěte, aby nezakrývala obsah ani nepřekážela mobilnímu ovládání."
+      },
+      "speed": {
+        "label": "Zlepšit výkon",
+        "prompt": "Najděte měřitelná výkonnostní úzká místa projektu. Optimalizujte zbytečné vykreslování, doručování obrázků, načítání zdrojů a neefektivní požadavky. Zachovejte funkčnost a doložte zlepšení měřeními před a po."
+      },
+      "accessibility": {
+        "label": "Zlepšit přístupnost",
+        "prompt": "Zlepšete přístupnost rozhraní: navigaci klávesnicí, viditelné stavy fokusu, popisky formulářů, kontrast barev a oznámení pro čtečky obrazovky. Zachovejte současný vzhled a funkčnost."
+      }
+    },
+    "aboutEyebrow": "O AppForge",
+    "aboutHeading1": "Vaše představa.",
+    "aboutHeading2": "Naše technika.",
+    "aboutP1": "AppForge je vývojová platforma s umělou inteligencí, která mění nápady na weby, aplikace a fungující software.",
+    "aboutP2": "Popište vlastními slovy, co chcete vytvořit. AppForge vám pomůže produkt postavit, prohlédnout, doladit a připravit ke spuštění.",
+    "aboutP3": "Ať už zakládáte první firmu, rozvíjíte existující společnost nebo tvoříte další softwarový produkt, AppForge přibližuje vývoj každému.",
+    "aboutClose1": "Nápad přinášíte vy.",
+    "aboutClose2": "AppForge vám pomůže ho postavit.",
+    "aboutCardDescribeTitle": "Popište",
+    "aboutCardDescribeBody": "Řekněte AppForge, co chcete vytvořit.",
+    "aboutCardBuildTitle": "Postavte",
+    "aboutCardBuildBody": "Proměňte pokyny ve fungující software.",
+    "aboutCardImproveTitle": "Vylepšujte",
+    "aboutCardImproveBody": "Dolaďte produkt v jednoduchých rozhovorech.",
+    "aboutCta": "Začít tvořit",
+    "faqHeading": "Otázky? Jasné odpovědi.",
+    "faqSubheading": "Vše, co potřebujete vědět o tvorbě, vylepšování a spouštění dalšího produktu s AppForge.",
+    "faqContact": "Kontaktovat AppForge",
+    "faqQ1": "Co mohu s AppForge vytvořit?",
+    "faqA1": "Weby, webové aplikace, interní nástroje a firemní software. Popište produkt běžným jazykem – AppForge ho naplánuje, postaví a ukáže fungující náhled.",
+    "faqQ2": "Jak fungují kredity na tvorbu?",
+    "faqA2": "Každý plán obsahuje měsíční limit kreditů a sestavení při startu kredity rezervuje. Pokud se minou před měsíčním doplněním, práce se pozastaví, dokud nekoupíte samostatné dobití nebo nebudou dostupné nové kredity. Dobití nikdy není automatické.",
+    "faqQ3": "Mohu exportovat zdrojový kód?",
+    "faqA3": "Ano. Projekt lze exportovat jako zdrojový kód, který si ponecháte, takže software, který vytvoříte, není uzamčen v AppForge.",
+    "faqQ4": "Jak kontaktuji podporu?",
+    "faqA4": "Napište na hello@trillionaitech.com a tým TrillionAI Tech odpoví. Uveďte název projektu, abychom rychle našli váš pracovní prostor.",
+    "templatesTitle": "Začněte ze šablony",
+    "templatesHint": "Přidá do vašeho pole úvodní zadání — nic se nestaví, dokud neodešlete.",
+    "templatesUse": "Použít šablonu",
+    "templatesPrev": "Předchozí šablony",
+    "templatesNext": "Další šablony",
+    "template1Name": "Firemní web",
+    "template1Brief": "Vytvořte moderní firemní web s úvodní sekcí, službami, referencemi, kontaktním formulářem a patičkou. Rychlý a přizpůsobený mobilu.",
+    "template2Name": "E-shop",
+    "template2Brief": "Vytvořte e-shop s katalogem produktů, stránkami produktů, košíkem a pokladnou a také administrací skladu a objednávek.",
+    "template3Name": "Rezervační aplikace",
+    "template3Brief": "Vytvořte rezervační aplikaci se seznamem služeb, kalendářem volných termínů, údaji zákazníka a potvrzovacími e-maily.",
+    "template4Name": "Zákaznický panel",
+    "template4Brief": "Vytvořte zákaznický panel s bezpečným přihlášením, klíčovými metrikami, prohledávatelnou tabulkou a nastavením účtu.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Vytvořte portfolio s galerií projektů, stránkami případových studií, sekcí o mně a kontaktním formulářem."
+  },
+  "settings": {
+    "title": "Nastavení",
+    "displayName": "Zobrazované jméno",
+    "email": "E-mail",
+    "tabs": {
+      "account": "Účet",
+      "security": "Zabezpečení",
+      "notifications": "Oznámení",
+      "billing": "Fakturace",
+      "language": "Jazyk"
+    }
+  },
+  "help": {
+    "title": "Centrum nápovědy",
+    "subtitle": "Průvodci, fakturace, nasazení a agenti",
+    "search": "Hledat v článcích nápovědy…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Začínáme",
+        "body": "Vytvořte účet, spusťte první stavbu a nasaďte."
+      },
+      "billing": {
+        "title": "Fakturace a kredity",
+        "body": "Plány, zkušební období, kreditové balíčky a pozastavené stavby."
+      },
+      "deploy": {
+        "title": "Nasazení a hosting",
+        "body": "Hosting, proměnné prostředí a kontroly stavu."
+      },
+      "agents": {
+        "title": "AI agenti",
+        "body": "Pracovní postupy Planner, Coder, Reviewer a Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Stránka nenalezena",
+    "body": "Stránka, kterou hledáte, neexistuje nebo byla přesunuta.",
+    "home": "Zpět na úvod"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Hledat příkazy…",
+    "notifications": "Oznámení",
+    "profile": "Profil",
+    "signInPrompt": "Přihlaste se, abyste viděli své aplikace.",
+    "signIn": "Přihlásit se",
+    "currentPlan": "Aktuální plán",
+    "active": "Aktivní",
+    "buildsThisMonth": "Stavby tento měsíc",
+    "credits": "Kredity",
+    "getCredits": "Získat kredity",
+    "upgrade": "Vylepšit",
+    "myApps": "Moje aplikace",
+    "redeemCode": "Uplatnit kód",
+    "newApp": "Nová aplikace",
+    "noApps": "Zatím jste nevytvořili žádné aplikace.",
+    "createFirst": "Vytvořte svou první aplikaci",
+    "viewBuild": "Zobrazit stavbu",
+    "improve": "Vylepšit",
+    "newBuild": "Nová stavba",
+    "stats": {
+      "totalBuilds": "Celkem staveb",
+      "successful": "Úspěšné",
+      "successRate": "Úspěšnost",
+      "deploys": "Nasazení"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Multiagentní orchestrátor",
+      "hero": "Agenti Planner, Coder a Reviewer pracují paralelně, aby vaše aplikace byla hotová rychleji."
+    },
+    "livePreview": {
+      "title": "Živý náhled",
+      "hero": "Sledujte, jak se vaše aplikace aktualizuje v reálném čase, když agenti píší kód — v zobrazení pro počítač i mobil."
+    },
+    "deploy": {
+      "title": "Nasazení jedním kliknutím",
+      "hero": "Publikujte na svůj hosting s kontrolami stavu a možností vrácení."
+    },
+    "databaseWizard": {
+      "title": "Průvodce databází",
+      "hero": "Nastavte Postgres, spusťte migrace a připojte ověřování během minut."
+    },
+    "templates": {
+      "title": "Knihovna šablon",
+      "hero": "Začněte z produkčně připravených základů pro SaaS, dashboardy a další."
+    },
+    "onboardingAssistant": {
+      "title": "AI asistent onboardingu",
+      "hero": "Vedené nastavení podle vašeho stacku, cílů a zkušeností."
+    }
+  },
+  "voice": {
+    "promptLabel": "Co chcete vytvořit?",
+    "listening": "Poslouchám…",
+    "start": "Spustit hlasový vstup",
+    "unavailable": "Hlasový vstup není dostupný",
+    "unsupported": "Tento prohlížeč nepodporuje hlasový vstup.",
+    "error": "Rozpoznávání řeči se nezdařilo. Žádost můžete napsat.",
+    "micBlocked": "Mikrofon se nepodařilo spustit. Zkontrolujte oprávnění prohlížeče."
+  },
+  "claims": {
+    "planned": {
+      "label": "Zatím nedostupné",
+      "explanation": "Chybí potřebné důkazy, proto AppForge zatím podporu netvrdí."
+    },
+    "experimental": {
+      "label": "Experimentální",
+      "explanation": "Důkazy existují, ale tato schopnost ještě není připravena na produkční slib."
+    },
+    "structural": {
+      "label": "Základ dostupný",
+      "explanation": "Potřebná struktura existuje, ale důkazy o sestavení od začátku do konce jsou neúplné."
+    },
+    "buildable": {
+      "label": "Podpora sestavení",
+      "explanation": "AppForge má důkazy o sestavení, ale důkazy o běhu ještě nejsou úplné."
+    },
+    "runnable": {
+      "label": "Spustitelné",
+      "explanation": "Vytvořený výsledek má důkazy o běhu, ale důkazy o nasazení ještě nejsou úplné."
+    },
+    "deployable": {
+      "label": "Nasaditelné",
+      "explanation": "Důkazy o nasazení existují, ale úplné ověření ještě není dokončeno."
+    },
+    "verified": {
+      "label": "Ověřené",
+      "explanation": "Schopnost má aktuální důkazy o ověření, ale není certifikována pro produkci."
+    },
+    "productionCertified": {
+      "label": "Certifikováno pro produkci",
+      "explanation": "Aktuální důkazy o adaptéru, zdrojích, běhu a platformě jsou certifikovány pro produkci."
+    },
+    "regression": {
+      "explanation": "Regrese zneplatnila předchozí tvrzení. AppForge tuto schopnost snížil, dokud nepřijdou čerstvé důkazy."
+    },
+    "quarantined": {
+      "explanation": "Důkazy této schopnosti jsou v karanténě, proto AppForge netvrdí podporu, dokud karanténu nezruší nové ověření."
+    },
+    "versionMismatch": {
+      "explanation": "Důkazy neodpovídají inzerované verzi, proto AppForge nepřebírá předchozí tvrzení."
+    },
+    "stale": {
+      "explanation": "Důkazy jsou zastaralé nebo jejich aktuálnost není známa. AppForge tvrzení snížil do nového ověření."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Představení produktů AppForge",
+    "badge": "JEDEN NÁPAD. NEKONEČNÉ MOŽNOSTI.",
+    "title": "Od představy k vytvoření.",
+    "lead": "Vytvářejte aplikace, weby, software, chytré nástroje a AI zážitky běžným jazykem.",
+    "sublead": "Popište svůj nápad. Sledujte, jak dostává podobu. Vylaďte ho, dokud nebude přesně podle vás.",
+    "ctaPrimary": "Začít tvořit",
+    "ctaSecondary": "Prozkoumejte, co můžete vytvořit",
+    "imageAlt": "Plovoucí notebook, tablet a smartphone AppForge se zlatými rámy a softwarovými rozhraními na tmavě safírově modré",
+    "cardTagline": "Naplánujte, vytvořte a vylaďte aplikace z popisu podnikání.",
+    "cardAction": "Otevřít tvůrce"
+  },
+  "capabilities": {
+    "sectionAria": "Možnosti produktu",
+    "badge": "PRODUKTY, KTERÉ MŮŽETE VYTVOŘIT",
+    "heading": "Proměňte nápady v fungující digitální produkty.",
+    "subheading": "Vyberte kartu níže a prozkoumejte její architekturu, nebo si do tvůrce rovnou načtěte upravitelný výchozí popis.",
+    "appsTitle": "Vytvořte aplikaci, kterou si lidé zamilují.",
+    "appsDesc": "Proměňte nápad v intuitivní aplikaci navrženou kolem lidí, kteří ji budou používat.",
+    "appsAction": "Vytvořit aplikaci",
+    "gamesTitle": "Vytvářejte světy, které stojí za prozkoumání.",
+    "gamesDesc": "Oživte své herní nápady díky budoucí integraci TrillionEngine.",
+    "gamesBadge": "Ve vývoji (TrillionEngine)",
+    "gamesDisabledNote": "Připravovaná integrace TrillionEngine",
+    "toolsTitle": "Usnadněte si každodenní úkoly.",
+    "toolsDesc": "Vytvářejte praktické digitální nástroje, které zjednodušují práci, šetří čas a automatizují opakující se procesy.",
+    "toolsAction": "Vytvořit nástroj",
+    "softwareTitle": "Software postavený kolem vašich potřeb.",
+    "softwareDesc": "Vytvářejte software na míru podle svého podnikání, procesů a ambicí.",
+    "softwareAction": "Vytvořit software",
+    "websitesTitle": "Udělejte první dojem nezapomenutelným.",
+    "websitesDesc": "Vytvářejte krásné responzivní weby, které představí vaši značku a spojí vás se zákazníky.",
+    "websitesAction": "Vytvořit web",
+    "agentsTitle": "Zapojte inteligenci do práce.",
+    "agentsDesc": "Vytvářejte AI asistenty a agenty, kteří komunikují, organizují informace a automatizují podporované úkoly.",
+    "agentsAction": "Vytvořit AI agenta",
+    "compareAction": "Porovnat",
+    "compareAria": "Porovnání dvou výchozích popisů",
+    "compareHint": "Podívejte se, co každý popis pokrývá, a přidejte ten vybraný do pole pro tvorbu.",
+    "compareIncludes": "Co tento popis obsahuje",
+    "compareUse": "Použít tento popis",
+    "compareClear": "Zrušit porovnání"
+  }
+}

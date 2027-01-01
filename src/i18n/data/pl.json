@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Ustawienia",
+    "language": "Język",
+    "menu": "Menu",
+    "closeMenu": "Zamknij menu",
+    "dark": "Ciemny",
+    "light": "Jasny",
+    "login": "Zaloguj się",
+    "signUp": "Zarejestruj się",
+    "logout": "Wyloguj się",
+    "dashboard": "Panel",
+    "editor": "Edytor",
+    "admin": "Administrator",
+    "upgrade": "Ulepsz plan",
+    "trial": "Okres próbny ({tier})",
+    "layout": "Układ",
+    "layoutAuto": "Auto",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Komputer",
+    "pricing": "Cennik",
+    "languageSearch": "Szukaj języków",
+    "languageEmpty": "Nie znaleziono języków",
+    "languageEnglishOnly": "Tekst angielski",
+    "languageDetected": "Wykryto w przeglądarce",
+    "languageKeep": "Zachowaj {language}",
+    "languageSeeAll": "Zobacz wszystkie języki",
+    "languageCoverage": "W pełni przetłumaczono {full} z {total} języków",
+    "languageScriptOnlyCount": "{count} tylko pismo",
+    "languageFilterFull": "Tylko przetłumaczone",
+    "languageFilterAll": "Wszystkie języki"
+  },
+  "login": {
+    "confirming": "Potwierdzamy konto i przygotowujemy dostęp do AppForge…",
+    "forgot": "Nie pamiętasz hasła?",
+    "oauthUnavailable": "Ten dostawca logowania jest teraz niedostępny. Użyj adresu e-mail.",
+    "invalidCredentials": "Ten zestaw adresu e-mail i hasła nie jest rozpoznawany.",
+    "emailNotConfirmed": "Najpierw potwierdź adres e-mail. Znajdź w skrzynce link weryfikacyjny AppForge, a następnie zaloguj się ponownie.",
+    "rateLimited": "Zbyt wiele prób logowania. Odczekaj chwilę i spróbuj ponownie.",
+    "title": "Witaj ponownie",
+    "subtitle": "Zaloguj się, aby generować aplikacje i zarządzać swoją przestrzenią pracy.",
+    "email": "E-mail",
+    "password": "Hasło",
+    "submit": "Zaloguj się",
+    "pending": "Logowanie...",
+    "failed": "Logowanie nie powiodło się.",
+    "newTo": "Nowy w AppForge?",
+    "createAccount": "Utwórz konto",
+    "ssoFailed": "Logowanie przez firmowe SSO nie powiodło się. Spróbuj ponownie lub użyj hasła.",
+    "signInWithSso": "Zaloguj się przez SSO",
+    "ssoUses": "{org} korzysta z firmowego SSO ({provider})."
+  },
+  "signup": {
+    "strength": "Siła hasła",
+    "verifyNote": "Dla Twojego bezpieczeństwa wysyłamy e-mailem link weryfikacyjny przed pierwszym logowaniem. Jeśli nie dotarł w ciągu kilku minut, sprawdź folder spam.",
+    "title": "Utwórz konto",
+    "subtitle": "Zacznij tworzyć aplikacje full-stack z AI.",
+    "email": "E-mail",
+    "password": "Hasło",
+    "confirm": "Potwierdź hasło",
+    "minChars": "Co najmniej 8 znaków.",
+    "submit": "Zarejestruj się",
+    "pending": "Tworzenie konta...",
+    "failed": "Rejestracja nie powiodła się.",
+    "mismatch": "Hasła nie są zgodne.",
+    "hasAccount": "Masz już konto?",
+    "logIn": "Zaloguj się",
+    "checkTitle": "Sprawdź swoją skrzynkę",
+    "checkBody": "Wysłaliśmy link potwierdzający na adres {email}. Potwierdź adres, a następnie zaloguj się, aby rozpocząć sesję.",
+    "goToLogin": "Przejdź do logowania"
+  },
+  "pricing": {
+    "trialBadge": "Poznaj bezpłatnie — płatne przetwarzanie AI wymaga zatwierdzonego limitu",
+    "title": "Wybierz swój plan",
+    "subtitle": "Przejrzyste miesięczne ceny w USD z ograniczoną pulą dołączonych kredytów. Bardziej złożone prace mogą wymagać osobnych doładowań zatwierdzonych przez klienta. Nowe ceny są przygotowane do publikacji.",
+    "mostPopular": "NAJPOPULARNIEJSZY",
+    "currentPlan": "Obecny plan",
+    "startTrial": "Rozpocznij bezpłatny okres próbny",
+    "contactSales": "Skontaktuj się z działem sprzedaży",
+    "loading": "Ładowanie...",
+    "perMonth": "/mies.",
+    "freeName": "Bezpłatny",
+    "freeDesc": "Poznaj platformę i przygotuj opis produktu",
+    "freeF1": "Opis produktu i szacunek zakresu",
+    "freeF2": "Brak obietnicy płatnego przetwarzania AI",
+    "freeF3": "Przykłady i wskazówki dotyczące platformy",
+    "freeF4": "Zasoby społeczności",
+    "starterName": "Starter",
+    "starterDesc": "Dla osób, które po raz pierwszy tworzą realny produkt",
+    "starterF1": "Zlecenia budowy o określonym zakresie, w granicach mierzonych limitów użycia",
+    "starterF2": "Ilustracyjny wewnętrzny limit kosztów zewnętrznych: 12 USD/mies.",
+    "starterF3": "Zatwierdzone szablony i eksport kodu źródłowego",
+    "starterF4": "Eksport do GitHub tam, gdzie jest obsługiwany",
+    "starterF5": "Pomoc we wdrożeniu zależna od zakresu i opłat dostawców",
+    "starterF6": "Kredyty są ograniczone; dalsza budowa może wymagać osobnego doładowania",
+    "builderName": "Builder",
+    "builderDesc": "Dla przedsiębiorców budujących produkt lub narzędzie biznesowe",
+    "builderF1": "Miesięczna aktywność budowy o określonym zakresie, nigdy nielimitowana",
+    "builderF2": "Ilustracyjny wewnętrzny limit kosztów zewnętrznych: 35 USD/mies.",
+    "builderF3": "Priorytetowe planowanie w zależności od możliwości",
+    "builderF4": "Zaawansowane integracje wyceniane według złożoności",
+    "builderF5": "Eksport kodu źródłowego i opcje wdrożenia",
+    "builderF6": "Dodatkowe kredyty trzeba kupić osobno, jeśli zostaną wykorzystane przed odnowieniem",
+    "studioName": "Studio",
+    "studioDesc": "Dla zespołów budujących i rozwijających wiele produktów",
+    "studioF1": "Zlecenia budowy w ramach sztywnego, mierzonego budżetu",
+    "studioF2": "Ilustracyjny wewnętrzny limit kosztów zewnętrznych: 95 USD/mies.",
+    "studioF3": "Współpraca zespołowa tam, gdzie jest obsługiwana",
+    "studioF4": "Bezpieczeństwo i SSO oceniane indywidualnie w umowie",
+    "studioF5": "Planowane wsparcie priorytetowe zgodnie z umową",
+    "studioF6": "Złożone budowy i doładowania w trakcie cyklu wymagają zgody i płatności",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Techniczne i bezpieczeństwa potrzeby szyte na miarę dla ugruntowanych organizacji",
+    "enterpriseF1": "Brak nielimitowanych budów i mocy obliczeniowej; wymagane limity umowne",
+    "enterpriseF2": "Od 2 499 USD/mies.; wymagana indywidualna wycena",
+    "enterpriseF3": "Indywidualna umowa serwisowa i SLA",
+    "enterpriseF4": "Dedykowana infrastruktura wyceniana osobno",
+    "enterpriseF5": "Poziomy wsparcia określone w umowie",
+    "enterpriseF6": "Koszty zewnętrznych dostawców ujęte w budżecie i ujawnione",
+    "buyTitle": "Dodatkowe doładowania kredytów (osobna płatność)",
+    "buySubtitle": "Jeśli wyczerpiesz kredyty przed kolejną płatnością miesięczną, kup dodatkowe osobno, aby dalej budować. W przeciwnym razie praca zostaje wstrzymana do czasu udostępnienia nowych kredytów. Doładowania nigdy nie są automatyczne. Rozmiary pakietów są propozycją i wymagają ostatecznego zatwierdzenia.",
+    "packCredits": "{n} kredytów",
+    "buy": "Kup",
+    "howTitle": "Jak działają kredyty",
+    "howIntro": "Twój plan ma ograniczoną miesięczną pulę kredytów. Budowy i zmiany zużywają kredyty. Jeśli wyczerpiesz je przed kolejnym miesięcznym uzupełnieniem, AppForge wstrzyma prace zużywające kredyty, dopóki nie kupisz osobnego doładowania, nie przejdziesz na odpowiedni plan lub nie pojawią się nowe kredyty.",
+    "planner": "Kredyty planisty",
+    "coder": "Kredyty programisty",
+    "reviewer": "Kredyty recenzenta",
+    "howFooter": "Abonamenty miesięczne nie obejmują nielimitowanych budów. Złożone produkty mogą wymagać więcej kredytów niż prosta budowa. Ceny pakietów kredytów zobaczysz przed zakupem; żadnych automatycznych obciążeń.",
+    "creditsNote": "Budowy rezerwują obecnie {buildCost} kredytów wewnętrznych na starcie; sesje Senior Dev rezerwują {seniorCost}. Dodatkowe użycie może wymagać osobno opłaconego doładowania, nawet między płatnościami miesięcznymi.",
+    "checkoutNoUrl": "Kasa nie zwróciła adresu URL płatności.",
+    "checkoutFailed": "Płatność nie powiodła się",
+    "creditCheckoutFailed": "Płatność za kredyty nie powiodła się"
+  },
+  "credits": {
+    "title": "Brak kredytów — praca wstrzymana",
+    "body": "Masz {credits} kredytów; ta czynność wymaga {cost}, aby {action}. Aby kontynuować przed kolejnym miesięcznym uzupełnieniem, musisz osobno kupić dodatkowe kredyty lub wybrać odpowiedni wyższy plan. W przeciwnym razie praca pozostaje wstrzymana. Bez automatycznych obciążeń.",
+    "subscribe": "Zobacz plany i opcje kredytów",
+    "buyExtra": "Kup kredyty osobno (USD)",
+    "actionStartBuild": "rozpocząć budowę"
+  },
+  "footer": {
+    "about": "O nas",
+    "tagline": "Kreator aplikacji AI od AppForge — planuj, koduj, recenzuj, wdrażaj.",
+    "product": "Produkt",
+    "company": "Firma",
+    "help": "Centrum pomocy",
+    "pricing": "Cennik",
+    "rights": "Wszelkie prawa zastrzeżone.",
+    "motionLabel": "Ogranicz ruch",
+    "motionHint": "Wyłącza przechylanie logo, połysk i inne animacje.",
+    "brandProduct": "Produkt TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Nowa Zelandia.",
+    "copyright": "© {year} TrillionAI Tech. Wszelkie prawa zastrzeżone."
+  },
+  "about": {
+    "title": "O AppForge",
+    "body": "AppForge to kreator aplikacji AI od TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Słabe",
+    "strengthFair": "Przeciętne",
+    "strengthGood": "Dobre",
+    "strengthStrong": "Silne",
+    "checkLength": "8+ znaków",
+    "checkMixed": "Wielkie i małe litery",
+    "checkNumber": "Cyfra",
+    "checkSymbol": "Znak specjalny"
+  },
+  "common": {
+    "orContinueWithEmail": "lub kontynuuj przez e-mail",
+    "continueWithGoogle": "Kontynuuj z Google",
+    "continueWithGitHub": "Kontynuuj z GitHub",
+    "emailInvalid": "Podaj prawidłowy adres e-mail.",
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło",
+    "noResults": "Brak wyników.",
+    "loading": "Ładowanie...",
+    "save": "Zapisz",
+    "cancel": "Anuluj"
+  },
+  "landing": {
+    "metaTitle": "Twórz aplikacje full-stack z AI",
+    "metaDesc": "AppForge zamienia pomysły w kod produkcyjny dzięki potokom wielu agentów.",
+    "heroTitle": "Zbuduj produkt, który masz w głowie. Po prostu go opisz.",
+    "heroSubtitle": "Zamień pomysły w rzeczywistość zwykłym językiem. Bez doświadczenia w programowaniu.",
+    "ctaPrimary": "Buduj z AppForge",
+    "ctaSecondary": "Zobacz cennik przed startem",
+    "allFeatures": "Poznaj wszystkie funkcje",
+    "viewPlans": "Porównaj plany",
+    "heroEyebrow": "Twój pomysł. Twój kolejny produkt.",
+    "heroPlaceholder": "Opisz, co chcesz zbudować…",
+    "heroHelper": "Twój pomysł jest zapisany w tej sesji. Utwórz konto, gdy będziesz gotowy budować.",
+    "heroChip1": "Wpisz lub wypowiedz swój pomysł",
+    "heroChip2": "Kod źródłowy zostaje u Ciebie",
+    "daylightLabel": "Oświetlenie",
+    "daylightSunrise": "Wschód słońca",
+    "daylightDay": "Dzień",
+    "daylightNight": "Noc",
+    "daylightHint": "Przesuń, aby zmienić oświetlenie nagłówka.",
+    "daylightPresetsLabel": "Przejdź do pory dnia",
+    "daylightAutoHint": "Zgodnie z Twoim czasem lokalnym — przesuń suwak, aby zmienić.",
+    "viewPlan": "Zobacz plan",
+    "viewTopUps": "Zobacz doładowania kredytów",
+    "flowLabel": "Od pomysłu do publikacji",
+    "flowStep1Title": "Opisz to",
+    "flowStep1Body": "Napisz lub powiedz, czego chcesz, zwykłym językiem.",
+    "flowStep2Title": "AppForge buduje",
+    "flowStep2Body": "AppForge planuje, buduje i sprawdza Twój projekt.",
+    "flowStep3Title": "Podejrzyj i dopracuj",
+    "flowStep3Body": "Zobacz wygenerowany projekt w obszarze roboczym i poproś o zmiany.",
+    "flowStep4Title": "Opublikuj, gdy będziesz gotowy",
+    "flowStep4Body": "Wdróż lub wyeksportuj, gdy projekt jest gotowy. Publikacje w sklepach z aplikacjami wymagają dodatkowych kontroli.",
+    "powerTitle": "Moc pod spodem. Prostota na wierzchu.",
+    "powerSubtitle": "Zacznij od pomysłu. Poznawaj narzędzia w miarę rozwoju produktu.",
+    "pricingHeading": "Jasne ceny, zanim się zobowiążesz",
+    "pricingSubheading": "Zobacz cenę miesięczną, wliczony limit budowań, kredyty obliczeniowe i wszystkie korzyści planu, zanim zaczniesz.",
+    "suggestion1": "Zbuduj aplikację do rezerwacji dla mojej firmy",
+    "suggestion2": "Utwórz portal klienta z subskrypcjami",
+    "suggestion3": "Zrób aplikację mobilną i panel webowy",
+    "costBadge": "BEZ UKRYTYCH KOSZTÓW BUDOWANIA",
+    "costTitle": "Wiedz, ile może kosztować Twoje budowanie",
+    "costBody": "Twoja subskrypcja obejmuje miesięczny limit budowań i kredyty obliczeniowe. Standardowe budowanie rezerwuje obecnie {buildCost} kredytów na starcie. Proste produkty mieszczą się w normalnym procesie budowania, ale nie każdy produkt wymaga tyle samo pracy.",
+    "costBody2": "Bardziej złożone produkty mogą wymagać dodatkowych iteracji budowania, więcej pracy AI, sesji specjalistycznych lub Senior Dev, większych integracji albo więcej obliczeń niż standardowe budowanie. Jeśli zabraknie Ci kredytów przed kolejną miesięczną płatnością, musisz osobno kupić dodatkowe kredyty, aby od razu kontynuować. W przeciwnym razie budowanie zostanie wstrzymane, dopóki nie pojawią się nowe kredyty lub nie wybierzesz uprawnionego wyższego planu. Subskrypcje nie obiecują nieograniczonej liczby ukończonych produktów.",
+    "promiseTitle": "Nasza obietnica cenowa",
+    "promise1": "Standardowe ceny planów i wliczone kredyty są pokazywane przed subskrypcją.",
+    "promise2": "Wliczone kredyty są ograniczone. Między miesięcznymi płatnościami może być konieczny zakup dodatkowych kredytów.",
+    "promise3": "Aby kontynuować natychmiast po wyczerpaniu, musisz osobno zapłacić za wystarczającą liczbę kredytów. W przeciwnym razie praca zostanie wstrzymana do czasu pojawienia się nowych kredytów.",
+    "promise4": "Doładowania to wyłącznie zakupy zatwierdzone przez klienta: bez ukrytych opłat i bez automatycznych płatności za doładowania.",
+    "heroTitleLine1": "Ty to opisujesz.",
+    "heroTitleLine2": "Nasza AI to buduje.",
+    "capabilitiesLabel": "Co możesz zbudować w AppForge",
+    "capabilityApps": "Aplikacje",
+    "capabilityGames": "Gry",
+    "capabilityTools": "Narzędzia",
+    "capabilitySoftware": "Programy",
+    "capabilityWebsites": "Strony",
+    "capabilityAgents": "Agenci AI",
+    "capabilityGamesNote": "W budowie",
+    "capabilityGamesHint": "Tworzenie gier w TrillionEngine jest jeszcze w budowie. Grę przeglądarkową możesz zbudować już dziś.",
+    "starterApps": "Zbuduj aplikację dla mojej firmy, w której klienci mogą się zarejestrować, przejrzeć usługi i zarezerwować termin.",
+    "starterGames": "Zbuduj grę przeglądarkową ze sterowaniem klawiaturą i dotykiem, licznikiem punktów i przyciskiem restartu.",
+    "starterTools": "Zbuduj narzędzie wewnętrzne, w którym mój zespół zapisuje zlecenia, śledzi ich status i eksportuje raport CSV.",
+    "starterSoftware": "Zbuduj mały system firmowy z klientami, fakturami i pulpitem z miesięcznym przychodem.",
+    "starterWebsites": "Zbuduj profesjonalną stronę dla mojej firmy ze stroną główną, usługami, cennikiem, opiniami i formularzem kontaktowym.",
+    "starterAgents": "Zbuduj asystenta AI, który odpowiada na pytania o moją firmę na podstawie moich dokumentów i przekazuje rozmowę człowiekowi, gdy nie jest pewien.",
+    "quickTitle": "Szybkie ulepszenia",
+    "quickHint": "Dodaj ulepszenie do swojego opisu. Nic nie zostanie zbudowane, dopóki nie naciśniesz Zbuduj.",
+    "quickItems": {
+      "design": {
+        "label": "Popraw ogólny wygląd",
+        "prompt": "Przejrzyj obecny interfejs i popraw hierarchię wizualną, typografię, odstępy, wyrównanie, spójność kolorów i profesjonalną prezentację. Zachowaj identyfikację marki, dane klientów i istniejącą funkcjonalność."
+      },
+      "mobile": {
+        "label": "Popraw układ mobilny",
+        "prompt": "Sprawdź aplikację na mobilnych rozmiarach ekranu. Napraw wychodzące treści, nakładające się komponenty, problemy z nawigacją, typografię, odstępy i obsługę dotykową. Zachowaj funkcjonalność i układy desktopowe, a zmiany przetestuj na obsługiwanych rozmiarach."
+      },
+      "hero": {
+        "label": "Animuj sekcję główną",
+        "prompt": "Zastosuj subtelne, sekwencyjne animacje wejścia do nagłówka, opisu i głównych przycisków strony startowej. Zachowaj szybkie ładowanie, czytelność i dostępność. Uszanuj ustawienie ograniczonego ruchu i unikaj przesuwania układu."
+      },
+      "navigation": {
+        "label": "Dodaj przyklejoną nawigację",
+        "prompt": "Wdróż kompaktowy, responsywny nagłówek nawigacji dostępny podczas przewijania. Zachowaj istniejące cele nawigacji i upewnij się, że nie zasłania treści ani nie przeszkadza w obsłudze mobilnej."
+      },
+      "speed": {
+        "label": "Popraw wydajność",
+        "prompt": "Zidentyfikuj mierzalne wąskie gardła wydajności projektu. Zoptymalizuj zbędne renderowanie, dostarczanie obrazów, ładowanie zasobów i nieefektywne żądania. Zachowaj funkcjonalność i udokumentuj poprawę pomiarami przed i po."
+      },
+      "accessibility": {
+        "label": "Popraw dostępność",
+        "prompt": "Popraw dostępność interfejsu: nawigację klawiaturą, widoczne stany fokusu, etykiety formularzy, kontrast kolorów i komunikaty dla czytników ekranu. Zachowaj obecny wygląd i funkcjonalność."
+      }
+    },
+    "aboutEyebrow": "O AppForge",
+    "aboutHeading1": "Twoja wyobraźnia.",
+    "aboutHeading2": "Nasza inżynieria.",
+    "aboutP1": "AppForge to platforma programistyczna oparta na AI, która zamienia pomysły w strony, aplikacje i działające oprogramowanie.",
+    "aboutP2": "Opisz własnymi słowami, co chcesz stworzyć. AppForge pomaga zbudować, obejrzeć, dopracować i przygotować produkt do premiery.",
+    "aboutP3": "Niezależnie od tego, czy zakładasz pierwszy biznes, rozwijasz istniejącą firmę, czy tworzysz kolejny produkt software’owy, AppForge przybliża proces tworzenia.",
+    "aboutClose1": "Pomysł przynosisz Ty.",
+    "aboutClose2": "AppForge pomaga go zbudować.",
+    "aboutCardDescribeTitle": "Opisz",
+    "aboutCardDescribeBody": "Powiedz AppForge, co chcesz stworzyć.",
+    "aboutCardBuildTitle": "Zbuduj",
+    "aboutCardBuildBody": "Zamień instrukcje w działające oprogramowanie.",
+    "aboutCardImproveTitle": "Ulepszaj",
+    "aboutCardImproveBody": "Dopracowuj produkt w prostych rozmowach.",
+    "aboutCta": "Zacznij budować",
+    "faqHeading": "Pytania? Jasne odpowiedzi.",
+    "faqSubheading": "Wszystko, co musisz wiedzieć, aby tworzyć, ulepszać i wprowadzać na rynek kolejny produkt z AppForge.",
+    "faqContact": "Skontaktuj się z AppForge",
+    "faqQ1": "Co mogę zbudować w AppForge?",
+    "faqA1": "Strony internetowe, aplikacje webowe, narzędzia wewnętrzne i oprogramowanie biznesowe. Opisz produkt codziennym językiem, a AppForge zaplanuje go, zbuduje i pokaże działający podgląd.",
+    "faqQ2": "Jak działają kredyty na budowanie?",
+    "faqA2": "Każdy plan zawiera miesięczny limit kredytów, a budowanie rezerwuje kredyty na starcie. Jeśli skończą się przed miesięcznym uzupełnieniem, praca zostaje wstrzymana, dopóki nie kupisz osobnego pakietu lub nie pojawią się nowe kredyty. Uzupełnienia nigdy nie są automatyczne.",
+    "faqQ3": "Czy mogę wyeksportować kod źródłowy?",
+    "faqA3": "Tak. Projekt można wyeksportować jako kod źródłowy, który zostaje u Ciebie, więc stworzone oprogramowanie nie jest zamknięte w AppForge.",
+    "faqQ4": "Jak skontaktować się z pomocą techniczną?",
+    "faqA4": "Napisz na hello@trillionaitech.com, a zespół TrillionAI Tech odpowie. Podaj nazwę projektu, abyśmy szybko znaleźli Twoją przestrzeń roboczą.",
+    "templatesTitle": "Zacznij od szablonu",
+    "templatesHint": "Dodaje wstępny opis do pola — nic nie zostanie zbudowane przed wysłaniem.",
+    "templatesUse": "Użyj szablonu",
+    "templatesPrev": "Poprzednie szablony",
+    "templatesNext": "Następne szablony",
+    "template1Name": "Strona firmowa",
+    "template1Brief": "Zbuduj nowoczesną stronę firmową z sekcją główną, usługami, opiniami klientów, formularzem kontaktowym i stopką. Szybką i mobilną.",
+    "template2Name": "Sklep internetowy",
+    "template2Brief": "Zbuduj sklep internetowy z katalogiem produktów, stronami produktów, koszykiem i płatnością oraz widokiem administratora do zarządzania stanem i zamówieniami.",
+    "template3Name": "Aplikacja rezerwacji",
+    "template3Brief": "Zbuduj aplikację rezerwacji z listą usług, kalendarzem wolnych terminów, danymi klienta i e-mailami potwierdzającymi.",
+    "template4Name": "Panel klienta",
+    "template4Brief": "Zbuduj panel klienta z bezpiecznym logowaniem, kluczowymi wskaźnikami, przeszukiwalną tabelą danych i ustawieniami konta.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Zbuduj portfolio z galerią projektów, stronami studiów przypadków, sekcją o mnie i formularzem kontaktowym."
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "displayName": "Nazwa wyświetlana",
+    "email": "E-mail",
+    "tabs": {
+      "account": "Konto",
+      "security": "Bezpieczeństwo",
+      "notifications": "Powiadomienia",
+      "billing": "Rozliczenia",
+      "language": "Język"
+    }
+  },
+  "help": {
+    "title": "Centrum pomocy",
+    "subtitle": "Przewodniki, rozliczenia, wdrożenia i agenci",
+    "search": "Szukaj artykułów pomocy…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Pierwsze kroki",
+        "body": "Utwórz konto, uruchom pierwszą budowę i wdróż."
+      },
+      "billing": {
+        "title": "Rozliczenia i kredyty",
+        "body": "Plany, okresy próbne, pakiety kredytów i wstrzymane budowy."
+      },
+      "deploy": {
+        "title": "Wdrożenia i hosting",
+        "body": "Hosting, zmienne środowiskowe i kontrole stanu."
+      },
+      "agents": {
+        "title": "Agenci AI",
+        "body": "Przepływy Planner, Coder, Reviewer i Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "body": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "home": "Wróć na stronę główną"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Szukaj poleceń…",
+    "notifications": "Powiadomienia",
+    "profile": "Profil",
+    "signInPrompt": "Zaloguj się, aby zobaczyć swoje aplikacje.",
+    "signIn": "Zaloguj się",
+    "currentPlan": "Obecny plan",
+    "active": "Aktywny",
+    "buildsThisMonth": "Budowy w tym miesiącu",
+    "credits": "Kredyty",
+    "getCredits": "Kup kredyty",
+    "upgrade": "Ulepsz plan",
+    "myApps": "Moje aplikacje",
+    "redeemCode": "Zrealizuj kod",
+    "newApp": "Nowa aplikacja",
+    "noApps": "Nie utworzono jeszcze żadnej aplikacji.",
+    "createFirst": "Utwórz pierwszą aplikację",
+    "viewBuild": "Zobacz budowę",
+    "improve": "Ulepsz",
+    "newBuild": "Nowa budowa",
+    "stats": {
+      "totalBuilds": "Wszystkie budowy",
+      "successful": "Udane",
+      "successRate": "Skuteczność",
+      "deploys": "Wdrożenia"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Orkiestrator wielu agentów",
+      "hero": "Agenci Planner, Coder i Reviewer pracują równolegle, aby szybciej dostarczyć Twoją aplikację."
+    },
+    "livePreview": {
+      "title": "Podgląd na żywo",
+      "hero": "Obserwuj, jak aplikacja zmienia się w czasie rzeczywistym, gdy agenci piszą kod — widok komputerowy i mobilny."
+    },
+    "deploy": {
+      "title": "Wdrożenie jednym kliknięciem",
+      "hero": "Publikuj na własnym hostingu z kontrolami stanu i obsługą wycofania."
+    },
+    "databaseWizard": {
+      "title": "Kreator bazy danych",
+      "hero": "Uruchom Postgres, wykonaj migracje i podłącz uwierzytelnianie w kilka minut."
+    },
+    "templates": {
+      "title": "Marketplace szablonów",
+      "hero": "Zacznij od gotowych do produkcji szkieletów dla SaaS, paneli i nie tylko."
+    },
+    "onboardingAssistant": {
+      "title": "Asystent wdrożenia AI",
+      "hero": "Prowadzona konfiguracja dopasowana do Twojego stosu, celów i doświadczenia."
+    }
+  },
+  "voice": {
+    "promptLabel": "Co chcesz zbudować?",
+    "listening": "Słucham…",
+    "start": "Rozpocznij wprowadzanie głosowe",
+    "unavailable": "Wprowadzanie głosowe niedostępne",
+    "unsupported": "Ta przeglądarka nie obsługuje wprowadzania głosowego.",
+    "error": "Rozpoznawanie mowy nie powiodło się. Nadal możesz wpisać swoją prośbę.",
+    "micBlocked": "Nie udało się uruchomić mikrofonu. Sprawdź uprawnienia przeglądarki."
+  },
+  "claims": {
+    "planned": {
+      "label": "Jeszcze niedostępne",
+      "explanation": "Brakuje wymaganych dowodów, więc AppForge nie deklaruje jeszcze wsparcia."
+    },
+    "experimental": {
+      "label": "Eksperymentalne",
+      "explanation": "Dowody istnieją, ale ta możliwość nie jest gotowa na obietnicę produkcyjną."
+    },
+    "structural": {
+      "label": "Fundament dostępny",
+      "explanation": "Wymagana struktura istnieje, ale dowody budowania end-to-end są niekompletne."
+    },
+    "buildable": {
+      "label": "Wsparcie budowania",
+      "explanation": "AppForge ma dowody budowania, ale dowody działania nie są jeszcze pełne."
+    },
+    "runnable": {
+      "label": "Uruchamialne",
+      "explanation": "Wygenerowany wynik ma dowody działania, ale dowody wdrożenia nie są jeszcze pełne."
+    },
+    "deployable": {
+      "label": "Wdrażalne",
+      "explanation": "Dowody wdrożenia istnieją, ale pełna weryfikacja nie została ukończona."
+    },
+    "verified": {
+      "label": "Zweryfikowane",
+      "explanation": "Możliwość ma aktualne dowody weryfikacji, ale nie jest certyfikowana produkcyjnie."
+    },
+    "productionCertified": {
+      "label": "Certyfikowane produkcyjnie",
+      "explanation": "Aktualne dowody dla adaptera, zasobów, środowiska uruchomieniowego i platformy są certyfikowane produkcyjnie."
+    },
+    "regression": {
+      "explanation": "Regresja unieważniła poprzednią deklarację. AppForge obniżył tę możliwość do czasu nowych dowodów."
+    },
+    "quarantined": {
+      "explanation": "Dowody tej możliwości są w kwarantannie, więc AppForge nie deklaruje wsparcia, dopóki nowa weryfikacja nie zdejmie kwarantanny."
+    },
+    "versionMismatch": {
+      "explanation": "Dowody nie odpowiadają ogłoszonej wersji, więc AppForge nie przejmuje poprzedniej deklaracji."
+    },
+    "stale": {
+      "explanation": "Dowody są nieaktualne lub ich świeżość jest nieznana. AppForge obniżył deklarację do czasu nowej weryfikacji."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Prezentacja produktów AppForge",
+    "badge": "JEDEN POMYSŁ. NIESKOŃCZONE MOŻLIWOŚCI.",
+    "title": "Od wyobraźni do realizacji.",
+    "lead": "Twórz aplikacje, strony internetowe, oprogramowanie, inteligentne narzędzia i doświadczenia AI zwykłym językiem.",
+    "sublead": "Opisz swój pomysł. Zobacz, jak nabiera kształtu. Dopracuj go, aż będzie w sam raz.",
+    "ctaPrimary": "Zacznij tworzyć",
+    "ctaSecondary": "Zobacz, co możesz stworzyć",
+    "imageAlt": "Unoszące się laptop, tablet i smartfon AppForge ze złotymi ramkami i interfejsami oprogramowania na ciemnogranatowym szafirze",
+    "cardTagline": "Planuj, twórz i dopracowuj aplikacje na podstawie opisu biznesu.",
+    "cardAction": "Otwórz kreator"
+  },
+  "capabilities": {
+    "sectionAria": "Możliwości produktu",
+    "badge": "PRODUKTY, KTÓRE MOŻESZ STWORZYĆ",
+    "heading": "Zamień pomysły w działające produkty cyfrowe.",
+    "subheading": "Wybierz kartę poniżej, aby poznać jej architekturę lub od razu wczytać edytowalny opis startowy do kreatora.",
+    "appsTitle": "Stwórz kolejną aplikację, którą pokochają użytkownicy.",
+    "appsDesc": "Zamień pomysł w intuicyjną aplikację zaprojektowaną wokół osób, które będą jej używać.",
+    "appsAction": "Stwórz aplikację",
+    "gamesTitle": "Twórz światy, które warto odkrywać.",
+    "gamesDesc": "Ożyw swoje pomysły na gry dzięki przyszłej integracji z TrillionEngine.",
+    "gamesBadge": "W opracowaniu (TrillionEngine)",
+    "gamesDisabledNote": "Integracja z TrillionEngine już wkrótce",
+    "toolsTitle": "Ułatw sobie codzienne zadania.",
+    "toolsDesc": "Twórz praktyczne narzędzia cyfrowe, które upraszczają pracę, oszczędzają czas i automatyzują powtarzalne procesy.",
+    "toolsAction": "Stwórz narzędzie",
+    "softwareTitle": "Oprogramowanie dopasowane do Twoich potrzeb.",
+    "softwareDesc": "Twórz oprogramowanie na miarę, zaprojektowane wokół Twojej firmy, procesów i ambicji.",
+    "softwareAction": "Stwórz oprogramowanie",
+    "websitesTitle": "Spraw, by pierwsze wrażenie było niezapomniane.",
+    "websitesDesc": "Twórz piękne, responsywne strony internetowe, które prezentują Twoją markę i łączą Cię z klientami.",
+    "websitesAction": "Stwórz stronę internetową",
+    "agentsTitle": "Wykorzystaj inteligencję do pracy.",
+    "agentsDesc": "Twórz asystentów i agentów AI, którzy rozmawiają, porządkują informacje i automatyzują obsługiwane zadania.",
+    "agentsAction": "Stwórz agenta AI",
+    "compareAction": "Porównaj",
+    "compareAria": "Porównanie dwóch opisów startowych",
+    "compareHint": "Zobacz, co obejmuje każdy opis, i dodaj wybrany do pola tworzenia.",
+    "compareIncludes": "Co zawiera ten opis",
+    "compareUse": "Użyj tego opisu",
+    "compareClear": "Wyczyść porównanie"
+  }
+}

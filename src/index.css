@@ -513,3 +513,13 @@
     text-rendering: optimizeLegibility;
   }
 }
+
+/* Script-specific typography for the application and ported landing page. */
+html[data-script]:not([data-script="latin"]) body {
+  --font-sans: var(--font-locale);
+  --font-display: var(--font-locale-display);
+  font-family: var(--font-sans);
+}
+html[data-script]:not([data-script="latin"]) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-locale-display);
+}

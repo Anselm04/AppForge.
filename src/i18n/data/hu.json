@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Beállítások",
+    "language": "Nyelv",
+    "menu": "Menü",
+    "closeMenu": "Menü bezárása",
+    "dark": "Sötét",
+    "light": "Világos",
+    "login": "Bejelentkezés",
+    "signUp": "Regisztráció",
+    "logout": "Kijelentkezés",
+    "dashboard": "Irányítópult",
+    "editor": "Szerkesztő",
+    "admin": "Admin",
+    "upgrade": "Csomagváltás",
+    "trial": "Próba ({tier})",
+    "layout": "Elrendezés",
+    "layoutAuto": "Automatikus",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Asztali",
+    "pricing": "Árak",
+    "languageSearch": "Nyelvek keresése",
+    "languageEmpty": "Nincs találat nyelvre",
+    "languageEnglishOnly": "Angol szöveg",
+    "languageDetected": "A böngésződből felismerve",
+    "languageKeep": "{language} megtartása",
+    "languageSeeAll": "Összes nyelv",
+    "languageCoverage": "{full} / {total} nyelv teljesen lefordítva",
+    "languageScriptOnlyCount": "{count} csak írásmód",
+    "languageFilterFull": "Csak lefordított",
+    "languageFilterAll": "Összes nyelv"
+  },
+  "login": {
+    "confirming": "Fiók megerősítése és az AppForge-hozzáférés előkészítése…",
+    "forgot": "Elfelejtetted a jelszót?",
+    "oauthUnavailable": "Ez a bejelentkezési szolgáltató most nem elérhető. Használd az e-mailt.",
+    "invalidCredentials": "Ez az e-mail- és jelszókombináció nem ismert.",
+    "emailNotConfirmed": "Először erősítsd meg az e-mail-címedet. Keresd a postaládádban az AppForge megerősítő linkjét, majd jelentkezz be újra.",
+    "rateLimited": "Túl sok bejelentkezési kísérlet. Várj egy kicsit, és próbáld újra.",
+    "title": "Üdv újra itt",
+    "subtitle": "Jelentkezz be, hogy alkalmazásokat készíts és kezeld a munkaterületedet.",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "submit": "Bejelentkezés",
+    "pending": "Bejelentkezés...",
+    "failed": "A bejelentkezés nem sikerült.",
+    "newTo": "Új vagy az AppForge-nál?",
+    "createAccount": "Fiók létrehozása",
+    "ssoFailed": "A vállalati SSO-bejelentkezés nem sikerült. Próbáld újra, vagy használj jelszót.",
+    "signInWithSso": "Bejelentkezés SSO-val",
+    "ssoUses": "A(z) {org} vállalati SSO-t használ ({provider})."
+  },
+  "signup": {
+    "strength": "Jelszó erőssége",
+    "verifyNote": "A biztonságod érdekében az első bejelentkezés előtt megerősítő linket küldünk e-mailben. Ha néhány percen belül nem érkezik meg, nézd meg a spam mappát.",
+    "title": "Hozd létre a fiókodat",
+    "subtitle": "Kezdj el full-stack alkalmazásokat építeni AI-val.",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "confirm": "Jelszó megerősítése",
+    "minChars": "Legalább 8 karakter.",
+    "submit": "Regisztráció",
+    "pending": "Fiók létrehozása...",
+    "failed": "A regisztráció nem sikerült.",
+    "mismatch": "A jelszavak nem egyeznek.",
+    "hasAccount": "Már van fiókod?",
+    "logIn": "Bejelentkezés",
+    "checkTitle": "Nézd meg az e-mailjeidet",
+    "checkBody": "Megerősítő linket küldtünk ide: {email}. Erősítsd meg a címet, majd jelentkezz be a munkamenet indításához.",
+    "goToLogin": "Ugrás a bejelentkezéshez"
+  },
+  "pricing": {
+    "trialBadge": "Fedezd fel ingyen — a fizetős AI-számítás jóváhagyott keretet igényel",
+    "title": "Válaszd ki a csomagot",
+    "subtitle": "Átlátható havi USD-ár korlátozott kreditekkel. Az összetettebb munka külön, ügyfél által jóváhagyott feltöltést igényelhet. Az új árak bevezetés előtt állnak.",
+    "mostPopular": "LEGNÉPSZERŰBB",
+    "currentPlan": "Jelenlegi csomag",
+    "startTrial": "Ingyenes próba indítása",
+    "contactSales": "Kapcsolat az értékesítéssel",
+    "loading": "Betöltés...",
+    "perMonth": "/hó",
+    "freeName": "Ingyenes",
+    "freeDesc": "Fedezd fel a platformot, és készíts termékleírást",
+    "freeF1": "Termékleírás és hatókörbecslés",
+    "freeF2": "Nincs ígéret fizetős AI-feldolgozásra",
+    "freeF3": "Példák és platformútmutató",
+    "freeF4": "Közösségi anyagok",
+    "starterName": "Starter",
+    "starterDesc": "Azoknak, akik először építenek valódi terméket",
+    "starterF1": "Határolt építési kérések, mért használati limitek mellett",
+    "starterF2": "Tájékoztató belső harmadik feles költségkeret: 12 USD/hó",
+    "starterF3": "Jóváhagyott sablonok és forráskód-export",
+    "starterF4": "GitHub-export, ahol támogatott",
+    "starterF5": "Telepítési segítség a hatókör és a szállítói díjak szerint",
+    "starterF6": "A kreditek korlátozottak; a további építés külön feltöltést igényelhet",
+    "builderName": "Builder",
+    "builderDesc": "Vállalkozóknak, akik terméket vagy kisvállalati eszközt építenek",
+    "builderF1": "Havi, határolt építési tevékenység, soha nem korlátlan",
+    "builderF2": "Tájékoztató belső harmadik feles költségkeret: 35 USD/hó",
+    "builderF3": "Elsőbbségi ütemezés a kapacitás függvényében",
+    "builderF4": "Speciális integrációk bonyolultság szerinti ajánlattal",
+    "builderF5": "Forráskód-export és telepítési lehetőségek",
+    "builderF6": "A plusz krediteket külön kell megvásárolni, ha a megújítás előtt elfogynak",
+    "studioName": "Studio",
+    "studioDesc": "Csapatoknak, akik több terméket építenek és fejlesztenek",
+    "studioF1": "Építési kérések szigorú, mért keretösszegen belül",
+    "studioF2": "Tájékoztató belső harmadik feles költségkeret: 95 USD/hó",
+    "studioF3": "Csapatmunka, ahol támogatott",
+    "studioF4": "Biztonság és SSO szerződésenként értékelve",
+    "studioF5": "Tervezett elsőbbségi támogatás megállapodás szerint",
+    "studioF6": "Az összetett építések és a ciklus közbeni feltöltések jóváhagyást és fizetést igényelnek",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Személyre szabott műszaki és biztonsági igények nagy szervezeteknek",
+    "enterpriseF1": "Nincs korlátlan építés vagy számítás; aláírt limitek szükségesek",
+    "enterpriseF2": "2 499 USD/hó-tól; egyedi ajánlat szükséges",
+    "enterpriseF3": "Egyedi szolgáltatási szerződés és SLA",
+    "enterpriseF4": "Dedikált infrastruktúra külön árazással",
+    "enterpriseF5": "Szerződésben meghatározott támogatási szintek",
+    "enterpriseF6": "A külső szállítói költségek tervezve és kimutatva",
+    "buyTitle": "További kreditfeltöltések (külön fizetés)",
+    "buySubtitle": "Ha a következő havi fizetés előtt elfogynak a kreditek, vásárolj külön továbbiakat, hogy folytathasd az építést. Ellenkező esetben a munka szünetel, amíg nem lesz kredit. A feltöltés soha nem automatikus. A csomagösszegek javasoltak, és végleges jóváhagyást igényelnek.",
+    "packCredits": "{n} kredit",
+    "buy": "Vásárlás",
+    "howTitle": "Hogyan működnek a kreditek",
+    "howIntro": "A csomagod korlátozott havi kreditkerettel jár. Az építések és módosítások kreditet használnak. Ha a havi feltöltés előtt elfogynak, az AppForge szünetelteti a kreditet fogyasztó munkát, amíg nem vásárolsz külön feltöltést, nem váltasz jogosult csomagra, vagy nem lesz új kredit.",
+    "planner": "Tervező kreditek",
+    "coder": "Kódoló kreditek",
+    "reviewer": "Ellenőrző kreditek",
+    "howFooter": "A havi előfizetések nem tartalmaznak korlátlan építést. Az összetett termékek több kreditet igényelhetnek, mint egy egyszerű építés. A kreditcsomagok árait vásárlás előtt látod; nincs automatikus terhelés.",
+    "creditsNote": "Az építések jelenleg {buildCost} belső kreditet foglalnak le induláskor; a Senior Dev munkamenetek {seniorCost}-t. A többlethasználat külön fizetett feltöltést igényelhet még a havi fizetések között is.",
+    "checkoutNoUrl": "A fizetés nem adott vissza fizetési linket.",
+    "checkoutFailed": "A fizetés nem sikerült",
+    "creditCheckoutFailed": "A kreditvásárlás nem sikerült"
+  },
+  "credits": {
+    "title": "Elfogytak a kreditek — a munka szünetel",
+    "body": "{credits} kredited van; ehhez a művelethez {cost} kell: {action}. A következő havi feltöltés előtti folytatáshoz külön kell további kreditet vásárolnod, vagy jogosult magasabb csomagot választanod. Ellenkező esetben a munka szünetel. Nincs automatikus terhelés.",
+    "subscribe": "Csomagok és kreditlehetőségek",
+    "buyExtra": "Kreditek vásárlása külön (USD)",
+    "actionStartBuild": "építés indítása"
+  },
+  "footer": {
+    "about": "Névjegy",
+    "tagline": "AI alkalmazásépítő az AppForge-tól — tervezés, kódolás, ellenőrzés, telepítés.",
+    "product": "Termék",
+    "company": "Vállalat",
+    "help": "Súgóközpont",
+    "pricing": "Árak",
+    "rights": "Minden jog fenntartva.",
+    "motionLabel": "Mozgás csökkentése",
+    "motionHint": "Kikapcsolja a logó döntését, fényét és a többi animációt.",
+    "brandProduct": "TrillionAI Tech termék.",
+    "brandLocation": "Palmerston North, Új-Zéland.",
+    "copyright": "© {year} TrillionAI Tech. Minden jog fenntartva."
+  },
+  "about": {
+    "title": "Az AppForge-ról",
+    "body": "Az AppForge a TrillionAI Tech AI alkalmazásépítője."
+  },
+  "auth": {
+    "strengthWeak": "Gyenge",
+    "strengthFair": "Közepes",
+    "strengthGood": "Jó",
+    "strengthStrong": "Erős",
+    "checkLength": "8+ karakter",
+    "checkMixed": "Nagy- és kisbetű",
+    "checkNumber": "Egy szám",
+    "checkSymbol": "Egy szimbólum"
+  },
+  "common": {
+    "orContinueWithEmail": "vagy folytasd e-maillel",
+    "continueWithGoogle": "Folytatás Google-lel",
+    "continueWithGitHub": "Folytatás GitHubbal",
+    "emailInvalid": "Adj meg érvényes e-mail-címet.",
+    "showPassword": "Jelszó megjelenítése",
+    "hidePassword": "Jelszó elrejtése",
+    "noResults": "Nincs találat.",
+    "loading": "Betöltés...",
+    "save": "Mentés",
+    "cancel": "Mégse"
+  },
+  "landing": {
+    "metaTitle": "Építs full-stack alkalmazásokat AI-val",
+    "metaDesc": "Az AppForge ötletekből gyártási kódot készít többügynökös folyamatokkal.",
+    "heroTitle": "Építsd meg a fejedben lévő terméket. Csak írd le.",
+    "heroSubtitle": "Alakítsd ötleteidet valóra hétköznapi nyelven. Nem kell programozási tapasztalat.",
+    "ctaPrimary": "Építés AppForge-zsal",
+    "ctaSecondary": "Nézd meg az árakat építés előtt",
+    "allFeatures": "Fedezze fel az összes funkciót",
+    "viewPlans": "Csomagok összehasonlítása",
+    "heroEyebrow": "A te ötleted. A következő terméked.",
+    "heroPlaceholder": "Írd le, mit szeretnél építeni…",
+    "heroHelper": "Az ötleted ebben a munkamenetben mentődik. Hozz létre fiókot, amikor készen állsz az építésre.",
+    "heroChip1": "Írd be vagy mondd el az ötletedet",
+    "heroChip2": "A forráskód a tiéd marad",
+    "daylightLabel": "Megvilágítás",
+    "daylightSunrise": "Napkelte",
+    "daylightDay": "Nappal",
+    "daylightNight": "Éjszaka",
+    "daylightHint": "Húzd el a fejléc megvilágításának módosításához.",
+    "daylightPresetsLabel": "Ugrás a nap egy szakaszára",
+    "daylightAutoHint": "A helyi idődet követi — a csúszkával módosíthatod.",
+    "viewPlan": "Csomag megtekintése",
+    "viewTopUps": "Kreditfeltöltések megtekintése",
+    "flowLabel": "Ötlettől a bevezetésig",
+    "flowStep1Title": "Írd le",
+    "flowStep1Body": "Írd be vagy mondd el, mit szeretnél, egyszerű szavakkal.",
+    "flowStep2Title": "Az AppForge épít",
+    "flowStep2Body": "Az AppForge megtervezi, felépíti és ellenőrzi a projektedet.",
+    "flowStep3Title": "Előnézet és finomítás",
+    "flowStep3Body": "Nézd meg a generált projektet az építőfelületen, és kérj módosításokat.",
+    "flowStep4Title": "Tegyél közzé, ha készen állsz",
+    "flowStep4Body": "Telepítsd vagy exportáld, amikor a projekt kész. Az alkalmazásboltba kerülés további ellenőrzéseket igényel.",
+    "powerTitle": "Alul erő. Felül egyszerűség.",
+    "powerSubtitle": "Kezdd egy ötlettel. Fedezd fel az eszközöket, ahogy a termék nő.",
+    "pricingHeading": "Világos árak elköteleződés előtt",
+    "pricingSubheading": "Nézd meg a havi árat, a benne lévő építési keretet, a számítási krediteket és a csomag összes előnyét, mielőtt elkezded.",
+    "suggestion1": "Készíts foglalási alkalmazást a vállalkozásomnak",
+    "suggestion2": "Hozz létre ügyfélportált előfizetésekkel",
+    "suggestion3": "Készíts mobilalkalmazást és webes irányítópultot",
+    "costBadge": "NINCS REJTETT ÉPÍTÉSI KÖLTSÉG",
+    "costTitle": "Tudd, mennyibe kerülhet az építés",
+    "costBody": "Az előfizetésed havi építési keretet és számítási krediteket tartalmaz. Egy szokásos teljes építés jelenleg {buildCost} kreditet foglal le induláskor. Az egyszerű termékek a normál építési folyamathoz készültek, de nem minden termék igényel ugyanannyi munkát.",
+    "costBody2": "Az összetettebb termékek további építési iterációkat, több AI-munkát, szakértői vagy Senior Dev munkameneteket, nagyobb integrációkat vagy több számítást igényelhetnek, mint egy szokásos építés. Ha a következő havi fizetés előtt elfogynak a kreditek, külön kell további kreditet vásárolnod, hogy azonnal folytathasd. Ellenkező esetben az építés szünetel, amíg nem lesz új kredit, vagy nem választasz jogosult magasabb csomagot. Az előfizetések nem ígérnek korlátlan számú elkészült terméket.",
+    "promiseTitle": "Árígéretünk",
+    "promise1": "A szokásos csomagok árait és a benne lévő krediteket az előfizetés előtt látod.",
+    "promise2": "A benne lévő kreditek korlátozottak. Lehet, hogy a havi fizetések között további kreditet kell vásárolnod.",
+    "promise3": "Az elfogyás utáni azonnali folytatáshoz külön kell fizetned elegendő kreditért. Ellenkező esetben a munka szünetel, amíg nem lesz újra kredit.",
+    "promise4": "A feltöltések csak ügyfél által jóváhagyott vásárlások: nincs rejtett díj és nincs automatikus feltöltés.",
+    "heroTitleLine1": "Te leírod.",
+    "heroTitleLine2": "Az AI-nk megépíti.",
+    "capabilitiesLabel": "Mit építhetsz az AppForge-zsal",
+    "capabilityApps": "Alkalmazások",
+    "capabilityGames": "Játékok",
+    "capabilityTools": "Eszközök",
+    "capabilitySoftware": "Szoftverek",
+    "capabilityWebsites": "Weboldalak",
+    "capabilityAgents": "AI-ügynökök",
+    "capabilityGamesNote": "Fejlesztés alatt",
+    "capabilityGamesHint": "A TrillionEngine játékfejlesztése még fejlesztés alatt áll. Böngészős játékot már ma is készíthetsz.",
+    "starterApps": "Építs alkalmazást a vállalkozásomnak, ahol az ügyfelek regisztrálhatnak, megnézhetik a szolgáltatásaimat és időpontot foglalhatnak.",
+    "starterGames": "Építs böngészős játékot billentyűzetes és érintéses irányítással, pontszámlálóval és újraindítás gombbal.",
+    "starterTools": "Építs belső eszközt, ahol a csapatom rögzíti a munkákat, követi az állapotukat és CSV-jelentést exportál.",
+    "starterSoftware": "Építs kis vállalkozási rendszert ügyfelekkel, számlákkal és havi bevételt mutató irányítópulttal.",
+    "starterWebsites": "Építs professzionális weboldalt a vállalkozásomnak nyitólappal, szolgáltatásokkal, árakkal, véleményekkel és kapcsolatfelvételi űrlappal.",
+    "starterAgents": "Építs AI-asszisztenst, amely a saját dokumentumaim alapján válaszol a vállalkozásommal kapcsolatos kérdésekre, és bizonytalanság esetén emberhez irányít.",
+    "quickTitle": "Gyors fejlesztések",
+    "quickHint": "Adjon hozzá egy fejlesztést a leírásához. Semmi nem épül fel, amíg nem nyom az Építés gombra.",
+    "quickItems": {
+      "design": {
+        "label": "A teljes design javítása",
+        "prompt": "Tekintse át a jelenlegi felületet, és javítsa a vizuális hierarchiát, a tipográfiát, a térközöket, az igazítást, a színek egységességét és a professzionális megjelenést. Őrizze meg a márkaidentitást, az ügyféladatokat és a meglévő funkcionalitást."
+      },
+      "mobile": {
+        "label": "A mobil elrendezés javítása",
+        "prompt": "Vizsgálja meg az alkalmazást mobil képernyőméreteken. Javítsa a túlcsorduló tartalmat, az átfedő elemeket, a navigációs problémákat, a tipográfiát, a térközöket és az érintésvezérlést. Őrizze meg a funkcionalitást és az asztali elrendezéseket, és tesztelje a módosításokat a támogatott méreteken."
+      },
+      "hero": {
+        "label": "A fő szakasz animálása",
+        "prompt": "Alkalmazzon visszafogott, egymásra épülő belépő animációkat a kezdőlap főcímére, leírására és elsődleges gombjaira. Tartsa meg a gyors betöltést, az olvashatóságot és az akadálymentességet. Vegye figyelembe a csökkentett mozgás beállítást, és kerülje az elrendezés elmozdulását."
+      },
+      "navigation": {
+        "label": "Rögzített navigáció hozzáadása",
+        "prompt": "Valósítson meg egy kompakt, reszponzív navigációs sávot, amely görgetés közben is elérhető. Őrizze meg a meglévő navigációs célokat, és biztosítsa, hogy ne takarja el a tartalmat, és ne zavarja a mobil vezérlőket."
+      },
+      "speed": {
+        "label": "A teljesítmény javítása",
+        "prompt": "Azonosítsa a projekt mérhető teljesítménybeli szűk keresztmetszeteit. Optimalizálja a felesleges renderelést, a képszállítást, az erőforrások betöltését és a nem hatékony kéréseket. Őrizze meg a funkcionalitást, és igazolja a javulást előtte-utána mérésekkel."
+      },
+      "accessibility": {
+        "label": "Az akadálymentesség javítása",
+        "prompt": "Javítsa a felület akadálymentességét: billentyűzetes navigáció, látható fókuszálapotok, űrlapcímkék, színkontraszt és képernyőolvasó-értesítések. Őrizze meg a jelenlegi megjelenést és funkcionalitást."
+      }
+    },
+    "aboutEyebrow": "Az AppForge-ról",
+    "aboutHeading1": "A maga képzelete.",
+    "aboutHeading2": "A mi mérnöki munkánk.",
+    "aboutP1": "Az AppForge egy AI-vezérelt fejlesztőplatform, amely az ötleteket weboldalakká, alkalmazásokká és működő szoftverré alakítja.",
+    "aboutP2": "Írja le a saját szavaival, mit szeretne létrehozni. Az AppForge segít felépíteni, megtekinteni, finomítani és a bevezetésre előkészíteni a terméket.",
+    "aboutP3": "Akár az első vállalkozását indítja, akár egy meglévő céget fejleszt, akár a következő szoftvertermékét készíti, az AppForge közelebb hozza a fejlesztést.",
+    "aboutClose1": "Az ötletet Ön hozza.",
+    "aboutClose2": "Az AppForge segít felépíteni.",
+    "aboutCardDescribeTitle": "Írja le",
+    "aboutCardDescribeBody": "Mondja el az AppForge-nak, mit szeretne létrehozni.",
+    "aboutCardBuildTitle": "Építse fel",
+    "aboutCardBuildBody": "Alakítsa az utasításokat működő szoftverré.",
+    "aboutCardImproveTitle": "Fejlessze",
+    "aboutCardImproveBody": "Finomítsa a terméket egyszerű beszélgetésekkel.",
+    "aboutCta": "Kezdje el az építést",
+    "faqHeading": "Kérdések? Egyértelmű válaszok.",
+    "faqSubheading": "Minden, amit tudnia kell ahhoz, hogy az AppForge segítségével létrehozza, fejlessze és elindítsa következő termékét.",
+    "faqContact": "Kapcsolat az AppForge-zsal",
+    "faqQ1": "Mit építhetek az AppForge segítségével?",
+    "faqA1": "Weboldalakat, webalkalmazásokat, belső eszközöket és üzleti szoftvereket. Írja le a terméket hétköznapi nyelven, és az AppForge megtervezi, felépíti, majd működő előnézetet mutat.",
+    "faqQ2": "Hogyan működnek az építési kreditek?",
+    "faqA2": "Minden csomag havi kreditkeretet tartalmaz, és egy építés a kezdéskor kreditet foglal le. Ha a havi feltöltés előtt elfogynak, a munka szünetel, amíg külön feltöltést nem vásárol, vagy nem lesznek új kreditek. A feltöltés soha nem automatikus.",
+    "faqQ3": "Exportálhatom a forráskódot?",
+    "faqA3": "Igen. A projekt forráskódként exportálható, amely Önnél marad, így a létrehozott szoftver nem marad az AppForge-ban.",
+    "faqQ4": "Hogyan érhetem el az ügyfélszolgálatot?",
+    "faqA4": "Írjon a hello@trillionaitech.com címre, és a TrillionAI Tech csapata válaszol. Adja meg a projekt nevét, hogy gyorsan megtaláljuk a munkaterületét.",
+    "templatesTitle": "Kezdje sablonnal",
+    "templatesHint": "Kiinduló briefet ad a mezőhöz — beküldésig semmi nem épül.",
+    "templatesUse": "Sablon használata",
+    "templatesPrev": "Előző sablonok",
+    "templatesNext": "Következő sablonok",
+    "template1Name": "Vállalati webhely",
+    "template1Brief": "Készítsen modern vállalati webhelyet hero szakasszal, szolgáltatásokkal, ügyfélvéleményekkel, kapcsolatfelvételi űrlappal és lábléccel. Gyors és mobilbarát.",
+    "template2Name": "Webáruház",
+    "template2Brief": "Készítsen webáruházat termékkatalógussal, termékoldalakkal, kosárral és fizetéssel, valamint admin nézettel a készlethez és rendelésekhez.",
+    "template3Name": "Foglalási alkalmazás",
+    "template3Brief": "Készítsen foglalási alkalmazást szolgáltatáslistával, szabad időpontok naptárával, ügyféladatokkal és visszaigazoló e-mailekkel.",
+    "template4Name": "Ügyfél-irányítópult",
+    "template4Brief": "Készítsen ügyfél-irányítópultot biztonságos bejelentkezéssel, fő mutatókkal, kereshető adattáblával és fiókbeállításokkal.",
+    "template5Name": "Portfólió",
+    "template5Brief": "Készítsen portfólió webhelyet projektgalériával, esettanulmány-oldalakkal, rólam szakasszal és kapcsolatfelvételi űrlappal."
+  },
+  "settings": {
+    "title": "Beállítások",
+    "displayName": "Megjelenített név",
+    "email": "E-mail",
+    "tabs": {
+      "account": "Fiók",
+      "security": "Biztonság",
+      "notifications": "Értesítések",
+      "billing": "Számlázás",
+      "language": "Nyelv"
+    }
+  },
+  "help": {
+    "title": "Súgóközpont",
+    "subtitle": "Útmutatók, számlázás, telepítés és ügynökök",
+    "search": "Súgócikkek keresése…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Első lépések",
+        "body": "Hozz létre fiókot, indítsd el az első építést, és telepítsd."
+      },
+      "billing": {
+        "title": "Számlázás és kreditek",
+        "body": "Csomagok, próbák, kreditcsomagok és szüneteltetett építések."
+      },
+      "deploy": {
+        "title": "Telepítés és tárhely",
+        "body": "Tárhely, környezeti változók és állapotellenőrzések."
+      },
+      "agents": {
+        "title": "AI-ügynökök",
+        "body": "Planner, Coder, Reviewer és Senior Dev folyamatok."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "body": "A keresett oldal nem létezik, vagy áthelyezték.",
+    "home": "Vissza a főoldalra"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Parancsok keresése…",
+    "notifications": "Értesítések",
+    "profile": "Profil",
+    "signInPrompt": "Jelentkezz be, hogy lásd az alkalmazásaidat.",
+    "signIn": "Bejelentkezés",
+    "currentPlan": "Jelenlegi csomag",
+    "active": "Aktív",
+    "buildsThisMonth": "Építések ebben a hónapban",
+    "credits": "Kreditek",
+    "getCredits": "Kreditek beszerzése",
+    "upgrade": "Csomagváltás",
+    "myApps": "Alkalmazásaim",
+    "redeemCode": "Kód beváltása",
+    "newApp": "Új alkalmazás",
+    "noApps": "Még nem készítettél alkalmazást.",
+    "createFirst": "Készítsd el az első alkalmazásodat",
+    "viewBuild": "Építés megtekintése",
+    "improve": "Fejlesztés",
+    "newBuild": "Új építés",
+    "stats": {
+      "totalBuilds": "Összes építés",
+      "successful": "Sikeres",
+      "successRate": "Sikerarány",
+      "deploys": "Telepítések"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Többügynökös vezérlő",
+      "hero": "A Planner, Coder és Reviewer ügynökök párhuzamosan dolgoznak, hogy gyorsabban szállítsd az alkalmazást."
+    },
+    "livePreview": {
+      "title": "Élő előnézet",
+      "hero": "Nézd, ahogy az alkalmazás valós időben frissül, miközben az ügynökök kódot írnak — asztali és mobil nézetben."
+    },
+    "deploy": {
+      "title": "Telepítés egy kattintással",
+      "hero": "Tegyél közzé a saját tárhelyeden állapotellenőrzésekkel és visszaállítási támogatással."
+    },
+    "databaseWizard": {
+      "title": "Adatbázis-varázsló",
+      "hero": "Készíts Postgrest, futtass migrációkat és kösd be a hitelesítést percek alatt."
+    },
+    "templates": {
+      "title": "Sablonpiac",
+      "hero": "Indulj gyártásra kész vázakból SaaS-hez, irányítópultokhoz és máshoz."
+    },
+    "onboardingAssistant": {
+      "title": "AI bevezető asszisztens",
+      "hero": "Vezetett beállítás a stack, a célok és a tapasztalat szerint."
+    }
+  },
+  "voice": {
+    "promptLabel": "Mit szeretnél építeni?",
+    "listening": "Hallgatom…",
+    "start": "Hangbevitel indítása",
+    "unavailable": "A hangbevitel nem elérhető",
+    "unsupported": "Ez a böngésző nem támogatja a hangbevitelt.",
+    "error": "A beszédfelismerés nem sikerült. A kérésedet be is írhatod.",
+    "micBlocked": "A mikrofon nem indult el. Ellenőrizd a böngésző engedélyeit."
+  },
+  "claims": {
+    "planned": {
+      "label": "Még nem elérhető",
+      "explanation": "Hiányoznak a szükséges bizonyítékok, ezért az AppForge még nem állít támogatást."
+    },
+    "experimental": {
+      "label": "Kísérleti",
+      "explanation": "Vannak bizonyítékok, de ez a képesség még nem kész gyártási ígéretre."
+    },
+    "structural": {
+      "label": "Alap rendelkezésre áll",
+      "explanation": "A szükséges szerkezet megvan, de a végponttól végpontig tartó építési bizonyíték hiányos."
+    },
+    "buildable": {
+      "label": "Építési támogatás",
+      "explanation": "Az AppForge rendelkezik építési bizonyítékkal, de a futásidejű bizonyíték még nem teljes."
+    },
+    "runnable": {
+      "label": "Futtatható",
+      "explanation": "A generált eredmény futásidejű bizonyítékkal rendelkezik, de a telepítési bizonyíték még nem teljes."
+    },
+    "deployable": {
+      "label": "Telepíthető",
+      "explanation": "Van telepítési bizonyíték, de a teljes ellenőrzés még nem fejeződött be."
+    },
+    "verified": {
+      "label": "Ellenőrzött",
+      "explanation": "A képességnek vannak aktuális ellenőrzési bizonyítékai, de nem gyártásra tanúsított."
+    },
+    "productionCertified": {
+      "label": "Gyártásra tanúsított",
+      "explanation": "Az adapterre, erőforrásra, futásidőre és platformra vonatkozó aktuális bizonyítékok gyártásra tanúsítottak."
+    },
+    "regression": {
+      "explanation": "Egy regresszió érvénytelenítette a korábbi állítást. Az AppForge visszasorolta ezt a képességet, amíg friss bizonyíték nem igazolja."
+    },
+    "quarantined": {
+      "explanation": "A képesség bizonyítékai karanténban vannak, ezért az AppForge nem állít támogatást, amíg friss ellenőrzés fel nem oldja a karantént."
+    },
+    "versionMismatch": {
+      "explanation": "A bizonyítékok nem egyeznek a hirdetett verzióval, ezért az AppForge nem örökli a korábbi állítást."
+    },
+    "stale": {
+      "explanation": "A bizonyítékok elavultak, vagy frissességük ismeretlen. Az AppForge visszasorolta az állítást, amíg friss ellenőrzés nem igazolja."
+    }
+  },
+  "showcase": {
+    "sectionAria": "AppForge termékbemutató",
+    "badge": "EGY ÖTLET. VÉGTELEN LEHETŐSÉG.",
+    "title": "A képzelettől az elkészültig.",
+    "lead": "Készítsen alkalmazásokat, weboldalakat, szoftvereket, okos eszközöket és AI-élményeket hétköznapi nyelven.",
+    "sublead": "Írja le az ötletét. Nézze, ahogy formát ölt. Csiszolja, amíg nem érzi tökéletesnek.",
+    "ctaPrimary": "Kezdje el az építést",
+    "ctaSecondary": "Fedezze fel, mit hozhat létre",
+    "imageAlt": "AppForge lebegő laptop, tablet és okostelefon arany keretekkel és szoftverfelületekkel, éjsötét zafírkék háttéren",
+    "cardTagline": "Tervezzen, építsen és csiszoljon alkalmazásokat egy üzleti leírásból.",
+    "cardAction": "Építő megnyitása"
+  },
+  "capabilities": {
+    "sectionAria": "Termékképességek",
+    "badge": "TERMÉKEK, AMELYEKET LÉTREHOZHAT",
+    "heading": "Alakítsa az ötleteket működő digitális termékekké.",
+    "subheading": "Válasszon egy kártyát, hogy megismerje a felépítését, vagy azonnal töltsön be egy szerkeszthető kezdő leírást az építőbe.",
+    "appsTitle": "Építse meg a következő alkalmazást, amit szeretni fognak.",
+    "appsDesc": "Alakítsa ötletét intuitív alkalmazássá, a leendő felhasználók köré tervezve.",
+    "appsAction": "Alkalmazás építése",
+    "gamesTitle": "Hozzon létre világokat, amelyeket érdemes felfedezni.",
+    "gamesDesc": "Keltse életre játékötleteit a TrillionEngine jövőbeli integrációjával.",
+    "gamesBadge": "Fejlesztés alatt (TrillionEngine)",
+    "gamesDisabledNote": "Hamarosan érkező TrillionEngine-integráció",
+    "toolsTitle": "Könnyítse meg a mindennapi feladatokat.",
+    "toolsDesc": "Készítsen gyakorlatias digitális eszközöket, amelyek egyszerűsítik a munkát, időt takarítanak meg és automatizálják az ismétlődő folyamatokat.",
+    "toolsAction": "Eszköz építése",
+    "softwareTitle": "Az Ön igényei köré épített szoftver.",
+    "softwareDesc": "Készítsen egyedi szoftvert vállalkozása, folyamatai és céljai köré tervezve.",
+    "softwareAction": "Szoftver építése",
+    "websitesTitle": "Tegye felejthetetlenné az első benyomást.",
+    "websitesDesc": "Készítsen szép, reszponzív weboldalakat, amelyek bemutatják márkáját és összekötik ügyfeleivel.",
+    "websitesAction": "Weboldal építése",
+    "agentsTitle": "Állítsa munkába az intelligenciát.",
+    "agentsDesc": "Készítsen AI-asszisztenseket és ügynököket, amelyek kommunikálnak, rendszerezik az információt és automatizálják a támogatott feladatokat.",
+    "agentsAction": "AI-ügynök építése",
+    "compareAction": "Összehasonlítás",
+    "compareAria": "Két kezdő leírás összehasonlítása",
+    "compareHint": "Nézze meg, mit tartalmaz az egyes leírások, majd adja a kiválasztottat az építőmezőhöz.",
+    "compareIncludes": "Mit tartalmaz ez a leírás",
+    "compareUse": "Ennek a leírásnak a használata",
+    "compareClear": "Összehasonlítás törlése"
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Setări",
+    "language": "Limbă",
+    "menu": "Meniu",
+    "closeMenu": "Închide meniul",
+    "dark": "Întunecat",
+    "light": "Luminos",
+    "login": "Conectare",
+    "signUp": "Creează cont",
+    "logout": "Deconectare",
+    "dashboard": "Panou",
+    "editor": "Editor",
+    "admin": "Admin",
+    "upgrade": "Actualizează",
+    "trial": "Perioadă de probă ({tier})",
+    "layout": "Aspect",
+    "layoutAuto": "Auto",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Desktop",
+    "pricing": "Prețuri",
+    "languageSearch": "Caută limbi",
+    "languageEmpty": "Nu s-au găsit limbi",
+    "languageEnglishOnly": "Text în engleză",
+    "languageDetected": "Detectată din browserul tău",
+    "languageKeep": "Păstrează {language}",
+    "languageSeeAll": "Vezi toate limbile",
+    "languageCoverage": "{full} din {total} limbi complet traduse",
+    "languageScriptOnlyCount": "{count} doar scriere",
+    "languageFilterFull": "Doar traduse",
+    "languageFilterAll": "Toate limbile"
+  },
+  "login": {
+    "confirming": "Confirmăm contul și pregătim accesul la AppForge…",
+    "forgot": "Ai uitat parola?",
+    "oauthUnavailable": "Acel furnizor de autentificare nu este disponibil acum. Folosește e-mailul.",
+    "invalidCredentials": "Această combinație de e-mail și parolă nu este recunoscută.",
+    "emailNotConfirmed": "Confirmă mai întâi adresa de e-mail. Caută linkul de verificare AppForge în inbox, apoi conectează-te din nou.",
+    "rateLimited": "Prea multe încercări de conectare. Așteaptă puțin și încearcă din nou.",
+    "title": "Bine ai revenit",
+    "subtitle": "Conectează-te pentru a genera aplicații și a-ți gestiona spațiul de lucru.",
+    "email": "E-mail",
+    "password": "Parolă",
+    "submit": "Conectare",
+    "pending": "Se conectează...",
+    "failed": "Conectarea a eșuat.",
+    "newTo": "Ești nou la AppForge?",
+    "createAccount": "Creează un cont",
+    "ssoFailed": "Conectarea SSO a organizației a eșuat. Încearcă din nou sau folosește parola.",
+    "signInWithSso": "Conectare cu SSO",
+    "ssoUses": "{org} folosește SSO de organizație ({provider})."
+  },
+  "signup": {
+    "strength": "Puterea parolei",
+    "verifyNote": "Pentru siguranța ta trimitem un link de verificare prin e-mail înainte de prima conectare. Dacă nu a ajuns în câteva minute, verifică folderul spam.",
+    "title": "Creează-ți contul",
+    "subtitle": "Începe să construiești aplicații full-stack cu AI.",
+    "email": "E-mail",
+    "password": "Parolă",
+    "confirm": "Confirmă parola",
+    "minChars": "Cel puțin 8 caractere.",
+    "submit": "Creează cont",
+    "pending": "Se creează contul...",
+    "failed": "Înregistrarea a eșuat.",
+    "mismatch": "Parolele nu se potrivesc.",
+    "hasAccount": "Ai deja un cont?",
+    "logIn": "Conectare",
+    "checkTitle": "Verifică-ți e-mailul",
+    "checkBody": "Am trimis un link de confirmare la {email}. Confirmă adresa, apoi conectează-te pentru a începe o sesiune.",
+    "goToLogin": "Mergi la conectare"
+  },
+  "pricing": {
+    "trialBadge": "Explorează gratuit — calculul AI plătit necesită o cotă aprobată",
+    "title": "Alege-ți planul",
+    "subtitle": "Prețuri lunare clare în USD, cu credite incluse limitate. Lucrările mai complexe pot necesita reîncărcări separate, aprobate de client. Prețurile noi sunt pregătite pentru lansare.",
+    "mostPopular": "CEL MAI POPULAR",
+    "currentPlan": "Planul actual",
+    "startTrial": "Începe perioada de probă",
+    "contactSales": "Contactează vânzările",
+    "loading": "Se încarcă...",
+    "perMonth": "/lună",
+    "freeName": "Gratuit",
+    "freeDesc": "Explorează platforma și pregătește un brief de produs",
+    "freeF1": "Brief de produs și estimare a scopului",
+    "freeF2": "Nicio procesare AI plătită promisă",
+    "freeF3": "Exemple și ghid al platformei",
+    "freeF4": "Resurse ale comunității",
+    "starterName": "Starter",
+    "starterDesc": "Pentru cei care construiesc prima idee reală de produs",
+    "starterF1": "Cereri de construire cu scop definit, în limite de utilizare măsurate",
+    "starterF2": "Plafon ilustrativ al costurilor interne cu terți: 12 USD/lună",
+    "starterF3": "Șabloane aprobate și export al codului sursă",
+    "starterF4": "Export GitHub acolo unde este acceptat",
+    "starterF5": "Asistență la implementare în funcție de scop și costurile furnizorului",
+    "starterF6": "Creditele sunt limitate; construirea suplimentară poate necesita o reîncărcare separată",
+    "builderName": "Builder",
+    "builderDesc": "Pentru antreprenorii care construiesc un produs sau un instrument de business",
+    "builderF1": "Activitate lunară de construire cu scop definit, niciodată nelimitată",
+    "builderF2": "Plafon ilustrativ al costurilor interne cu terți: 35 USD/lună",
+    "builderF3": "Programare prioritară în funcție de capacitate",
+    "builderF4": "Integrări avansate cotate după complexitate",
+    "builderF5": "Export al codului sursă și opțiuni de implementare",
+    "builderF6": "Creditele suplimentare trebuie cumpărate separat dacă sunt folosite înainte de reînnoire",
+    "studioName": "Studio",
+    "studioDesc": "Pentru echipe care construiesc și îmbunătățesc mai multe produse",
+    "studioF1": "Cereri de construire în cadrul unui buget fix măsurat",
+    "studioF2": "Plafon ilustrativ al costurilor interne cu terți: 95 USD/lună",
+    "studioF3": "Colaborare în echipă acolo unde este acceptată",
+    "studioF4": "Securitatea și SSO evaluate prin contract",
+    "studioF5": "Suport prioritar planificat conform acordului",
+    "studioF6": "Construirile complexe și reîncărcările la mijloc de ciclu necesită aprobare și plată",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Necesități tehnice și de securitate adaptate pentru organizații consacrate",
+    "enterpriseF1": "Fără construiri sau calcul nelimitat; sunt necesare plafoane contractuale",
+    "enterpriseF2": "De la 2.499 USD/lună; este necesară o ofertă individuală",
+    "enterpriseF3": "Contract de servicii și SLA individuale",
+    "enterpriseF4": "Infrastructură dedicată, cu preț separat",
+    "enterpriseF5": "Niveluri de suport definite contractual",
+    "enterpriseF6": "Costurile furnizorilor externi bugetate și declarate",
+    "buyTitle": "Reîncărcări suplimentare de credite (plată separată)",
+    "buySubtitle": "Dacă rămâi fără credite înainte de următoarea plată lunară, cumpără altele separat pentru a continua. Altfel lucrul se suspendă până când apar credite noi. Reîncărcările nu sunt niciodată automate. Dimensiunile pachetelor sunt propuneri și necesită aprobare finală.",
+    "packCredits": "{n} credite",
+    "buy": "Cumpără",
+    "howTitle": "Cum funcționează creditele",
+    "howIntro": "Planul tău are o cotă lunară limitată de credite. Construirile și modificările consumă credite. Dacă le epuizezi înainte de reîncărcarea lunară, AppForge suspendă lucrul care consumă credite până când cumperi o reîncărcare separată, treci la un plan eligibil sau apar credite noi.",
+    "planner": "Credite de planificare",
+    "coder": "Credite de codare",
+    "reviewer": "Credite de revizuire",
+    "howFooter": "Abonamentele lunare nu includ construiri nelimitate. Produsele complexe pot necesita mai multe credite decât o construire simplă. Vei vedea prețurile pachetelor de credite înainte de cumpărare; fără taxe automate de reîncărcare.",
+    "creditsNote": "Construirile rezervă în prezent {buildCost} credite interne la pornire; sesiunile Senior Dev rezervă {seniorCost}. Utilizarea suplimentară poate necesita o reîncărcare suplimentară, plătită separat, chiar și între plățile lunare.",
+    "checkoutNoUrl": "Finalizarea comenzii nu a returnat o adresă de plată.",
+    "checkoutFailed": "Finalizarea comenzii a eșuat",
+    "creditCheckoutFailed": "Finalizarea comenzii de credite a eșuat"
+  },
+  "credits": {
+    "title": "Credite epuizate — lucru suspendat",
+    "body": "Ai {credits} credite; această acțiune necesită {cost} pentru a {action}. Pentru a continua înainte de reîncărcarea lunară, trebuie să cumperi separat credite suplimentare sau să alegi un plan superior eligibil. Altfel lucrul rămâne suspendat. Fără taxe automate de reîncărcare.",
+    "subscribe": "Vezi planurile și opțiunile de credite",
+    "buyExtra": "Cumpără credite separat (USD)",
+    "actionStartBuild": "începe o construire"
+  },
+  "footer": {
+    "about": "Despre",
+    "tagline": "Generator de aplicații AI de la AppForge — planifică, codează, revizuiește, implementează.",
+    "product": "Produs",
+    "company": "Companie",
+    "help": "Centru de ajutor",
+    "pricing": "Prețuri",
+    "rights": "Toate drepturile rezervate.",
+    "motionLabel": "Redu mișcarea",
+    "motionHint": "Dezactivează înclinarea siglei, strălucirea și alte animații.",
+    "brandProduct": "Un produs TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Noua Zeelandă.",
+    "copyright": "© {year} TrillionAI Tech. Toate drepturile rezervate."
+  },
+  "about": {
+    "title": "Despre AppForge",
+    "body": "AppForge este generatorul de aplicații AI de la TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Slabă",
+    "strengthFair": "Acceptabilă",
+    "strengthGood": "Bună",
+    "strengthStrong": "Puternică",
+    "checkLength": "8+ caractere",
+    "checkMixed": "Majuscule și minuscule",
+    "checkNumber": "O cifră",
+    "checkSymbol": "Un simbol"
+  },
+  "common": {
+    "orContinueWithEmail": "sau continuă cu e-mailul",
+    "continueWithGoogle": "Continuă cu Google",
+    "continueWithGitHub": "Continuă cu GitHub",
+    "emailInvalid": "Introdu o adresă de e-mail validă.",
+    "showPassword": "Arată parola",
+    "hidePassword": "Ascunde parola",
+    "noResults": "Niciun rezultat.",
+    "loading": "Se încarcă...",
+    "save": "Salvează",
+    "cancel": "Anulează"
+  },
+  "landing": {
+    "metaTitle": "Construiește aplicații full-stack cu AI",
+    "metaDesc": "AppForge transformă ideile în cod de producție cu pipeline-uri multi-agent.",
+    "heroTitle": "Construiește produsul pe care îl ai în minte. Doar descrie-l.",
+    "heroSubtitle": "Transformă-ți ideile în realitate cu un limbaj obișnuit. Nu ai nevoie de experiență în programare.",
+    "ctaPrimary": "Construiește cu AppForge",
+    "ctaSecondary": "Vezi prețurile înainte de a începe",
+    "allFeatures": "Explorați toate funcțiile",
+    "viewPlans": "Compară planurile",
+    "heroEyebrow": "Ideea ta. Următorul tău produs.",
+    "heroPlaceholder": "Descrie ce vrei să construiești…",
+    "heroHelper": "Ideea ta este salvată în această sesiune. Creează un cont când ești gata să construiești.",
+    "heroChip1": "Scrie sau spune-ți ideea",
+    "heroChip2": "Codul sursă rămâne al tău",
+    "daylightLabel": "Iluminare",
+    "daylightSunrise": "Răsărit",
+    "daylightDay": "Zi",
+    "daylightNight": "Noapte",
+    "daylightHint": "Glisează pentru a schimba iluminarea secțiunii principale.",
+    "daylightPresetsLabel": "Sari la un moment al zilei",
+    "daylightAutoHint": "Urmează ora ta locală — deplasează glisorul pentru a schimba.",
+    "viewPlan": "Vezi planul",
+    "viewTopUps": "Vezi reîncărcările de credite",
+    "flowLabel": "De la idee la lansare",
+    "flowStep1Title": "Descrie-l",
+    "flowStep1Body": "Scrie sau spune ce vrei, în limbaj obișnuit.",
+    "flowStep2Title": "AppForge construiește",
+    "flowStep2Body": "AppForge planifică, construiește și verifică proiectul tău.",
+    "flowStep3Title": "Previzualizează și rafinează",
+    "flowStep3Body": "Vezi proiectul generat în spațiul de lucru și cere modificări.",
+    "flowStep4Title": "Publică atunci când ești gata",
+    "flowStep4Body": "Implementează sau exportă atunci când proiectul este gata. Lansările în magazinele de aplicații necesită verificări suplimentare.",
+    "powerTitle": "Putere dedesubt. Simplitate deasupra.",
+    "powerSubtitle": "Începe cu o idee. Explorează instrumentele pe măsură ce produsul crește.",
+    "pricingHeading": "Prețuri clare înainte să te angajezi",
+    "pricingSubheading": "Vezi prețul lunar, alocarea de construiri inclusă, creditele de calcul și toate beneficiile planului înainte de a începe.",
+    "suggestion1": "Construiește o aplicație de rezervări pentru afacerea mea",
+    "suggestion2": "Creează un portal pentru clienți cu abonamente",
+    "suggestion3": "Fă o aplicație mobilă și un panou web",
+    "costBadge": "FĂRĂ COSTURI ASCUNSE DE CONSTRUIRE",
+    "costTitle": "Află cât te poate costa construirea",
+    "costBody": "Abonamentul tău include o alocare lunară de construiri și credite de calcul. O construire standard rezervă în prezent {buildCost} credite la pornire. Produsele simple sunt proiectate să încapă în fluxul normal de construire, dar nu fiecare produs necesită aceeași cantitate de muncă.",
+    "costBody2": "Produsele mai complexe pot necesita iterații suplimentare de construire, mai multă muncă AI, sesiuni de specialist sau Senior Dev, integrări mai mari sau mai mult calcul decât o construire standard. Dacă rămâi fără credite înainte de următoarea plată lunară a abonamentului, trebuie să cumperi separat credite suplimentare pentru a continua imediat. Altfel construirea se suspendă până când apar credite noi sau alegi un plan superior eligibil. Abonamentele nu promit produse finalizate nelimitate.",
+    "promiseTitle": "Promisiunea noastră de preț",
+    "promise1": "Prețurile standard ale planurilor și creditele incluse sunt afișate înainte de abonare.",
+    "promise2": "Creditele incluse sunt limitate. S-ar putea să fie nevoie să cumperi credite suplimentare între plățile lunare.",
+    "promise3": "Pentru a continua imediat după epuizare, trebuie să plătești separat suficiente credite. Altfel lucrul se suspendă până când creditele devin din nou disponibile.",
+    "promise4": "Reîncărcările sunt doar achiziții aprobate de client: fără costuri ascunse și fără plăți automate de reîncărcare.",
+    "heroTitleLine1": "Tu îl descrii.",
+    "heroTitleLine2": "AI-ul nostru îl construiește.",
+    "capabilitiesLabel": "Ce poți construi cu AppForge",
+    "capabilityApps": "Aplicații",
+    "capabilityGames": "Jocuri",
+    "capabilityTools": "Instrumente",
+    "capabilitySoftware": "Software",
+    "capabilityWebsites": "Site-uri",
+    "capabilityAgents": "Agenți AI",
+    "capabilityGamesNote": "În dezvoltare",
+    "capabilityGamesHint": "Dezvoltarea jocurilor cu TrillionEngine este încă în dezvoltare. Poți construi deja un joc pentru browser.",
+    "starterApps": "Construiește o aplicație pentru afacerea mea unde clienții se pot înregistra, pot vedea serviciile și pot face o programare.",
+    "starterGames": "Construiește un joc pentru browser cu controale de tastatură și touch, contor de puncte și buton de repornire.",
+    "starterTools": "Construiește un instrument intern unde echipa mea înregistrează lucrări, urmărește starea lor și exportă un raport CSV.",
+    "starterSoftware": "Construiește un mic sistem de afacere cu clienți, facturi și un panou cu veniturile lunare.",
+    "starterWebsites": "Construiește un site profesional pentru afacerea mea cu pagina principală, servicii, prețuri, testimoniale și formular de contact.",
+    "starterAgents": "Construiește un asistent AI care răspunde la întrebări despre afacerea mea pe baza documentelor mele și predă conversația unei persoane când nu este sigur.",
+    "quickTitle": "Îmbunătățiri rapide",
+    "quickHint": "Adaugă o îmbunătățire în descriere. Nimic nu este construit până apeși Creează.",
+    "quickItems": {
+      "design": {
+        "label": "Îmbunătățește designul general",
+        "prompt": "Analizează interfața actuală și îmbunătățește ierarhia vizuală, tipografia, spațierea, alinierea, consecvența culorilor și prezentarea profesională. Păstrează identitatea mărcii, datele clienților și funcționalitatea existentă."
+      },
+      "mobile": {
+        "label": "Îmbunătățește aspectul mobil",
+        "prompt": "Analizează aplicația la dimensiunile ecranelor mobile. Corectează conținutul care depășește marginea, componentele suprapuse, problemele de navigare, tipografia, spațierea și controalele tactile. Păstrează funcționalitatea și aspectul pentru desktop și testează modificările la dimensiunile acceptate."
+      },
+      "hero": {
+        "label": "Animează conținutul principal",
+        "prompt": "Aplică animații de intrare fine și succesive titlului, descrierii și butoanelor principale ale paginii de start. Păstrează încărcarea rapidă, lizibilitatea și accesibilitatea. Respectă setarea de mișcare redusă și evită deplasarea aspectului."
+      },
+      "navigation": {
+        "label": "Adaugă navigare fixă",
+        "prompt": "Implementează un antet de navigare compact și adaptabil, disponibil în timpul derulării. Păstrează destinațiile existente și asigură-te că nu acoperă conținutul și nu incomodează controalele mobile."
+      },
+      "speed": {
+        "label": "Îmbunătățește performanța",
+        "prompt": "Identifică blocajele de performanță măsurabile din proiect. Optimizează randarea inutilă, livrarea imaginilor, încărcarea resurselor și cererile ineficiente. Păstrează funcționalitatea și demonstrează îmbunătățirile cu măsurători înainte și după."
+      },
+      "accessibility": {
+        "label": "Îmbunătățește accesibilitatea",
+        "prompt": "Îmbunătățește accesibilitatea interfeței: navigare cu tastatura, stări de focus vizibile, etichete de formular, contrast de culoare și anunțuri pentru cititoarele de ecran. Păstrează designul și funcționalitatea actuale."
+      }
+    },
+    "aboutEyebrow": "Despre AppForge",
+    "aboutHeading1": "Imaginația ta.",
+    "aboutHeading2": "Ingineria noastră.",
+    "aboutP1": "AppForge este o platformă de dezvoltare bazată pe AI care transformă ideile în site-uri, aplicații și software funcțional.",
+    "aboutP2": "Descrie în cuvintele tale ce vrei să creezi. AppForge te ajută să construiești, să previzualizezi, să rafinez și să pregătești produsul pentru lansare.",
+    "aboutP3": "Fie că începi prima afacere, dezvolți o companie existentă sau creezi următorul produs software, AppForge pune dezvoltarea la îndemână.",
+    "aboutClose1": "Tu aduci ideea.",
+    "aboutClose2": "AppForge te ajută să o construiești.",
+    "aboutCardDescribeTitle": "Descrie",
+    "aboutCardDescribeBody": "Spune-i AppForge ce vrei să creezi.",
+    "aboutCardBuildTitle": "Construiește",
+    "aboutCardBuildBody": "Transformă instrucțiunile în software funcțional.",
+    "aboutCardImproveTitle": "Îmbunătățește",
+    "aboutCardImproveBody": "Rafinează produsul prin conversații simple.",
+    "aboutCta": "Începe să construiești",
+    "faqHeading": "Întrebări? Răspunsuri clare.",
+    "faqSubheading": "Tot ce trebuie să știi pentru a crea, îmbunătăți și lansa următorul produs cu AppForge.",
+    "faqContact": "Contactează AppForge",
+    "faqQ1": "Ce pot construi cu AppForge?",
+    "faqA1": "Site-uri, aplicații web, instrumente interne și software de afaceri. Descrie produsul în limbaj obișnuit, iar AppForge îl planifică, îl construiește și îți arată o previzualizare funcțională.",
+    "faqQ2": "Cum funcționează creditele de construire?",
+    "faqA2": "Fiecare plan include o alocație lunară de credite, iar o construire rezervă credite la pornire. Dacă se termină înainte de reîncărcarea lunară, lucrul se suspendă până cumperi o reîncărcare separată sau apar credite noi. Reîncărcările nu sunt niciodată automate.",
+    "faqQ3": "Pot exporta codul sursă?",
+    "faqA3": "Da. Un proiect poate fi exportat ca cod sursă pe care îl păstrezi, așa că software-ul creat nu rămâne blocat în AppForge.",
+    "faqQ4": "Cum contactez suportul?",
+    "faqA4": "Scrie la hello@trillionaitech.com și echipa TrillionAI Tech va răspunde. Menționează numele proiectului ca să găsim rapid spațiul tău de lucru.",
+    "templatesTitle": "Începe de la un șablon",
+    "templatesHint": "Adaugă un brief de start în casetă — nimic nu se construiește până nu trimiți.",
+    "templatesUse": "Folosește șablonul",
+    "templatesPrev": "Șabloanele anterioare",
+    "templatesNext": "Șabloanele următoare",
+    "template1Name": "Site de firmă",
+    "template1Brief": "Creează un site de firmă modern cu secțiune principală, servicii, testimoniale, formular de contact și subsol. Rapid și adaptat mobilului.",
+    "template2Name": "Magazin online",
+    "template2Brief": "Creează un magazin online cu catalog de produse, pagini de produs, coș și plată, plus o vedere de administrare pentru stoc și comenzi.",
+    "template3Name": "Aplicație de programări",
+    "template3Brief": "Creează o aplicație de programări cu listă de servicii, calendar cu intervale disponibile, datele clientului și e-mailuri de confirmare.",
+    "template4Name": "Panou clienți",
+    "template4Brief": "Creează un panou pentru clienți cu autentificare sigură, indicatori cheie, tabel de date căutabil și setări de cont.",
+    "template5Name": "Portofoliu",
+    "template5Brief": "Creează un site de portofoliu cu galerie de proiecte, pagini de studii de caz, secțiune despre mine și formular de contact."
+  },
+  "settings": {
+    "title": "Setări",
+    "displayName": "Nume afișat",
+    "email": "E-mail",
+    "tabs": {
+      "account": "Cont",
+      "security": "Securitate",
+      "notifications": "Notificări",
+      "billing": "Facturare",
+      "language": "Limbă"
+    }
+  },
+  "help": {
+    "title": "Centru de ajutor",
+    "subtitle": "Ghiduri, facturare, implementare și agenți",
+    "search": "Caută articole de ajutor…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Primii pași",
+        "body": "Creează un cont, rulează prima construire și implementează."
+      },
+      "billing": {
+        "title": "Facturare și credite",
+        "body": "Planuri, perioade de probă, pachete de credite și construiri suspendate."
+      },
+      "deploy": {
+        "title": "Implementare și găzduire",
+        "body": "Găzduire, variabile de mediu și verificări de stare."
+      },
+      "agents": {
+        "title": "Agenți AI",
+        "body": "Fluxuri Planner, Coder, Reviewer și Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "body": "Pagina pe care o cauți nu există sau a fost mutată.",
+    "home": "Înapoi acasă"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Caută comenzi…",
+    "notifications": "Notificări",
+    "profile": "Profil",
+    "signInPrompt": "Conectează-te pentru a-ți vedea aplicațiile.",
+    "signIn": "Conectare",
+    "currentPlan": "Planul actual",
+    "active": "Activ",
+    "buildsThisMonth": "Construiri luna aceasta",
+    "credits": "Credite",
+    "getCredits": "Obține credite",
+    "upgrade": "Actualizează",
+    "myApps": "Aplicațiile mele",
+    "redeemCode": "Valorifică codul",
+    "newApp": "Aplicație nouă",
+    "noApps": "Nu ai creat încă nicio aplicație.",
+    "createFirst": "Creează prima aplicație",
+    "viewBuild": "Vezi construirea",
+    "improve": "Îmbunătățește",
+    "newBuild": "Construire nouă",
+    "stats": {
+      "totalBuilds": "Total construiri",
+      "successful": "Reușite",
+      "successRate": "Rată de succes",
+      "deploys": "Implementări"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Orchestrator multi-agent",
+      "hero": "Agenții Planner, Coder și Reviewer lucrează în paralel pentru a-ți livra aplicația mai repede."
+    },
+    "livePreview": {
+      "title": "Previzualizare live",
+      "hero": "Vezi aplicația actualizându-se în timp real în timp ce agenții scriu cod — în vizualizare desktop și mobil."
+    },
+    "deploy": {
+      "title": "Implementare cu un clic",
+      "hero": "Publică pe găzduirea ta cu verificări de stare și suport pentru revenire."
+    },
+    "databaseWizard": {
+      "title": "Asistent de bază de date",
+      "hero": "Configurează Postgres, rulează migrări și conectează autentificarea în câteva minute."
+    },
+    "templates": {
+      "title": "Bibliotecă de șabloane",
+      "hero": "Pornește de la baze pregătite pentru producție pentru SaaS, panouri și altele."
+    },
+    "onboardingAssistant": {
+      "title": "Asistent AI de onboarding",
+      "hero": "Configurare ghidată după stackul, obiectivele și experiența ta."
+    }
+  },
+  "voice": {
+    "promptLabel": "Ce vrei să construiești?",
+    "listening": "Ascult…",
+    "start": "Pornește introducerea vocală",
+    "unavailable": "Introducerea vocală nu este disponibilă",
+    "unsupported": "Acest browser nu acceptă introducerea vocală.",
+    "error": "Recunoașterea vocală a eșuat. Puteți scrie în continuare cererea.",
+    "micBlocked": "Microfonul nu a pornit. Verificați permisiunile browserului."
+  },
+  "claims": {
+    "planned": {
+      "label": "Încă indisponibil",
+      "explanation": "Lipsesc dovezile necesare, așa că AppForge nu revendică încă suport."
+    },
+    "experimental": {
+      "label": "Experimental",
+      "explanation": "Există dovezi, dar această capabilitate nu este gata pentru o promisiune de producție."
+    },
+    "structural": {
+      "label": "Fundație disponibilă",
+      "explanation": "Structura necesară există, dar dovezile de build cap-coadă sunt incomplete."
+    },
+    "buildable": {
+      "label": "Suport de build",
+      "explanation": "AppForge are dovezi de build, dar dovezile de rulare nu sunt încă complete."
+    },
+    "runnable": {
+      "label": "Rulabil",
+      "explanation": "Rezultatul generat are dovezi de rulare, dar dovezile de implementare nu sunt încă complete."
+    },
+    "deployable": {
+      "label": "Implementabil",
+      "explanation": "Există dovezi de implementare, dar verificarea completă nu s-a încheiat."
+    },
+    "verified": {
+      "label": "Verificat",
+      "explanation": "Capabilitatea are dovezi de verificare actuale, dar nu este certificată pentru producție."
+    },
+    "productionCertified": {
+      "label": "Certificat pentru producție",
+      "explanation": "Dovezile actuale pentru adaptor, resurse, rulare și platformă sunt certificate pentru producție."
+    },
+    "regression": {
+      "explanation": "O regresie a invalidat afirmația anterioară. AppForge a retrogradat această capabilitate până la dovezi noi."
+    },
+    "quarantined": {
+      "explanation": "Dovezile acestei capabilități sunt în carantină, așa că AppForge nu revendică suport până când o verificare nouă nu ridică carantina."
+    },
+    "versionMismatch": {
+      "explanation": "Dovezile nu corespund versiunii anunțate, așa că AppForge nu moștenește afirmația anterioară."
+    },
+    "stale": {
+      "explanation": "Dovezile sunt învechite sau actualitatea lor este necunoscută. AppForge a retrogradat afirmația până la o verificare nouă."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Prezentarea produselor AppForge",
+    "badge": "O IDEE. POSIBILITĂȚI NESPUSE.",
+    "title": "De la imaginație la creație.",
+    "lead": "Creează aplicații, site-uri, software, instrumente inteligente și experiențe bazate pe AI folosind limbaj obișnuit.",
+    "sublead": "Descrie-ți ideea. Privește-o cum prinde formă. Rafineaz-o până când e exact cum vrei.",
+    "ctaPrimary": "Începe să construiești",
+    "ctaSecondary": "Explorează ce poți crea",
+    "imageAlt": "Laptop, tabletă și smartphone AppForge plutind, cu cadre aurii și interfețe software pe albastru safir întunecat",
+    "cardTagline": "Planifică, construiește și rafinează aplicații pornind de la descrierea afacerii.",
+    "cardAction": "Deschide constructorul"
+  },
+  "capabilities": {
+    "sectionAria": "Capabilitățile produsului",
+    "badge": "PRODUSE PE CARE LE POȚI CREA",
+    "heading": "Transformă ideile în produse digitale funcționale.",
+    "subheading": "Alege un card mai jos pentru a explora arhitectura sau pentru a încărca imediat un brief inițial editabil în constructor.",
+    "appsTitle": "Creează următoarea aplicație care va fi iubită.",
+    "appsDesc": "Transformă-ți ideea într-o aplicație intuitivă, proiectată în jurul oamenilor care o vor folosi.",
+    "appsAction": "Creează o aplicație",
+    "gamesTitle": "Creează lumi care merită explorate.",
+    "gamesDesc": "Dă viață ideilor tale de joc prin viitoarea integrare TrillionEngine.",
+    "gamesBadge": "În dezvoltare (TrillionEngine)",
+    "gamesDisabledNote": "Integrare TrillionEngine în curând",
+    "toolsTitle": "Simplifică sarcinile zilnice.",
+    "toolsDesc": "Creează instrumente digitale practice care simplifică munca, economisesc timp și automatizează procesele repetitive.",
+    "toolsAction": "Creează un instrument",
+    "softwareTitle": "Software construit în jurul nevoilor tale.",
+    "softwareDesc": "Creează software personalizat, proiectat în jurul afacerii, proceselor și ambițiilor tale.",
+    "softwareAction": "Creează software",
+    "websitesTitle": "Fă prima impresie de neuitat.",
+    "websitesDesc": "Creează site-uri frumoase și responsive care îți arată brandul și te conectează cu clienții.",
+    "websitesAction": "Creează un site",
+    "agentsTitle": "Pune inteligența la treabă.",
+    "agentsDesc": "Creează asistenți și agenți AI care comunică, organizează informații și automatizează sarcinile acceptate.",
+    "agentsAction": "Creează un agent AI",
+    "compareAction": "Compară",
+    "compareAria": "Compararea a două brief-uri inițiale",
+    "compareHint": "Vezi ce acoperă fiecare brief, apoi adaugă-l pe cel dorit în caseta de construire.",
+    "compareIncludes": "Ce include acest brief",
+    "compareUse": "Folosește acest brief",
+    "compareClear": "Șterge comparația"
+  }
+}

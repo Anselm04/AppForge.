@@ -17,15 +17,25 @@
     "layout": "Layout",
     "layoutAuto": "Auto",
     "layoutPhone": "Telefon",
-    "layoutDesktop": "Desktop"
+    "layoutDesktop": "Desktop",
+    "languageSearch": "Sprachen suchen",
+    "languageEmpty": "Keine Sprachen gefunden",
+    "languageEnglishOnly": "Englischer Text",
+    "languageDetected": "Aus deinem Browser erkannt",
+    "languageKeep": "{language} behalten",
+    "languageSeeAll": "Alle Sprachen ansehen",
+    "languageCoverage": "{full} von {total} Sprachen vollständig übersetzt",
+    "languageScriptOnlyCount": "{count} nur Schrift",
+    "languageFilterFull": "Nur übersetzte",
+    "languageFilterAll": "Alle Sprachen"
   },
   "home": {
     "tagline": "Vollständige Web-Apps mit KI bauen. Beschreiben Sie Ihre Idee und erhalten Sie produktionsreifen Code.",
     "planFree": "Gratis-Tarif: noch {remaining} Builds und {credits} Credits",
     "planStarter": "Starter-Tarif: {remaining} Builds und {credits} Credits",
     "planBuilder": "Builder-Tarif: {remaining} Builds und {credits} Credits",
-    "planStudio": "Studio-Tarif: unbegrenzte Builds, {credits} Credits",
-    "planEnterprise": "Enterprise-Tarif: unbegrenzte Builds und Credits",
+    "planStudio": "Studio · {credits} Credits",
+    "planEnterprise": "Enterprise · Vertrieb kontaktieren",
     "upgradeMore": "Upgraden für mehr Builds und Credits",
     "promptLabel": "Welche App möchten Sie bauen?",
     "promptPlaceholder": "z. B. eine To-do-Liste mit Dunkelmodus, eine Buchungs-App für meinen Salon, ein Vertriebs-Dashboard …",
@@ -100,9 +110,9 @@
     "goToLogin": "Zur Anmeldung"
   },
   "pricing": {
-    "trialBadge": "7 Tage kostenlos testen bei allen bezahlten Tarifen",
+    "trialBadge": "Keine kostenpflichtige KI-Verarbeitung zugesichert",
     "title": "Wählen Sie Ihren Tarif",
-    "subtitle": "Full-Stack-Apps mit KI bauen. Jeder Tarif enthält unsere Multi-Agenten-Pipeline. Credits werden pro Build-Phase verbraucht (Planer, Coder, Reviewer).",
+    "subtitle": "Sehen Sie Monatspreis, inkludiertes Build-Kontingent, Rechen-Credits und alle Tarifvorteile, bevor Sie starten.",
     "mostPopular": "AM BELIEBTESTEN",
     "currentPlan": "Aktueller Tarif",
     "startTrial": "Kostenlose Testphase starten",
@@ -111,52 +121,52 @@
     "perMonth": "/Monat",
     "freeName": "Gratis",
     "freeDesc": "Für Hobbyistinnen und Hobbyisten, die KI-App-Bau ausprobieren",
-    "freeF1": "3 Builds/Monat",
-    "freeF2": "20 Rechen-Credits/Monat",
-    "freeF3": "Basis-Vorlagen",
-    "freeF4": "Community-Support",
+    "freeF1": "Kurzkonzept und Aufwandsschätzung",
+    "freeF2": "Keine kostenpflichtige KI-Verarbeitung zugesichert",
+    "freeF3": "Beispiele und Anleitungen",
+    "freeF4": "Community-Ressourcen",
     "starterName": "Starter",
     "starterDesc": "Einstiegs-Bezahlstufe für einzelne Creator",
-    "starterF1": "16 Builds/Monat",
-    "starterF2": "100 Rechen-Credits/Monat",
-    "starterF3": "Alle Vorlagen",
-    "starterF4": "GitHub-Export",
-    "starterF5": "Vercel-Deployment",
-    "starterF6": "7 Tage kostenlos testen",
+    "starterF1": "Bauanfragen mit gemessenen Nutzungsgrenzen",
+    "starterF2": "Beispiel für interne monatliche Fremdkostenobergrenze · USD $12",
+    "starterF3": "Freigegebene Vorlagen und Quellcodeexport",
+    "starterF4": "GitHub-Export bei Unterstützung",
+    "starterF5": "Bereitstellungshilfe je nach Umfang und Fremdkosten",
+    "starterF6": "Begrenztes Guthaben, Aufladungen separat zu bezahlen",
     "builderName": "Builder",
     "builderDesc": "Für ernsthafte Einzelprofis",
-    "builderF1": "66 Builds/Monat",
-    "builderF2": "400 Rechen-Credits/Monat",
-    "builderF3": "Priorisierte Build-Warteschlange",
-    "builderF4": "Erweiterte Integrationen",
-    "builderF5": "Eigene Domains",
-    "builderF6": "7 Tage kostenlos testen",
+    "builderF1": "Begrenzte monatliche Builds",
+    "builderF2": "Beispiel für interne monatliche Fremdkostenobergrenze · USD $35",
+    "builderF3": "Vorrang nach Kapazität",
+    "builderF4": "Erweiterte Integrationen nach Aufwand angeboten",
+    "builderF5": "Quellcodeexport und Bereitstellungsoptionen",
+    "builderF6": "Begrenztes Guthaben, Aufladungen separat zu bezahlen",
     "studioName": "Studio",
     "studioDesc": "Für professionelle Teams und Studios",
-    "studioF1": "Unbegrenzte Builds",
-    "studioF2": "1.500 Rechen-Credits/Monat",
-    "studioF3": "Team-Zusammenarbeit",
-    "studioF4": "SSO & SAML",
-    "studioF5": "Dedizierter Support",
-    "studioF6": "7 Tage kostenlos testen",
+    "studioF1": "Festes Budget mit Verbrauchsmessung",
+    "studioF2": "Beispiel für interne monatliche Fremdkostenobergrenze · USD $95",
+    "studioF3": "Teamarbeit bei Unterstützung",
+    "studioF4": "Sicherheit und SSO je Vertrag geprüft",
+    "studioF5": "Vorrangiger Support nach Vereinbarung geplant",
+    "studioF6": "Komplexe Builds und Aufladungen erfordern Zustimmung und Zahlung",
     "enterpriseName": "Enterprise",
     "enterpriseDesc": "Für größere Organisationen mit Sonderanforderungen",
-    "enterpriseF1": "Unbegrenzte Builds und Credits",
-    "enterpriseF2": "Individuelle Verträge",
-    "enterpriseF3": "SLA-Garantien",
-    "enterpriseF4": "Dedizierte Infrastruktur",
-    "enterpriseF5": "Priorisierter 24/7-Support",
-    "enterpriseF6": "Individuelle Integrationen",
+    "enterpriseF1": "Schriftliche Limits für Builds und Rechenleistung",
+    "enterpriseF2": "Ab 2.499 USD monatlich mit individuellem Angebot",
+    "enterpriseF3": "Individueller Servicevertrag und SLA",
+    "enterpriseF4": "Dedizierte Infrastruktur separat berechnet",
+    "enterpriseF5": "Support vertraglich festgelegt",
+    "enterpriseF6": "Fremdkosten werden geplant und offengelegt",
     "buyTitle": "Keine Credits mehr? Extra kaufen",
-    "buySubtitle": "Extra-Credits kosten je 1 $. Sie werden nach der Zahlung sofort gutgeschrieben und setzen pausierte Builds fort.",
-    "packCredits": "{n} Credits · ${n}",
+    "buySubtitle": "Aufladungen sind ausschließlich vom Kunden genehmigte Käufe: keine versteckten Kosten und keine automatischen Aufladungen.",
+    "packCredits": "{n} Credits",
     "buy": "Kaufen",
     "howTitle": "So funktionieren Credits",
-    "howIntro": "Jeder Build durchläuft eine 3-stufige KI-Pipeline. Credits werden pro Phase verbraucht:",
+    "howIntro": "Inkludierte Credits sind begrenzt. Zwischen den Monatszahlungen kann der Kauf zusätzlicher Credits nötig sein.",
     "planner": "Planer-Credits",
     "coder": "Coder-Credits",
     "reviewer": "Reviewer-Credits",
-    "howFooter": "Ein vollständiger Build verbraucht typischerweise 6 Credits (2 + 3 + 1). Gehen sie zwischendurch aus, pausiert das Projekt; Sie können Credits aufladen oder den Tarif wechseln. Ungenutzte Credits gelten 30 Tage."
+    "howFooter": "Um nach dem Aufbrauchen sofort weiterzumachen, müssen Sie separat genügend Credits bezahlen. Andernfalls pausiert die Arbeit, bis wieder Credits verfügbar sind."
   },
   "credits": {
     "title": "Keine Credits — Arbeit pausiert",
@@ -168,7 +178,12 @@
   "footer": {
     "founder": "Anselm Perkins · Gründer & CEO",
     "ownerOf": "AppForge",
-    "about": "Über uns"
+    "about": "Über uns",
+    "motionLabel": "Bewegung reduzieren",
+    "motionHint": "Schaltet die Logo-Neigung, den Glanz und weitere Animationen ab.",
+    "brandProduct": "Ein Produkt von TrillionAI Tech.",
+    "brandLocation": "Palmerston North, Neuseeland.",
+    "copyright": "© {year} TrillionAI Tech. Alle Rechte vorbehalten."
   },
   "about": {
     "title": "Über AppForge",
@@ -191,5 +206,264 @@
     "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verbergen"
+  },
+  "landing": {
+    "metaTitle": "Full-Stack-Apps mit KI bauen",
+    "metaDesc": "AppForge macht aus Ideen Produktionscode – mit Multi-Agenten-Pipelines.",
+    "heroTitle": "Bauen Sie das Produkt, das Sie im Kopf haben. Beschreiben Sie es einfach.",
+    "heroSubtitle": "Verwandle deine Ideen mit Alltagssprache in die Realität. Keine Programmierkenntnisse nötig.",
+    "ctaPrimary": "Mit AppForge bauen",
+    "ctaSecondary": "Preise vor dem Start ansehen",
+    "allFeatures": "Alle Funktionen entdecken",
+    "viewPlans": "Pläne vergleichen",
+    "heroEyebrow": "Ihre Idee. Ihr nächstes Produkt.",
+    "heroPlaceholder": "Beschreibe, was du bauen möchtest…",
+    "heroHelper": "Ihre Idee wird in dieser Sitzung gespeichert. Erstellen Sie ein Konto, wenn Sie bereit sind zu bauen.",
+    "heroChip1": "Tippen oder sprechen Sie Ihre Idee",
+    "heroChip2": "Der Quellcode bleibt bei Ihnen",
+    "daylightLabel": "Lichtstimmung",
+    "daylightSunrise": "Sonnenaufgang",
+    "daylightDay": "Tag",
+    "daylightNight": "Nacht",
+    "daylightHint": "Ziehen, um die Lichtstimmung des Kopfbilds zu ändern.",
+    "daylightPresetsLabel": "Zu einer Tageszeit springen",
+    "daylightAutoHint": "Folgt deiner Ortszeit – Regler zum Ändern bewegen.",
+    "viewPlan": "Tarif ansehen",
+    "viewTopUps": "Credit-Aufladungen ansehen",
+    "flowLabel": "Von der Idee zum Start",
+    "flowStep1Title": "Beschreiben",
+    "flowStep1Body": "Tippen oder sprechen Sie, was Sie möchten – in normaler Sprache.",
+    "flowStep2Title": "AppForge baut",
+    "flowStep2Body": "AppForge plant, baut und prüft Ihr Projekt.",
+    "flowStep3Title": "Vorschau und Feinschliff",
+    "flowStep3Body": "Sehen Sie Ihr erzeugtes Projekt im Build-Arbeitsbereich und fordern Sie Änderungen an.",
+    "flowStep4Title": "Veröffentlichen, wenn Sie bereit sind",
+    "flowStep4Body": "Bereitstellen oder exportieren, sobald Ihr Projekt fertig ist. App-Store-Releases erfordern zusätzliche Prüfungen.",
+    "powerTitle": "Leistung darunter. Einfachheit darüber.",
+    "powerSubtitle": "Beginnen Sie mit einer Idee. Entdecken Sie die Werkzeuge, während Ihr Produkt wächst.",
+    "pricingHeading": "Klare Preise, bevor Sie sich binden",
+    "pricingSubheading": "Sehen Sie Monatspreis, inkludiertes Build-Kontingent, Rechen-Credits und alle Tarifvorteile, bevor Sie starten.",
+    "suggestion1": "Eine Buchungs-App für mein Unternehmen bauen",
+    "suggestion2": "Ein Kundenportal mit Abonnements erstellen",
+    "suggestion3": "Eine mobile App und ein Web-Dashboard erstellen",
+    "costBadge": "KEINE VERSTECKTEN BUILD-KOSTEN",
+    "costTitle": "Wissen, was Ihr Build kosten kann",
+    "costBody": "Ihr Abonnement enthält ein monatliches Build-Kontingent und Rechen-Credits. Ein Standard-Build reserviert beim Start derzeit {buildCost} Credits. Einfache Produkte sind für den normalen Build-Ablauf ausgelegt, aber nicht jedes Produkt erfordert denselben Aufwand.",
+    "costBody2": "Komplexere Produkte können zusätzliche Build-Iterationen, mehr KI-Arbeit, Spezialisten- oder Senior-Dev-Sitzungen, größere Integrationen oder mehr Rechenleistung als ein Standard-Build erfordern. Wenn Ihnen die Credits vor der nächsten Monatszahlung ausgehen, müssen Sie zusätzliche Credits separat kaufen, um sofort weiterzumachen. Andernfalls pausiert Ihr Build, bis neue Credits verfügbar sind oder Sie einen berechtigten höheren Tarif wählen. Abonnements versprechen keine unbegrenzten fertigen Produkte.",
+    "promiseTitle": "Unser Preisversprechen",
+    "promise1": "Standardpreise und inkludierte Credits werden vor dem Abschluss angezeigt.",
+    "promise2": "Inkludierte Credits sind begrenzt. Zwischen den Monatszahlungen kann der Kauf zusätzlicher Credits nötig sein.",
+    "promise3": "Um nach dem Aufbrauchen sofort weiterzumachen, müssen Sie separat genügend Credits bezahlen. Andernfalls pausiert die Arbeit, bis wieder Credits verfügbar sind.",
+    "promise4": "Aufladungen sind ausschließlich vom Kunden genehmigte Käufe: keine versteckten Kosten und keine automatischen Aufladungen.",
+    "heroTitleLine1": "Du beschreibst es.",
+    "heroTitleLine2": "Unsere KI baut es.",
+    "capabilitiesLabel": "Was du mit AppForge bauen kannst",
+    "capabilityApps": "Apps",
+    "capabilityGames": "Spiele",
+    "capabilityTools": "Tools",
+    "capabilitySoftware": "Software",
+    "capabilityWebsites": "Websites",
+    "capabilityAgents": "KI-Agenten",
+    "capabilityGamesNote": "In Entwicklung",
+    "capabilityGamesHint": "Die Spieleentwicklung mit TrillionEngine ist noch in Entwicklung. Ein Browserspiel kannst du schon heute bauen.",
+    "starterApps": "Baue eine App für mein Unternehmen, in der sich Kunden registrieren, meine Leistungen ansehen und einen Termin buchen können.",
+    "starterGames": "Baue ein Browserspiel mit Tastatur- und Touch-Steuerung, Punktestand und Neustart-Taste.",
+    "starterTools": "Baue ein internes Tool, mit dem mein Team Aufträge erfasst, ihren Status verfolgt und einen CSV-Bericht exportiert.",
+    "starterSoftware": "Baue ein kleines Unternehmenssystem mit Kunden, Rechnungen und einem Dashboard mit Monatsumsatz.",
+    "starterWebsites": "Baue eine professionelle Website für mein Unternehmen mit Startseite, Leistungen, Preisen, Kundenstimmen und Kontaktformular.",
+    "starterAgents": "Baue einen KI-Assistenten, der Fragen zu meinem Unternehmen anhand meiner eigenen Dokumente beantwortet und bei Unsicherheit an eine Person übergibt.",
+    "quickTitle": "Schnelle Verbesserungen",
+    "quickHint": "Fügen Sie Ihrem Brief eine Verbesserung hinzu. Erst mit „Erstellen“ wird etwas gebaut.",
+    "quickItems": {
+      "design": {
+        "label": "Gesamtdesign verbessern",
+        "prompt": "Prüfen Sie die aktuelle Oberfläche und verbessern Sie visuelle Hierarchie, Typografie, Abstände, Ausrichtung, Farbkonsistenz und die professionelle Wirkung. Erhalten Sie Markenidentität, Kundendaten und bestehende Funktionen."
+      },
+      "mobile": {
+        "label": "Mobiles Layout verbessern",
+        "prompt": "Prüfen Sie die Anwendung in mobilen Bildschirmgrößen. Beheben Sie überlaufende Inhalte, überlappende Komponenten, Navigationsprobleme, Typografie, Abstände und Touch-Bedienung. Erhalten Sie Funktionalität und Desktop-Layouts und testen Sie die Änderungen in den unterstützten Größen."
+      },
+      "hero": {
+        "label": "Hero-Inhalt animieren",
+        "prompt": "Wenden Sie feine, aufeinanderfolgende Einblendanimationen auf Überschrift, Beschreibung und Hauptschaltflächen der Startseite an. Erhalten Sie schnelles Laden, Lesbarkeit und Barrierefreiheit. Respektieren Sie die Einstellung für reduzierte Bewegung und vermeiden Sie Layoutverschiebungen."
+      },
+      "navigation": {
+        "label": "Fixierte Navigation hinzufügen",
+        "prompt": "Implementieren Sie eine kompakte, responsive Navigationsleiste, die beim Scrollen erreichbar bleibt. Erhalten Sie bestehende Navigationsziele und stellen Sie sicher, dass sie keine Inhalte verdeckt und mobile Bedienelemente nicht stört."
+      },
+      "speed": {
+        "label": "Leistung verbessern",
+        "prompt": "Identifizieren Sie messbare Leistungsengpässe im Projekt. Optimieren Sie unnötiges Rendering, Bildauslieferung, Asset-Laden und ineffiziente Anfragen. Erhalten Sie die Funktionalität und belegen Sie Verbesserungen mit Messungen vor und nach der Änderung."
+      },
+      "accessibility": {
+        "label": "Barrierefreiheit verbessern",
+        "prompt": "Verbessern Sie die Barrierefreiheit der Oberfläche: Tastaturnavigation, sichtbare Fokuszustände, Formularbeschriftungen, Farbkontrast und Screenreader-Hinweise. Erhalten Sie das aktuelle Design und die Funktionalität."
+      }
+    },
+    "aboutEyebrow": "Über AppForge",
+    "aboutHeading1": "Ihre Vorstellung.",
+    "aboutHeading2": "Unsere Technik.",
+    "aboutP1": "AppForge ist eine KI-gestützte Entwicklungsplattform, die Ideen in Websites, Anwendungen und funktionierende Software verwandelt.",
+    "aboutP2": "Beschreiben Sie in eigenen Worten, was Sie schaffen möchten. AppForge hilft Ihnen, Ihr Produkt zu bauen, in der Vorschau zu prüfen, zu verfeinern und für den Start vorzubereiten.",
+    "aboutP3": "Ob Sie Ihr erstes Unternehmen gründen, ein bestehendes Unternehmen weiterentwickeln oder Ihr nächstes Softwareprodukt schaffen – AppForge macht Entwicklung greifbar.",
+    "aboutClose1": "Sie bringen die Idee.",
+    "aboutClose2": "AppForge hilft beim Bauen.",
+    "aboutCardDescribeTitle": "Beschreiben",
+    "aboutCardDescribeBody": "Sagen Sie AppForge, was Sie schaffen möchten.",
+    "aboutCardBuildTitle": "Bauen",
+    "aboutCardBuildBody": "Machen Sie aus Anweisungen funktionierende Software.",
+    "aboutCardImproveTitle": "Verbessern",
+    "aboutCardImproveBody": "Verfeinern Sie Ihr Produkt in einfachen Gesprächen.",
+    "aboutCta": "Jetzt bauen",
+    "faqHeading": "Fragen? Klare Antworten.",
+    "faqSubheading": "Alles, was Sie wissen müssen, um Ihr nächstes Produkt mit AppForge zu erstellen, zu verbessern und zu starten.",
+    "faqContact": "AppForge kontaktieren",
+    "faqQ1": "Was kann ich mit AppForge bauen?",
+    "faqA1": "Websites, Webanwendungen, interne Werkzeuge und Geschäftssoftware. Beschreiben Sie das Produkt in Alltagssprache – AppForge plant, baut und zeigt eine funktionierende Vorschau.",
+    "faqQ2": "Wie funktionieren Build-Credits?",
+    "faqA2": "Jeder Plan enthält ein monatliches Credit-Kontingent, und ein Build reserviert beim Start Credits. Sind sie vor der monatlichen Auffüllung verbraucht, pausiert die Arbeit, bis Sie ein separates Top-up kaufen oder neue Credits verfügbar sind. Top-ups erfolgen nie automatisch.",
+    "faqQ3": "Kann ich meinen Quellcode exportieren?",
+    "faqA3": "Ja. Ein Projekt lässt sich als Quellcode exportieren, der bei Ihnen bleibt – die erstellte Software ist also nicht in AppForge eingeschlossen.",
+    "faqQ4": "Wie erreiche ich den Support?",
+    "faqA4": "Schreiben Sie an hello@trillionaitech.com, das Team von TrillionAI Tech antwortet. Nennen Sie den Projektnamen, damit wir Ihren Arbeitsbereich schnell finden.",
+    "templatesTitle": "Mit einer Vorlage starten",
+    "templatesHint": "Fügt Ihrem Feld ein Start-Briefing hinzu — gebaut wird erst beim Absenden.",
+    "templatesUse": "Vorlage verwenden",
+    "templatesPrev": "Vorherige Vorlagen",
+    "templatesNext": "Nächste Vorlagen",
+    "template1Name": "Unternehmenswebsite",
+    "template1Brief": "Erstellen Sie eine moderne Unternehmenswebsite mit Hero-Bereich, Leistungen, Kundenstimmen, Kontaktformular und Footer. Schnell und mobil optimiert.",
+    "template2Name": "Onlineshop",
+    "template2Brief": "Erstellen Sie einen Onlineshop mit Produktkatalog, Produktseiten, Warenkorb und Checkout sowie einer Admin-Ansicht für Bestand und Bestellungen.",
+    "template3Name": "Buchungs-App",
+    "template3Brief": "Erstellen Sie eine Buchungs-App mit Leistungsliste, Kalender freier Termine, Kundendaten und Bestätigungs-E-Mails.",
+    "template4Name": "Kunden-Dashboard",
+    "template4Brief": "Erstellen Sie ein Kunden-Dashboard mit sicherer Anmeldung, Kennzahlen, durchsuchbarer Datentabelle und Kontoeinstellungen.",
+    "template5Name": "Portfolio",
+    "template5Brief": "Erstellen Sie eine Portfolio-Website mit Projektgalerie, Fallstudien, Über-mich-Bereich und Kontaktformular."
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Multi-Agenten-Orchestrator",
+      "hero": "Planer-, Coder- und Reviewer-Agenten arbeiten parallel, damit Ihre App schneller fertig wird."
+    },
+    "livePreview": {
+      "title": "Live-Vorschau",
+      "hero": "Sehen Sie Ihre App in Echtzeit aktualisieren, während Agenten Code schreiben – Desktop- und Mobilansicht."
+    },
+    "deploy": {
+      "title": "Ein-Klick-Deployment",
+      "hero": "Mit Health-Checks und Rollback-Unterstützung auf Fly.io oder Vercel veröffentlichen."
+    },
+    "databaseWizard": {
+      "title": "Datenbank-Assistent",
+      "hero": "Postgres bereitstellen, Migrationen ausführen und Auth in Minuten verbinden."
+    },
+    "templates": {
+      "title": "Vorlagen-Marktplatz",
+      "hero": "Starten Sie mit produktionsreifen Grundgerüsten für SaaS, Dashboards und mehr."
+    },
+    "onboardingAssistant": {
+      "title": "KI-Onboarding-Assistent",
+      "hero": "Erhalten Sie eine geführte Einrichtung passend zu Ihrem Stack, Ihren Zielen und Ihrem Erfahrungsniveau."
+    }
+  },
+  "voice": {
+    "promptLabel": "Was möchten Sie bauen?",
+    "listening": "Hört zu …",
+    "start": "Spracheingabe starten",
+    "unavailable": "Spracheingabe nicht verfügbar",
+    "unsupported": "Dieser Browser unterstützt keine Spracheingabe.",
+    "error": "Spracherkennung fehlgeschlagen. Sie können Ihre Anfrage weiterhin eingeben.",
+    "micBlocked": "Das Mikrofon konnte nicht starten. Prüfen Sie die Browser-Berechtigungen."
+  },
+  "claims": {
+    "planned": {
+      "label": "Noch nicht verfügbar",
+      "explanation": "Erforderliche Nachweise fehlen, daher beansprucht AppForge noch keine Unterstützung."
+    },
+    "experimental": {
+      "label": "Experimentell",
+      "explanation": "Nachweise liegen vor, aber diese Fähigkeit ist noch nicht reif für ein Produktionsversprechen."
+    },
+    "structural": {
+      "label": "Grundlage vorhanden",
+      "explanation": "Die erforderliche Struktur existiert, aber die Ende-zu-Ende-Build-Nachweise sind unvollständig."
+    },
+    "buildable": {
+      "label": "Build-Unterstützung",
+      "explanation": "AppForge hat Build-Nachweise, aber die Laufzeitnachweise sind noch nicht vollständig."
+    },
+    "runnable": {
+      "label": "Lauffähig",
+      "explanation": "Das erzeugte Ergebnis hat Laufzeitnachweise, aber die Deployment-Nachweise sind noch nicht vollständig."
+    },
+    "deployable": {
+      "label": "Deploybar",
+      "explanation": "Deployment-Nachweise liegen vor, aber die vollständige Verifizierung ist noch nicht abgeschlossen."
+    },
+    "verified": {
+      "label": "Verifiziert",
+      "explanation": "Die Fähigkeit hat aktuelle Verifizierungsnachweise, ist aber nicht produktionszertifiziert."
+    },
+    "productionCertified": {
+      "label": "Produktionszertifiziert",
+      "explanation": "Aktuelle Nachweise für Adapter, Ressourcen, Laufzeit und Plattform sind produktionszertifiziert."
+    },
+    "regression": {
+      "explanation": "Eine Regression hat die frühere Aussage ungültig gemacht. AppForge hat diese Fähigkeit herabgestuft, bis frische Nachweise vorliegen."
+    },
+    "quarantined": {
+      "explanation": "Die Nachweise dieser Fähigkeit stehen unter Quarantäne, daher beansprucht AppForge keine Unterstützung, bis eine neue Verifizierung die Quarantäne aufhebt."
+    },
+    "versionMismatch": {
+      "explanation": "Die Nachweise passen nicht zur beworbenen Version, daher übernimmt AppForge die frühere Aussage nicht."
+    },
+    "stale": {
+      "explanation": "Die Nachweise sind veraltet oder ihre Aktualität ist unbekannt. AppForge hat die Aussage herabgestuft, bis eine neue Verifizierung vorliegt."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Vorgestelltes AppForge Produkt-Showcase",
+    "badge": "EINE IDEE. ENDLOSE MÖGLICHKEITEN.",
+    "title": "Von der Fantasie zur Realität.",
+    "lead": "Erstelle Apps, Websites, Software, intelligente Tools und KI-Erlebnisse in ganz normaler Sprache.",
+    "sublead": "Beschreibe deine Idee. Sieh zu, wie sie Form annimmt. Verfeinere sie, bis sie perfekt passt.",
+    "ctaPrimary": "Erstellung starten",
+    "ctaSecondary": "Erkunde die Möglichkeiten",
+    "imageAlt": "AppForge schwebender Laptop, Tablet und Smartphone mit goldenen Drahtgittermodellen auf mitternachtsblauem Grund",
+    "cardTagline": "Plane, baue und verfeinere Anwendungen aus einem Geschäftsbriefing.",
+    "cardAction": "Builder ansehen"
+  },
+  "capabilities": {
+    "sectionAria": "Produktfunktionen",
+    "badge": "PRODUKTE, DIE DU BAUEN KANNST",
+    "heading": "Verwandle Ideen in funktionierende digitale Produkte.",
+    "subheading": "Wähle eine der Funktionskarten, um ihre Architektur zu erkunden oder lade sofort ein bearbeitbares Starter-Briefing in deinen Builder.",
+    "appsTitle": "Baue die nächste App, die Menschen lieben.",
+    "appsDesc": "Verwandle deine Idee in eine intuitive Anwendung, entwickelt für die Menschen, die sie nutzen.",
+    "appsAction": "App erstellen",
+    "gamesTitle": "Erschaffe Welten, die es wert sind, erkundet zu werden.",
+    "gamesDesc": "Erwecke deine Spielideen mit der zukünftigen Integration von TrillionEngine zum Leben.",
+    "gamesBadge": "In Entwicklung (TrillionEngine)",
+    "gamesDisabledNote": "Kommende TrillionEngine-Integration",
+    "toolsTitle": "Erleichtere alltägliche Aufgaben.",
+    "toolsDesc": "Erstelle praktische digitale Werkzeuge, die Arbeit vereinfachen, Zeit sparen und Prozesse automatisieren.",
+    "toolsAction": "Tool erstellen",
+    "softwareTitle": "Software, die nach deinen Anforderungen gebaut ist.",
+    "softwareDesc": "Erstelle maßgeschneiderte Software für dein Unternehmen, deine Abläufe und deine Ziele.",
+    "softwareAction": "Software erstellen",
+    "websitesTitle": "Mach den ersten Eindruck unvergesslich.",
+    "websitesDesc": "Erstelle wunderschöne, responsive Websites, die deine Marke präsentieren und dich mit Kunden verbinden.",
+    "websitesAction": "Website erstellen",
+    "agentsTitle": "Lass Intelligenz für dich arbeiten.",
+    "agentsDesc": "Erstelle KI-Assistenten und Agenten, die kommunizieren, Daten strukturieren und Aufgaben automatisieren.",
+    "agentsAction": "KI-Agent erstellen",
+    "compareAction": "Vergleichen",
+    "compareAria": "Zwei Start-Briefings im Vergleich",
+    "compareHint": "Sieh, was jedes Briefing abdeckt, und übernimm das passende in dein Build-Feld.",
+    "compareIncludes": "Das enthält dieses Briefing",
+    "compareUse": "Dieses Briefing verwenden",
+    "compareClear": "Vergleich schließen"
   }
 }

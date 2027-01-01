@@ -736,6 +736,27 @@ export function buildPromptRequirements(input: {
     items.push({ text, category: "workflow", priority: "must" });
   }
 
+  if (capabilities.includes("database")) {
+    if (/\b(?:inventory|stock levels?)\b/i.test(prompt)) {
+      items.push({
+        text: "Verify inventory persistence against the real datastore: create an item, change its quantity, restart the service and read the committed balance. Apply concurrent stock adjustments atomically without losing updates.",
+        category: "workflow",
+        priority: "must",
+      });
+    }
+    if (
+      /\b(?:no double[- ]bookings?|(?:avoid|prevent|reject|block) (?:overlapping (?:bookings?|reservations?)|double[- ]bookings?)|(?:booking|reservation) conflicts?)\b/i.test(
+        prompt,
+      )
+    ) {
+      items.push({
+        text: "Verify booking conflicts in the datastore: race two requests for the last available slot on the same resource. Exactly one may commit. Reject overlapping reservations beyond capacity, allow adjacent slots and verify the result after restart.",
+        category: "workflow",
+        priority: "must",
+      });
+    }
+  }
+
   const requested: SecondaryCapability[] = [
     "authentication",
     "billing",

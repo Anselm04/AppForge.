@@ -1,0 +1,508 @@
+{
+  "nav": {
+    "settings": "Innstillinger",
+    "language": "Språk",
+    "menu": "Meny",
+    "closeMenu": "Lukk menyen",
+    "dark": "Mørk",
+    "light": "Lys",
+    "login": "Logg inn",
+    "signUp": "Opprett konto",
+    "logout": "Logg ut",
+    "dashboard": "Oversikt",
+    "editor": "Redigerer",
+    "admin": "Admin",
+    "upgrade": "Oppgrader",
+    "trial": "Prøveperiode ({tier})",
+    "layout": "Layout",
+    "layoutAuto": "Auto",
+    "layoutPhone": "Telefon",
+    "layoutDesktop": "Datamaskin",
+    "pricing": "Priser",
+    "languageSearch": "Søk etter språk",
+    "languageEmpty": "Ingen språk funnet",
+    "languageEnglishOnly": "Engelsk tekst",
+    "languageDetected": "Oppdaget fra nettleseren din",
+    "languageKeep": "Behold {language}",
+    "languageSeeAll": "Se alle språk",
+    "languageCoverage": "{full} av {total} språk fullt oversatt",
+    "languageScriptOnlyCount": "{count} kun skrift",
+    "languageFilterFull": "Kun oversatte",
+    "languageFilterAll": "Alle språk"
+  },
+  "login": {
+    "confirming": "Bekrefter kontoen din og forbereder tilgang til AppForge…",
+    "forgot": "Glemt passordet?",
+    "oauthUnavailable": "Den innloggingsleverandøren er ikke tilgjengelig akkurat nå. Bruk e-post i stedet.",
+    "invalidCredentials": "Kombinasjonen av e-post og passord gjenkjennes ikke.",
+    "emailNotConfirmed": "Bekreft e-postadressen din først. Finn bekreftelseslenken fra AppForge i innboksen, og logg inn på nytt.",
+    "rateLimited": "For mange innloggingsforsøk. Vent litt og prøv igjen.",
+    "title": "Velkommen tilbake",
+    "subtitle": "Logg inn for å generere apper og administrere arbeidsområdet ditt.",
+    "email": "E-post",
+    "password": "Passord",
+    "submit": "Logg inn",
+    "pending": "Logger inn...",
+    "failed": "Innloggingen mislyktes.",
+    "newTo": "Ny hos AppForge?",
+    "createAccount": "Opprett en konto",
+    "ssoFailed": "Bedriftens SSO-innlogging mislyktes. Prøv igjen eller bruk passord.",
+    "signInWithSso": "Logg inn med SSO",
+    "ssoUses": "{org} bruker bedrifts-SSO ({provider})."
+  },
+  "signup": {
+    "strength": "Passordstyrke",
+    "verifyNote": "For din sikkerhet sender vi en bekreftelseslenke på e-post før første innlogging. Hvis den ikke har kommet innen noen minutter, sjekk søppelposten.",
+    "title": "Opprett kontoen din",
+    "subtitle": "Begynn å bygge fullstack-apper med AI.",
+    "email": "E-post",
+    "password": "Passord",
+    "confirm": "Bekreft passord",
+    "minChars": "Minst 8 tegn.",
+    "submit": "Opprett konto",
+    "pending": "Oppretter konto...",
+    "failed": "Registreringen mislyktes.",
+    "mismatch": "Passordene er ikke like.",
+    "hasAccount": "Har du allerede en konto?",
+    "logIn": "Logg inn",
+    "checkTitle": "Sjekk e-posten din",
+    "checkBody": "Vi har sendt en bekreftelseslenke til {email}. Bekreft adressen din, og logg deretter inn for å starte en økt.",
+    "goToLogin": "Gå til innlogging"
+  },
+  "pricing": {
+    "trialBadge": "Utforsk gratis — betalt AI-beregning krever en godkjent kvote",
+    "title": "Velg planen din",
+    "subtitle": "Tydelige månedspriser i USD med begrensede inkluderte kreditter. Mer komplekst arbeid kan kreve separate påfyllinger som kunden har godkjent. Nye priser er klare for lansering.",
+    "mostPopular": "MEST POPULÆR",
+    "currentPlan": "Gjeldende plan",
+    "startTrial": "Start gratis prøveperiode",
+    "contactSales": "Kontakt salg",
+    "loading": "Laster inn...",
+    "perMonth": "/måned",
+    "freeName": "Gratis",
+    "freeDesc": "Utforsk plattformen og lag en produktbeskrivelse",
+    "freeF1": "Produktbeskrivelse og omfangsestimat",
+    "freeF2": "Ingen lovet betalt AI-behandling",
+    "freeF3": "Eksempler og plattformveiledning",
+    "freeF4": "Fellesskapsressurser",
+    "starterName": "Starter",
+    "starterDesc": "For deg som bygger din første ekte produktidé",
+    "starterF1": "Byggeforespørsler med definert omfang, innenfor målte bruksgrenser",
+    "starterF2": "Veiledende tak for interne tredjepartskostnader: 12 USD/måned",
+    "starterF3": "Godkjente maler og eksport av kildekode",
+    "starterF4": "GitHub-eksport der det støttes",
+    "starterF5": "Hjelp med utrulling etter omfang og leverandørkostnader",
+    "starterF6": "Kredittene er begrenset; mer bygging kan kreve en separat påfylling",
+    "builderName": "Builder",
+    "builderDesc": "For gründere som bygger et produkt eller et forretningsverktøy",
+    "builderF1": "Månedlig byggeaktivitet med definert omfang, aldri ubegrenset",
+    "builderF2": "Veiledende tak for interne tredjepartskostnader: 35 USD/måned",
+    "builderF3": "Prioritert planlegging etter kapasitet",
+    "builderF4": "Avanserte integrasjoner prises etter kompleksitet",
+    "builderF5": "Eksport av kildekode og alternativer for utrulling",
+    "builderF6": "Ekstra kreditter må kjøpes separat hvis de brukes før fornyelsen",
+    "studioName": "Studio",
+    "studioDesc": "For team som bygger og forbedrer flere produkter",
+    "studioF1": "Byggeforespørsler innenfor et fast målt budsjett",
+    "studioF2": "Veiledende tak for interne tredjepartskostnader: 95 USD/måned",
+    "studioF3": "Teamsamarbeid der det støttes",
+    "studioF4": "Sikkerhet og SSO vurderes per kontrakt",
+    "studioF5": "Planlagt prioritert støtte etter avtale",
+    "studioF6": "Komplekse bygg og påfyllinger midt i perioden krever godkjenning og betaling",
+    "enterpriseName": "Enterprise",
+    "enterpriseDesc": "Skreddersydde tekniske behov og sikkerhetsbehov for etablerte organisasjoner",
+    "enterpriseF1": "Ingen ubegrensede bygg eller beregning; avtalte tak kreves",
+    "enterpriseF2": "Fra 2 499 USD/måned; individuelt tilbud kreves",
+    "enterpriseF3": "Individuell serviceavtale og SLA",
+    "enterpriseF4": "Dedikert infrastruktur prises separat",
+    "enterpriseF5": "Støttenivåer defineres i kontrakten",
+    "enterpriseF6": "Kostnader til eksterne leverandører budsjetteres og opplyses",
+    "buyTitle": "Ytterligere kredittpåfyllinger (separat betaling)",
+    "buySubtitle": "Hvis du går tom for kreditter før neste månedlige betaling, kan du kjøpe flere separat for å fortsette å bygge. Ellers settes arbeidet på pause til nye kreditter er tilgjengelige. Påfyllinger er aldri automatiske. Pakkestørrelsene er forslag og krever endelig godkjenning.",
+    "packCredits": "{n} kreditter",
+    "buy": "Kjøp",
+    "howTitle": "Slik fungerer kreditter",
+    "howIntro": "Planen din har en begrenset månedlig kredittkvote. Bygg og endringer bruker kreditter. Hvis de tar slutt før neste månedlige påfylling, setter AppForge kredittbrukende arbeid på pause til du kjøper en separat påfylling, oppgraderer til en kvalifisert plan eller nye kreditter blir tilgjengelige.",
+    "planner": "Planlegger-kreditter",
+    "coder": "Koder-kreditter",
+    "reviewer": "Anmelder-kreditter",
+    "howFooter": "Månedlige abonnementer inkluderer ikke ubegrensede bygg. Komplekse produkter kan kreve flere kreditter enn et enkelt bygg. Du ser prisene på kredittpakker før du kjøper; ingen automatiske påfyllingsgebyrer.",
+    "creditsNote": "Bygg reserverer for tiden {buildCost} interne kreditter ved start; Senior Dev-økter reserverer {seniorCost}. Ekstra bruk kan kreve en ytterligere, separat betalt påfylling også mellom månedlige betalinger.",
+    "checkoutNoUrl": "Kassen returnerte ingen betalingsadresse.",
+    "checkoutFailed": "Kassen mislyktes",
+    "creditCheckoutFailed": "Kredittkassen mislyktes"
+  },
+  "credits": {
+    "title": "Tom for kreditter — arbeidet er satt på pause",
+    "body": "Du har {credits} kreditter; denne handlingen trenger {cost} for å {action}. For å fortsette før neste månedlige påfylling må du kjøpe flere kreditter separat eller velge en kvalifisert høyere plan. Ellers forblir arbeidet satt på pause. Ingen automatiske påfyllingsgebyrer.",
+    "subscribe": "Se planer og kredittvalg",
+    "buyExtra": "Kjøp kreditter separat (USD)",
+    "actionStartBuild": "starte et bygg"
+  },
+  "footer": {
+    "about": "Om",
+    "tagline": "AI-appbygger fra AppForge — planlegg, kod, gjennomgå, rull ut.",
+    "product": "Produkt",
+    "company": "Selskap",
+    "help": "Hjelpesenter",
+    "pricing": "Priser",
+    "rights": "Alle rettigheter forbeholdt.",
+    "motionLabel": "Reduser bevegelse",
+    "motionHint": "Slår av logotypens helning, glans og andre animasjoner.",
+    "brandProduct": "Et TrillionAI Tech-produkt.",
+    "brandLocation": "Palmerston North, New Zealand.",
+    "copyright": "© {year} TrillionAI Tech. Alle rettigheter forbeholdt."
+  },
+  "about": {
+    "title": "Om AppForge",
+    "body": "AppForge er AI-appbyggeren fra TrillionAI Tech."
+  },
+  "auth": {
+    "strengthWeak": "Svakt",
+    "strengthFair": "Middels",
+    "strengthGood": "Bra",
+    "strengthStrong": "Sterkt",
+    "checkLength": "8+ tegn",
+    "checkMixed": "Store og små bokstaver",
+    "checkNumber": "Et tall",
+    "checkSymbol": "Et symbol"
+  },
+  "common": {
+    "orContinueWithEmail": "eller fortsett med e-post",
+    "continueWithGoogle": "Fortsett med Google",
+    "continueWithGitHub": "Fortsett med GitHub",
+    "emailInvalid": "Skriv inn en gyldig e-postadresse.",
+    "showPassword": "Vis passord",
+    "hidePassword": "Skjul passord",
+    "noResults": "Ingen resultater.",
+    "loading": "Laster inn...",
+    "save": "Lagre",
+    "cancel": "Avbryt"
+  },
+  "landing": {
+    "metaTitle": "Bygg fullstack-apper med AI",
+    "metaDesc": "AppForge gjør idéer om til produksjonskode med multiagent-pipelines.",
+    "heroTitle": "Bygg produktet du har i tankene. Bare beskriv det.",
+    "heroSubtitle": "Gjør idéene dine til virkelighet med hverdagsspråk. Ingen programmeringserfaring kreves.",
+    "ctaPrimary": "Bygg med AppForge",
+    "ctaSecondary": "Se priser før du begynner",
+    "allFeatures": "Utforsk alle funksjoner",
+    "viewPlans": "Sammenlign planer",
+    "heroEyebrow": "Idéen din. Det neste produktet ditt.",
+    "heroPlaceholder": "Beskriv hva du vil bygge…",
+    "heroHelper": "Idéen din lagres i denne økten. Opprett en konto når du er klar til å bygge.",
+    "heroChip1": "Skriv eller si idéen din",
+    "heroChip2": "Kildekoden forblir din",
+    "daylightLabel": "Lys",
+    "daylightSunrise": "Soloppgang",
+    "daylightDay": "Dag",
+    "daylightNight": "Natt",
+    "daylightHint": "Dra for å endre lyset i hero-seksjonen.",
+    "daylightPresetsLabel": "Gå til et tidspunkt på dagen",
+    "daylightAutoHint": "Følger din lokale tid — dra glidebryteren for å endre.",
+    "viewPlan": "Se plan",
+    "viewTopUps": "Se kredittpåfyllinger",
+    "flowLabel": "Fra idé til lansering",
+    "flowStep1Title": "Beskriv det",
+    "flowStep1Body": "Skriv eller si hva du vil ha, på vanlig språk.",
+    "flowStep2Title": "AppForge bygger",
+    "flowStep2Body": "AppForge planlegger, bygger og kontrollerer prosjektet ditt.",
+    "flowStep3Title": "Forhåndsvis og finpuss",
+    "flowStep3Body": "Se det genererte prosjektet i byggeområdet og be om endringer.",
+    "flowStep4Title": "Publiser når du er klar",
+    "flowStep4Body": "Rull ut eller eksporter når prosjektet er klart. Utgivelser i appbutikker krever ekstra kontroller.",
+    "powerTitle": "Kraft under panseret. Enkelhet på overflaten.",
+    "powerSubtitle": "Start med en idé. Utforsk verktøyene etter hvert som produktet vokser.",
+    "pricingHeading": "Tydelige priser før du binder deg",
+    "pricingSubheading": "Se månedspris, inkludert byggekvote, beregningskreditter og alle planfordeler før du begynner.",
+    "suggestion1": "Bygg en bookingapp for bedriften min",
+    "suggestion2": "Lag en kundeportal med abonnementer",
+    "suggestion3": "Lag en mobilapp og et nettdashboard",
+    "costBadge": "INGEN SKJULTE BYGGEKOSTNADER",
+    "costTitle": "Vit hva bygget ditt kan koste",
+    "costBody": "Abonnementet ditt inkluderer en månedlig byggekvote og beregningskreditter. Et standardbygg reserverer for tiden {buildCost} kreditter når det starter. Enkle produkter er laget for å passe i den normale byggeflyten, men ikke alle produkter krever like mye arbeid.",
+    "costBody2": "Mer komplekse produkter kan kreve ekstra byggeiterasjoner, mer AI-arbeid, spesialist- eller Senior Dev-økter, større integrasjoner eller mer beregning enn et standardbygg. Hvis du går tom for kreditter før neste månedlige abonnementsbetaling, må du kjøpe ekstra påfyllingskreditter separat for å fortsette med en gang. Ellers settes bygget på pause til nye kreditter er tilgjengelige, eller du velger en kvalifisert høyere plan. Abonnementer lover ikke ubegrensede ferdige produkter.",
+    "promiseTitle": "Vårt prisløfte",
+    "promise1": "Standardpriser og inkluderte kreditter vises før du abonnerer.",
+    "promise2": "Inkluderte kreditter er begrenset. Du kan trenge å kjøpe ekstra påfyllingskreditter mellom de månedlige betalingene.",
+    "promise3": "For å fortsette med en gang når kredittene tar slutt, må du betale separat for nok kreditter. Ellers settes arbeidet på pause til nye kreditter er tilgjengelige.",
+    "promise4": "Påfyllinger er kun kjøp som kunden har godkjent: ingen skjulte gebyrer og ingen automatiske påfyllingsbetalinger.",
+    "heroTitleLine1": "Du beskriver det.",
+    "heroTitleLine2": "Vår AI bygger det.",
+    "capabilitiesLabel": "Det du kan bygge med AppForge",
+    "capabilityApps": "Apper",
+    "capabilityGames": "Spill",
+    "capabilityTools": "Verktøy",
+    "capabilitySoftware": "Programvare",
+    "capabilityWebsites": "Nettsteder",
+    "capabilityAgents": "AI-agenter",
+    "capabilityGamesNote": "Under utvikling",
+    "capabilityGamesHint": "Spillutvikling med TrillionEngine er fortsatt under utvikling. Du kan bygge et nettleserspill allerede i dag.",
+    "starterApps": "Bygg en app for bedriften min der kunder kan registrere seg, se tjenestene mine og bestille en time.",
+    "starterGames": "Bygg et nettleserspill med tastatur- og berøringskontroller, poengteller og en start på nytt-knapp.",
+    "starterTools": "Bygg et internt verktøy der teamet mitt registrerer jobber, følger status og eksporterer en CSV-rapport.",
+    "starterSoftware": "Bygg et lite forretningssystem med kunder, fakturaer og et dashbord for månedlige inntekter.",
+    "starterWebsites": "Bygg et profesjonelt nettsted for bedriften min med forside, tjenester, priser, omtaler og et kontaktskjema.",
+    "starterAgents": "Bygg en AI-assistent som svarer på spørsmål om bedriften min ut fra mine egne dokumenter og sender videre til en person når den er usikker.",
+    "quickTitle": "Raske forbedringer",
+    "quickHint": "Legg til en forbedring i briefen din. Ingenting bygges før du trykker på Bygg.",
+    "quickItems": {
+      "design": {
+        "label": "Forbedre helheten i designet",
+        "prompt": "Gå gjennom grensesnittet og forbedre visuell hierarki, typografi, avstander, justering, fargekonsistens og det profesjonelle uttrykket. Behold merkevareidentitet, kundedata og eksisterende funksjonalitet."
+      },
+      "mobile": {
+        "label": "Forbedre mobiloppsettet",
+        "prompt": "Gå gjennom applikasjonen på mobile skjermstørrelser. Rett innhold som flyter over, overlappende komponenter, navigasjonsproblemer, typografi, avstander og berøringskontroller. Behold funksjonalitet og skrivebordsoppsett, og test endringene på de støttede størrelsene."
+      },
+      "hero": {
+        "label": "Animer hovedinnholdet",
+        "prompt": "Bruk fine, sekvensielle inngangsanimasjoner på overskriften, beskrivelsen og hovedknappene på forsiden. Behold rask lasting, lesbarhet og tilgjengelighet. Respekter innstillingen for redusert bevegelse og unngå forskyvninger i oppsettet."
+      },
+      "navigation": {
+        "label": "Legg til festet navigasjon",
+        "prompt": "Implementer en kompakt, responsiv navigasjonslinje som er tilgjengelig mens man ruller. Behold eksisterende navigasjonsmål, og sørg for at den ikke skjuler innhold eller forstyrrer mobile kontroller."
+      },
+      "speed": {
+        "label": "Forbedre ytelsen",
+        "prompt": "Identifiser målbare flaskehalser i prosjektets ytelse. Optimaliser unødvendig rendering, bildelevering, innlasting av ressurser og ineffektive forespørsler. Behold funksjonaliteten og dokumenter forbedringene med målinger før og etter."
+      },
+      "accessibility": {
+        "label": "Forbedre tilgjengeligheten",
+        "prompt": "Forbedre grensesnittets tilgjengelighet: tastaturnavigasjon, synlige fokustilstander, skjemamerker, fargekontrast og skjermleservarsler. Behold dagens design og funksjonalitet."
+      }
+    },
+    "aboutEyebrow": "Om AppForge",
+    "aboutHeading1": "Din fantasi.",
+    "aboutHeading2": "Vårt ingeniørarbeid.",
+    "aboutP1": "AppForge er en AI-drevet utviklingsplattform som gjør ideer om til nettsteder, applikasjoner og fungerende programvare.",
+    "aboutP2": "Beskriv med egne ord hva du vil lage. AppForge hjelper deg å bygge, forhåndsvise, finpusse og gjøre produktet klart for lansering.",
+    "aboutP3": "Enten du starter din første bedrift, utvikler en eksisterende virksomhet eller lager ditt neste programvareprodukt, gjør AppForge utviklingen tilgjengelig.",
+    "aboutClose1": "Du kommer med ideen.",
+    "aboutClose2": "AppForge hjelper deg å bygge den.",
+    "aboutCardDescribeTitle": "Beskriv",
+    "aboutCardDescribeBody": "Fortell AppForge hva du vil lage.",
+    "aboutCardBuildTitle": "Bygg",
+    "aboutCardBuildBody": "Gjør instruksjonene om til fungerende programvare.",
+    "aboutCardImproveTitle": "Forbedre",
+    "aboutCardImproveBody": "Finpuss produktet gjennom enkle samtaler.",
+    "aboutCta": "Begynn å bygge",
+    "faqHeading": "Spørsmål? Klare svar.",
+    "faqSubheading": "Alt du trenger å vite for å lage, forbedre og lansere ditt neste produkt med AppForge.",
+    "faqContact": "Kontakt AppForge",
+    "faqQ1": "Hva kan jeg bygge med AppForge?",
+    "faqA1": "Nettsteder, webapplikasjoner, interne verktøy og forretningsprogramvare. Beskriv produktet i dagligdags språk – AppForge planlegger, bygger og viser en fungerende forhåndsvisning.",
+    "faqQ2": "Hvordan fungerer byggekreditter?",
+    "faqA2": "Hver plan har en månedlig kredittramme, og et bygg reserverer kreditter ved start. Blir de brukt opp før den månedlige påfyllingen, settes arbeidet på pause til du kjøper en separat påfylling eller nye kreditter er tilgjengelige. Påfyllinger er aldri automatiske.",
+    "faqQ3": "Kan jeg eksportere kildekoden min?",
+    "faqA3": "Ja. Et prosjekt kan eksporteres som kildekode du beholder, så programvaren du lager ikke er låst inne i AppForge.",
+    "faqQ4": "Hvordan kontakter jeg support?",
+    "faqA4": "Skriv til hello@trillionaitech.com, så svarer TrillionAI Tech-teamet. Oppgi prosjektnavnet slik at vi raskt finner arbeidsområdet ditt.",
+    "templatesTitle": "Start med en mal",
+    "templatesHint": "Legger til en startbrief i feltet ditt — ingenting bygges før du sender.",
+    "templatesUse": "Bruk mal",
+    "templatesPrev": "Forrige maler",
+    "templatesNext": "Neste maler",
+    "template1Name": "Bedriftsnettsted",
+    "template1Brief": "Bygg et moderne bedriftsnettsted med hero, tjenester, kundeuttalelser, kontaktskjema og bunntekst. Raskt og mobilvennlig.",
+    "template2Name": "Nettbutikk",
+    "template2Brief": "Bygg en nettbutikk med produktkatalog, produktsider, handlekurv og betaling, samt en adminvisning for lager og ordrer.",
+    "template3Name": "Bookingapp",
+    "template3Brief": "Bygg en bookingapp med tjenesteliste, kalender med ledige tider, kundeopplysninger og bekreftelses-e-poster.",
+    "template4Name": "Kundeoversikt",
+    "template4Brief": "Bygg en kundeoversikt med sikker innlogging, nøkkeltall, søkbar datatabell og kontoinnstillinger.",
+    "template5Name": "Portefølje",
+    "template5Brief": "Bygg et porteføljenettsted med prosjektgalleri, case-sider, om-seksjon og kontaktskjema."
+  },
+  "settings": {
+    "title": "Innstillinger",
+    "displayName": "Visningsnavn",
+    "email": "E-post",
+    "tabs": {
+      "account": "Konto",
+      "security": "Sikkerhet",
+      "notifications": "Varsler",
+      "billing": "Fakturering",
+      "language": "Språk"
+    }
+  },
+  "help": {
+    "title": "Hjelpesenter",
+    "subtitle": "Veiledninger, fakturering, utrulling og agenter",
+    "search": "Søk i hjelpeartikler…",
+    "topics": {
+      "gettingStarted": {
+        "title": "Kom i gang",
+        "body": "Opprett en konto, kjør ditt første bygg og rull ut."
+      },
+      "billing": {
+        "title": "Fakturering og kreditter",
+        "body": "Planer, prøveperioder, kredittpakker og pausede bygg."
+      },
+      "deploy": {
+        "title": "Utrulling og hosting",
+        "body": "Hosting, miljøvariabler og helsesjekker."
+      },
+      "agents": {
+        "title": "AI-agenter",
+        "body": "Arbeidsflyter for Planner, Coder, Reviewer og Senior Dev."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Siden ble ikke funnet",
+    "body": "Siden du leter etter, finnes ikke eller er flyttet.",
+    "home": "Tilbake til forsiden"
+  },
+  "dashboard": {
+    "searchPlaceholder": "Søk etter kommandoer…",
+    "notifications": "Varsler",
+    "profile": "Profil",
+    "signInPrompt": "Logg inn for å se appene dine.",
+    "signIn": "Logg inn",
+    "currentPlan": "Gjeldende plan",
+    "active": "Aktiv",
+    "buildsThisMonth": "Bygg denne måneden",
+    "credits": "Kreditter",
+    "getCredits": "Få kreditter",
+    "upgrade": "Oppgrader",
+    "myApps": "Mine apper",
+    "redeemCode": "Løs inn kode",
+    "newApp": "Ny app",
+    "noApps": "Du har ikke laget noen apper ennå.",
+    "createFirst": "Lag din første app",
+    "viewBuild": "Se bygg",
+    "improve": "Forbedre",
+    "newBuild": "Nytt bygg",
+    "stats": {
+      "totalBuilds": "Bygg totalt",
+      "successful": "Vellykkede",
+      "successRate": "Suksessrate",
+      "deploys": "Utrullinger"
+    }
+  },
+  "features": {
+    "orchestrator": {
+      "title": "Multiagent-orkestrator",
+      "hero": "Agentene Planner, Coder og Reviewer jobber parallelt for å få appen din raskere ut."
+    },
+    "livePreview": {
+      "title": "Sanntidsforhåndsvisning",
+      "hero": "Se appen din oppdateres i sanntid mens agentene skriver kode — i datamaskin- og mobilvisning."
+    },
+    "deploy": {
+      "title": "Utrulling med ett klikk",
+      "hero": "Publiser til din hosting med helsesjekker og støtte for tilbakerulling."
+    },
+    "databaseWizard": {
+      "title": "Databaseveiviser",
+      "hero": "Sett opp Postgres, kjør migreringer og koble til autentisering på minutter."
+    },
+    "templates": {
+      "title": "Malbibliotek",
+      "hero": "Start fra produksjonsklare baser for SaaS, dashboards og mer."
+    },
+    "onboardingAssistant": {
+      "title": "AI-onboardingassistent",
+      "hero": "Veiledet oppsett ut fra stacken, målene og erfaringen din."
+    }
+  },
+  "voice": {
+    "promptLabel": "Hva vil du bygge?",
+    "listening": "Lytter…",
+    "start": "Start taleinndata",
+    "unavailable": "Taleinndata er ikke tilgjengelig",
+    "unsupported": "Denne nettleseren støtter ikke taleinndata.",
+    "error": "Talegjenkjenningen mislyktes. Du kan fortsatt skrive forespørselen.",
+    "micBlocked": "Mikrofonen kunne ikke starte. Sjekk nettleserens tillatelser."
+  },
+  "claims": {
+    "planned": {
+      "label": "Ikke tilgjengelig ennå",
+      "explanation": "Nødvendige bevis mangler, så AppForge hevder ennå ikke støtte."
+    },
+    "experimental": {
+      "label": "Eksperimentelt",
+      "explanation": "Bevis finnes, men funksjonen er ikke klar for et produksjonsløfte."
+    },
+    "structural": {
+      "label": "Grunnlaget finnes",
+      "explanation": "Den nødvendige strukturen finnes, men bevisene for bygg fra ende til annen er ufullstendige."
+    },
+    "buildable": {
+      "label": "Byggestøtte",
+      "explanation": "AppForge har byggebevis, men kjøretidsbevisene er ennå ikke fullstendige."
+    },
+    "runnable": {
+      "label": "Kjørbart",
+      "explanation": "Det genererte resultatet har kjøretidsbevis, men distribusjonsbevisene er ennå ikke fullstendige."
+    },
+    "deployable": {
+      "label": "Utfordelbart",
+      "explanation": "Det finnes distribusjonsbevis, men den fullstendige verifiseringen er ikke ferdig."
+    },
+    "verified": {
+      "label": "Verifisert",
+      "explanation": "Funksjonen har gjeldende verifiseringsbevis, men er ikke produksjonssertifisert."
+    },
+    "productionCertified": {
+      "label": "Produksjonssertifisert",
+      "explanation": "Gjeldende bevis for adapter, ressurser, kjøretid og plattform er produksjonssertifisert."
+    },
+    "regression": {
+      "explanation": "En regresjon ugyldiggjorde den tidligere påstanden. AppForge har nedgradert funksjonen til ferske bevis foreligger."
+    },
+    "quarantined": {
+      "explanation": "Bevisene for funksjonen er i karantene, så AppForge hevder ingen støtte før en ny verifisering opphever karantenen."
+    },
+    "versionMismatch": {
+      "explanation": "Bevisene samsvarer ikke med den annonserte versjonen, så AppForge arver ikke den tidligere påstanden."
+    },
+    "stale": {
+      "explanation": "Bevisene er utdaterte eller ferskheten er ukjent. AppForge har nedgradert påstanden til en ny verifisering."
+    }
+  },
+  "showcase": {
+    "sectionAria": "Fremhevet AppForge-produktvisning",
+    "badge": "ÉN IDÉ. UENDELIGE MULIGHETER.",
+    "title": "Fra fantasi til virkelighet.",
+    "lead": "Bygg apper, nettsteder, programvare, smarte verktøy og AI-drevne opplevelser med hverdagsspråk.",
+    "sublead": "Beskriv ideen din. Se den ta form. Finpuss den til den føles riktig.",
+    "ctaPrimary": "Begynn å bygge",
+    "ctaSecondary": "Utforsk hva du kan skape",
+    "imageAlt": "AppForge svevende bærbar PC, nettbrett og smarttelefon med gyldne trådrammer og programvaregrensesnitt på midnattssafirblått",
+    "cardTagline": "Planlegg, bygg og finpuss apper fra en forretningsbeskrivelse.",
+    "cardAction": "Åpne byggeren"
+  },
+  "capabilities": {
+    "sectionAria": "Produktets muligheter",
+    "badge": "PRODUKTER DU KAN BYGGE",
+    "heading": "Gjør ideer om til fungerende digitale produkter.",
+    "subheading": "Velg et kort nedenfor for å utforske arkitekturen eller laste inn en redigerbar startbeskrivelse rett i byggeren.",
+    "appsTitle": "Bygg den neste appen folk vil elske.",
+    "appsDesc": "Gjør ideen din om til en intuitiv app designet rundt menneskene som skal bruke den.",
+    "appsAction": "Bygg en app",
+    "gamesTitle": "Skap verdener som er verdt å utforske.",
+    "gamesDesc": "Gi spillideene dine liv gjennom den kommende integreringen av TrillionEngine.",
+    "gamesBadge": "Under utvikling (TrillionEngine)",
+    "gamesDisabledNote": "TrillionEngine-integrering kommer",
+    "toolsTitle": "Gjør hverdagens oppgaver enklere.",
+    "toolsDesc": "Lag praktiske digitale verktøy som forenkler arbeid, sparer tid og automatiserer repeterende prosesser.",
+    "toolsAction": "Bygg et verktøy",
+    "softwareTitle": "Programvare bygget rundt dine behov.",
+    "softwareDesc": "Lag skreddersydd programvare designet rundt virksomheten, prosessene og ambisjonene dine.",
+    "softwareAction": "Bygg programvare",
+    "websitesTitle": "Gjør førsteinntrykket uforglemmelig.",
+    "websitesDesc": "Lag vakre, responsive nettsteder som viser frem merkevaren din og kobler deg til kunder.",
+    "websitesAction": "Bygg et nettsted",
+    "agentsTitle": "Sett intelligens i arbeid.",
+    "agentsDesc": "Lag AI-assistenter og agenter som kommuniserer, organiserer informasjon og automatiserer støttede oppgaver.",
+    "agentsAction": "Bygg en AI-agent",
+    "compareAction": "Sammenlign",
+    "compareAria": "Sammenligning av to startbeskrivelser",
+    "compareHint": "Se hva hver beskrivelse dekker, og legg den du vil ha til i byggefeltet.",
+    "compareIncludes": "Dette inneholder beskrivelsen",
+    "compareUse": "Bruk denne beskrivelsen",
+    "compareClear": "Tøm sammenligningen"
+  }
+}
