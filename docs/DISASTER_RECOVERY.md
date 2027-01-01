@@ -300,3 +300,10 @@ Section 17 adds explicit server-side Supabase session revocation scopes for the 
 
 After an account compromise, lost device, or suspected session theft, use the global revocation path first, then require a fresh login on trusted devices. After deploying or recovering authentication/session infrastructure, verify current-device logout, other-device revocation, all-device revocation, refresh-token rotation, protected API authorization, RLS ownership isolation, and generated-product identity separation before treating authentication recovery as complete.
 
+## Flutter customer brief editor
+
+Restore clients/brief_editor, its widget tests and .github/workflows/brief-editor.yml together. The workflow checks out read-only, verifies the pinned official Flutter revision and runs analysis and widget tests without application secrets or deployment access. The package has no server, persistent data, migration or recovery authority. Retain the 10,000 UTF-16 unit limit in src/lib/prompt.ts. After restoration check that suggestions keep customer text intact, a repeated addition has no effect, overflow is rejected and no build is enqueued.
+
+The accompanying lockfile reuses the dependency fixes for minimatch 11.0.31, brace-expansion 5.1.6 and @isaacs/nonrecursive-glob-match 1.1.14. Restore by running npm ci and the full dependency scan. If the widget regresses, revert its package and test workflow as a unit while retaining the dependency fixes. No billing, credentials, recovery procedures or hosting settings change.
+
+Use the same upstream Node 22 Alpine image across Docker stages. PostgreSQL 17 Alpine and the production build use the official Docker Hub source when the ECR mirror is unavailable. Retain the existing production boot checks, privilege drop and release gate. If both upstream sources fail, leave the release blocked.

@@ -1,0 +1,33 @@
+name: Flutter brief editor
+on:
+  pull_request:
+    paths:
+      - 'clients/brief_editor/**'
+      - '.github/workflows/brief-editor.yml'
+      - 'src/lib/prompt.ts'
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify pinned SDK
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.47.7 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = abaf9c523780a608bd46686fd5e53740a07077f8
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Check client contract and widget
+        working-directory: clients/brief_editor
+        run: |
+          set -euo pipefail
+          grep -F 'PROMPT_MAX_CHARS = 10000;' ../../src/lib/prompt.ts
+          grep -F 'promptLimit = 10000;' lib/brief_editor.dart
+          flutter config --no-analytics
+          flutter pub get
+          flutter analyze
+          flutter test

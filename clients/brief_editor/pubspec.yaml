@@ -1,0 +1,11 @@
+name: appforge_brief_editor
+description: AppForge customer brief composer with local, context-aware suggestions.
+publish_to: none
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
