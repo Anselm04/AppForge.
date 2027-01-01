@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const auth = vi.hoisted(() => ({ refresh: vi.fn() }));
+const clearCsrf = vi.hoisted(() => vi.fn());
 vi.mock("../lib/auth.js", () => ({
   ensureFreshSession: vi.fn(),
   getAccessToken: () => null,
@@ -7,8 +8,11 @@ vi.mock("../lib/auth.js", () => ({
   refreshSession: auth.refresh,
 }));
 vi.mock("../lib/csrf.js", () => ({
-  clearCsrfToken: vi.fn(),
-  withCsrfHeaders: async (headers: Headers) => headers,
+  clearCsrfToken: clearCsrf,
+  withCsrfHeaders: async (headers: Headers) => {
+    headers.set("x-csrf-token", `test-token-${clearCsrf.mock.calls.length}`);
+    return headers;
+  },
 }));
 import { trpc } from "../utils/trpc.js";
 const denied = {
@@ -27,6 +31,62 @@ describe("mixed tRPC authentication failures", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     auth.refresh.mockReset();
+    clearCsrf.mockClear();
+  });
+  it.each([401, 403])(
+    "does not replay a batch of writes after HTTP %i",
+    async (status) => {
+      auth.refresh.mockResolvedValue({ user: { id: "owner" } });
+      const failure =
+        status === 401
+          ? denied
+          : {
+              error: {
+                message: "Tier limit reached",
+                code: -32003,
+                data: { code: "FORBIDDEN", httpStatus: 403 },
+              },
+            };
+      const fetch = vi
+        .spyOn(globalThis, "fetch")
+        .mockReset()
+        .mockImplementation(async () => response([failure, failure], status));
+      const results = await Promise.allSettled([
+        trpc.projects.create.mutate({
+          title: "Appointments",
+          description: "Build an appointment calendar",
+        }),
+        trpc.projects.resumeApprovedBuild.mutate({ projectId: 68 }),
+      ]);
+      for (const result of results) {
+        expect(result).toMatchObject({
+          status: "rejected",
+          reason: { message: failure.error.message },
+        });
+      }
+      expect(fetch).toHaveBeenCalledOnce();
+      expect(String(fetch.mock.calls[0][0])).toContain("projects.create");
+      expect(String(fetch.mock.calls[0][0])).toContain("resumeApprovedBuild");
+      expect(auth.refresh).not.toHaveBeenCalled();
+      expect(clearCsrf).toHaveBeenCalledTimes(status === 403 ? 1 : 0);
+    },
+  );
+  it("retries a query with a fresh CSRF token after HTTP 403", async () => {
+    const fetch = vi
+      .spyOn(globalThis, "fetch")
+      .mockReset()
+      .mockResolvedValueOnce(new Response(null, { status: 403 }))
+      .mockResolvedValueOnce(response([{ result: { data: { id: 68 } } }]));
+    await expect(trpc.projects.get.query({ id: 68 })).resolves.toEqual({
+      id: 68,
+    });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(clearCsrf).toHaveBeenCalledOnce();
+    expect(auth.refresh).not.toHaveBeenCalled();
+    const tokens = fetch.mock.calls.map(([, options]) =>
+      new Headers(options?.headers).get("x-csrf-token"),
+    );
+    expect(tokens).toEqual(["test-token-0", "test-token-1"]);
   });
   it("refreshes and retries only the denied query in an HTTP 207 batch", async () => {
     auth.refresh.mockResolvedValue({ user: { id: "owner" } });

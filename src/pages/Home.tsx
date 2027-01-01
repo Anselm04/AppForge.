@@ -10,7 +10,6 @@ import {
   ensureFreshSession,
   getAccessToken,
   loginPathWithReturn,
-  refreshSession,
 } from "../lib/auth.js";
 import type { BuildCapabilityId } from "../lib/buildCapabilities.js";
 import { BUILD_CREDIT_COST } from "../lib/credits.js";
@@ -52,7 +51,16 @@ export function Home() {
 
   const navigate = useNavigate();
   const { t, locale } = useLocale();
-  const retriedAuth = useRef(false);
+  // React may not have re-rendered when a second submit event arrives.
+  // The lock spans the session check, the mutation and successful navigation.
+  const attempt = useRef<symbol | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  useEffect(
+    () => () => {
+      attempt.current = null;
+    },
+    [],
+  );
 
   const { data: user } = useQuery({
     queryKey: ["auth", "me"],
@@ -77,6 +85,7 @@ export function Home() {
   }, [description]);
 
   const createProjectMutation = useMutation({
+    retry: false,
     mutationFn: (productType?: ProductType) =>
       trpc.projects.create.mutate({
         title: description.slice(0, 60) || "Untitled App",
@@ -87,47 +96,6 @@ export function Home() {
         buildCapabilities:
           buildCapabilities.length > 0 ? buildCapabilities : undefined,
       }),
-    onSuccess: (data) => {
-      if (data.status === "clarification_required") {
-        writePromptDraft(description);
-        setClarification(data.clarification);
-        return;
-      }
-      setClarification(null);
-      clearPromptDraft();
-      setIsBuilding(true);
-      navigate(`/build/${data.id}`);
-    },
-    onError: async (error, productType) => {
-      const message = error instanceof Error ? error.message : String(error);
-      const code =
-        (
-          error as {
-            data?: { code?: string };
-            shape?: { data?: { code?: string } };
-          }
-        )?.data?.code ??
-        (error as { shape?: { data?: { code?: string } } })?.shape?.data?.code;
-
-      writePromptDraft(description);
-
-      if (code === "UNAUTHORIZED" || /not authenticated/i.test(message)) {
-        if (!retriedAuth.current) {
-          retriedAuth.current = true;
-          const refreshed = await refreshSession();
-          if (refreshed) {
-            createProjectMutation.mutate(productType);
-            return;
-          }
-        }
-
-        setFormError(t("home.needAccount"));
-        navigate(loginPathWithReturn("/"));
-        return;
-      }
-
-      setFormError(message || t("home.generateFailed"));
-    },
   });
 
   const ownerUnlimited = user?.isOwner === true;
@@ -141,18 +109,66 @@ export function Home() {
   const overLimit = description.length > PROMPT_MAX_CHARS;
 
   const startBuild = async (productType?: ProductType) => {
-    setFormError(null);
-
-    if (!description.trim() || overLimit) return;
-
-    writePromptDraft(description);
-    const session = await ensureFreshSession();
-    if (!session && !getAccessToken()) {
-      navigate(loginPathWithReturn("/"));
+    if (
+      attempt.current ||
+      isBuilding ||
+      outOfCredits ||
+      !description.trim() ||
+      overLimit
+    ) {
       return;
     }
-
-    createProjectMutation.mutate(productType);
+    const current = Symbol();
+    attempt.current = current;
+    setSubmitting(true);
+    setFormError(null);
+    writePromptDraft(description);
+    let completed = false;
+    let creating = false;
+    try {
+      const session = await ensureFreshSession();
+      // A delayed session check must never start a build after leaving Home.
+      if (attempt.current !== current) return;
+      if (!session && !getAccessToken()) {
+        navigate(loginPathWithReturn("/"));
+        return;
+      }
+      creating = true;
+      const data = await createProjectMutation.mutateAsync(productType);
+      if (attempt.current !== current) return;
+      if (data.status === "clarification_required") {
+        setClarification(data.clarification);
+        return;
+      }
+      completed = true;
+      setClarification(null);
+      clearPromptDraft();
+      setIsBuilding(true);
+      navigate(`/build/${data.id}`);
+    } catch (error) {
+      if (attempt.current !== current) return;
+      const failure = error as {
+        data?: { code?: string };
+        shape?: { data?: { code?: string } };
+      } | null;
+      const code = failure?.data?.code ?? failure?.shape?.data?.code;
+      // Even a login failure is not authority to repeat a billable write.
+      if (code === "UNAUTHORIZED") {
+        setFormError(t("home.needAccount"));
+        navigate(loginPathWithReturn("/"));
+        return;
+      }
+      setFormError(
+        creating && error instanceof Error && error.message
+          ? error.message
+          : t("home.generateFailed"),
+      );
+    } finally {
+      if (!completed && attempt.current === current) {
+        attempt.current = null;
+        setSubmitting(false);
+      }
+    }
   };
 
   const handleStartBuild = async (event: React.FormEvent) => {
@@ -160,15 +176,13 @@ export function Home() {
     await startBuild();
   };
 
+  const busy = submitting || createProjectMutation.isPending || isBuilding;
   const generateDisabled =
-    !description.trim() ||
-    createProjectMutation.isPending ||
-    overLimit ||
-    isBuilding;
+    !description.trim() || busy || overLimit || outOfCredits;
 
   const submitLabel = outOfCredits
     ? t("home.pausedCta")
-    : createProjectMutation.isPending
+    : busy
       ? t("home.creating")
       : t("home.generate");
 
@@ -228,7 +242,7 @@ export function Home() {
                         ? t("home.planStudio", {
                             credits: tierStatus.credits ?? 0,
                           })
-                        : t("home.planEnterprise")}
+                        : t("home.planEnterprise", { credits: creditBalance })}
             </span>
           )}
           {!unlimited && tierStatus?.tier === "free" && (
@@ -252,6 +266,14 @@ export function Home() {
         )}
 
         <div className="mx-auto max-w-3xl" data-testid="hero-prompt-card">
+          {!unlimited && (
+            <p
+              className="mb-2 text-sm text-forge-text-muted"
+              data-testid="home-build-reservation"
+            >
+              {t("home.buildReservation", { cost: BUILD_CREDIT_COST })}
+            </p>
+          )}
           <BuildPromptComposer
             value={description}
             onChange={(value) =>
@@ -263,7 +285,7 @@ export function Home() {
             suggestions={HOME_SUGGESTIONS}
             disabled={isBuilding}
             submitDisabled={generateDisabled}
-            busy={createProjectMutation.isPending || isBuilding}
+            busy={busy}
             maxLength={PROMPT_MAX_CHARS}
             label={t("home.promptLabel")}
             textareaTestId="hero-app-idea-textarea"
@@ -297,12 +319,9 @@ export function Home() {
                           key={choice.value}
                           type="button"
                           title={choice.description}
-                          disabled={createProjectMutation.isPending}
+                          disabled={busy || outOfCredits}
                           data-testid={`home-clarification-choice-${choice.value}`}
-                          onClick={() => {
-                            setClarification(null);
-                            void startBuild(choice.value);
-                          }}
+                          onClick={() => void startBuild(choice.value)}
                           className="rounded-full border border-forge-border px-3 py-1.5 text-sm text-forge-text-primary hover:border-forge-gold/60 disabled:opacity-50"
                         >
                           {choice.label}
@@ -314,13 +333,12 @@ export function Home() {
               </div>
             )}
 
-            {(formError || createProjectMutation.isError) && (
+            {formError && (
               <p
                 className="text-sm text-amber-700 dark:text-amber-300"
                 role="alert"
               >
-                {formError ||
-                  String((createProjectMutation.error as Error)?.message || "")}
+                {formError}
               </p>
             )}
           </BuildPromptComposer>
