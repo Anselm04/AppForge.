@@ -122,12 +122,47 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const authority = {
+  mayRepair: async () => true,
+  authorizeArtifact: async () => ({
+    projectId: 41,
+    userId: 7,
+    snapshotId: 91,
+    sha256: "a".repeat(64),
+    expiresAt: Date.now() + 60000,
+    token: "offline-test-only",
+  }),
+};
+
 describe("self-healing repair keeps the canonical contract", () => {
+  it("does not start a paid task without customer permission", async () => {
+    const productContract = contract();
+    state.project = {
+      id: 41,
+      userId: 7,
+      status: "production-certified",
+      productContract,
+      requirementManifest: { requirements: [] },
+    };
+    state.snapshot = {
+      files: { "index.html": "before" },
+      techStack: productContract.selectedTechnologyStack,
+    };
+    await runSelfHealingCycle();
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+    const mayRepair = vi.fn(async () => false);
+    await runSelfHealingCycle({ ...authority, mayRepair });
+    expect(mayRepair).toHaveBeenCalledWith({ projectId: 41, userId: 7 });
+    expect(dbMocks.createSeniorDevTask).not.toHaveBeenCalled();
+    expect(agent.runSeniorDevAgent).not.toHaveBeenCalled();
+  });
+
   it("does not call an AI repair or Fly when the owner disconnected hosting", async () => {
     vi.stubEnv("APPFORGE_FLY_OWNER_RECONNECTED", "false");
     const productContract = contract();
     state.project = {
       id: 41,
+      userId: 7,
       status: "production-certified",
       productContract,
       requirementManifest: { requirements: [] },
@@ -137,7 +172,7 @@ describe("self-healing repair keeps the canonical contract", () => {
       techStack: productContract.selectedTechnologyStack,
     };
 
-    await runSelfHealingCycle();
+    await runSelfHealingCycle(authority);
 
     expect(globalThis.fetch).not.toHaveBeenCalled();
     expect(agent.runSeniorDevAgent).not.toHaveBeenCalled();
@@ -195,6 +230,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     });
     state.project = {
       id: 41,
+      userId: 7,
       title: "Platformer",
       status: "production-certified",
       productContract,
@@ -222,6 +258,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     });
     deployment.deployValidatedProject.mockResolvedValue({
       liveUrl: "https://repair.example",
+      destination: "vercel",
       deploymentVersion: 2,
       deploymentManifestSha256: "b".repeat(64),
       httpVerified: true,
@@ -232,7 +269,7 @@ describe("self-healing repair keeps the canonical contract", () => {
       verification: "browser",
     });
 
-    await runSelfHealingCycle();
+    await runSelfHealingCycle(authority);
 
     const certification = dbMocks.recordProjectEvidence.mock.calls
       .map(([entry]) => entry)
@@ -260,6 +297,15 @@ describe("self-healing repair keeps the canonical contract", () => {
     ).toContain("recovery_verified");
     expect(certification!.payload.productionReady).toBe(false);
     expect(deployment.deployValidatedProject).toHaveBeenCalledTimes(1);
+    expect(deployment.deployValidatedProject).toHaveBeenCalledWith(
+      expect.objectContaining({
+        destination: "vercel",
+        vercelAuthorization: expect.objectContaining({
+          token: "offline-test-only",
+        }),
+      }),
+    );
+    expect(JSON.stringify(state.updates)).not.toContain("offline-test-only");
     expect(dbMocks.markSnapshotAsCurrent).toHaveBeenCalledWith(91, 41);
     expect(recovery.recordKnownGoodCheckpoint).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -275,6 +321,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     const productContract = contract();
     state.project = {
       id: 41,
+      userId: 7,
       title: "Platformer",
       status: "production-certified",
       productContract,
@@ -285,7 +332,7 @@ describe("self-healing repair keeps the canonical contract", () => {
       techStack: productContract.selectedTechnologyStack,
     };
 
-    await runSelfHealingCycle();
+    await runSelfHealingCycle(authority);
 
     expect(agent.runSeniorDevAgent).toHaveBeenCalledTimes(1);
     const [task, , techStack] = agent.runSeniorDevAgent.mock.calls[0];
@@ -297,6 +344,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     const productContract = contract();
     state.project = {
       id: 41,
+      userId: 7,
       title: "Platformer",
       status: "production-certified",
       productContract,
@@ -304,7 +352,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     };
     state.snapshot = { files: { "index.html": "x" }, techStack: null };
 
-    await runSelfHealingCycle();
+    await runSelfHealingCycle(authority);
 
     const [, , techStack] = agent.runSeniorDevAgent.mock.calls[0];
     expect(techStack).toBe(productContract.selectedTechnologyStack);
@@ -313,6 +361,7 @@ describe("self-healing repair keeps the canonical contract", () => {
   it("refuses to repair when the persisted contract is invalid", async () => {
     state.project = {
       id: 41,
+      userId: 7,
       title: "Platformer",
       status: "production-certified",
       productContract: { productType: "game" },
@@ -320,7 +369,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     };
     state.snapshot = { files: { "index.html": "x" }, techStack: "react-node" };
 
-    await runSelfHealingCycle();
+    await runSelfHealingCycle(authority);
 
     expect(dbMocks.createSeniorDevTask).not.toHaveBeenCalled();
     expect(agent.runSeniorDevAgent).not.toHaveBeenCalled();
@@ -330,6 +379,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     const productContract = contract();
     state.project = {
       id: 41,
+      userId: 7,
       title: "Platformer",
       status: "production-certified",
       productContract,
@@ -337,7 +387,7 @@ describe("self-healing repair keeps the canonical contract", () => {
     };
     state.snapshot = { files: { "index.html": "x" }, techStack: "other-stack" };
 
-    await runSelfHealingCycle();
+    await runSelfHealingCycle(authority);
 
     expect(dbMocks.createSeniorDevTask).not.toHaveBeenCalled();
     expect(agent.runSeniorDevAgent).not.toHaveBeenCalled();

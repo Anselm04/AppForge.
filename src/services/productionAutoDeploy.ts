@@ -40,6 +40,8 @@ export type ProductionCertification = {
   previewUrl: string;
   previewVerified: true;
   liveUrl: string;
+  /** Customer-owned destination this certification was produced for. */
+  destination: TrustedProductionDestination;
   snapshotId?: number;
   artifactVersion?: number;
   persistedArtifactSha256?: string;
@@ -82,7 +84,7 @@ export function prepareProductionFiles(
   techStack: string,
   productContract?: ProductContract,
   artifactVersion?: number,
-  destination: TrustedProductionDestination = "fly",
+  destination: TrustedProductionDestination = "vercel",
 ): Record<string, string> {
   const plan = productionPlanForStack(techStack, files);
   const prepared = { ...files };
@@ -109,15 +111,38 @@ export function prepareProductionFiles(
   return prepared;
 }
 
+/**
+ * AppForge never deploys customer products with shared platform hosting
+ * credentials. A production destination therefore needs that customer's own
+ * provider authorization; anything else fails closed with an actionable error
+ * instead of falling back to a platform account.
+ */
+export function assertCustomerDeployAuthorized(input: {
+  destination: TrustedProductionDestination;
+  vercelAuthorization?: { token: string; teamId?: string };
+}): void {
+  if (input.destination === "vercel") {
+    if (!input.vercelAuthorization?.token?.trim()) {
+      throw new Error(
+        "Production deployment requires the customer's own Vercel authorization. AppForge never deploys customer products with shared platform hosting credentials: connect the customer's Vercel account, or export the project and deploy it with their own account.",
+      );
+    }
+    return;
+  }
+  throw new Error(
+    `Production destination ${input.destination} has no customer-owned deployment implementation. Export the project and deploy it with the customer's own provider account.`,
+  );
+}
+
 export function requireVerifiedLiveUrl(value: string): string {
   let parsed: URL;
   try {
     parsed = new URL(value);
   } catch {
-    throw new Error("Fly production deployment returned an invalid live URL");
+    throw new Error("Production deployment returned an invalid live URL");
   }
   if (parsed.protocol !== "https:") {
-    throw new Error("Fly production deployment must return an HTTPS live URL");
+    throw new Error("Production deployment must return an HTTPS live URL");
   }
   // This URL is subsequently contacted by the service. Never probe a URL
   // carrying credentials or targeting loopback, internal DNS, or IP literals.
@@ -150,8 +175,17 @@ export async function deployValidatedProject(opts: {
     integrity: ArtifactIntegrity;
   };
   onStage?: (stage: BuildStage) => Promise<void> | void;
+  /**
+   * Customer-owned production destination. AppForge never deploys customer
+   * products with shared platform hosting credentials, so a destination that
+   * needs a provider account also needs that customer's own authorization.
+   */
+  destination?: TrustedProductionDestination;
+  vercelAuthorization?: { token: string; teamId?: string };
 }): Promise<ProductionCertification> {
   const contract = validateProductContract(opts.productContract);
+  const destination: TrustedProductionDestination =
+    opts.destination ?? "vercel";
   if (opts.snapshot) {
     assertArtifactIntegrity({
       files: opts.files,
@@ -225,7 +259,7 @@ export async function deployValidatedProject(opts: {
   assertDeploymentSourceReady({
     files: opts.files,
     productContract: contract,
-    destination: "fly",
+    destination,
   });
 
   if (stackAdapter.generationMode === "structural") {
@@ -241,11 +275,10 @@ export async function deployValidatedProject(opts: {
       "Canonical product contract is missing deployment/runtime requirements",
     );
   }
-  if (!process.env.FLY_API_TOKEN) {
-    throw new Error(
-      "Validated build cannot complete production flow because FLY_API_TOKEN is not configured",
-    );
-  }
+  assertCustomerDeployAuthorized({
+    destination,
+    vercelAuthorization: opts.vercelAuthorization,
+  });
 
   const plan = productionPlanForStack(stackAdapter.id, opts.files);
   const artifactSha256 = generatedArtifactSha256(opts.files);
@@ -254,7 +287,7 @@ export async function deployValidatedProject(opts: {
     stackAdapter.id,
     contract,
     opts.snapshot?.version,
-    "fly",
+    destination,
   );
   const deploymentManifest = JSON.parse(
     files["appforge.production.json"] ?? "{}",
@@ -303,16 +336,17 @@ export async function deployValidatedProject(opts: {
   await opts.onStage?.("deployment");
   await assertCurrentBuildLease();
   const deployed = await deployProject({
-    destination: "fly",
+    destination,
     projectName: opts.projectName,
     files,
     projectId: opts.projectId,
     techStack: stackAdapter.id,
     productContract: contract,
+    vercelAuthorization: opts.vercelAuthorization,
   });
 
   if (!deployed.url) {
-    throw new Error("Fly production deployment did not return a live URL");
+    throw new Error("Production deployment did not return a live URL");
   }
 
   const liveUrl = requireVerifiedLiveUrl(deployed.url);
@@ -388,6 +422,7 @@ export async function deployValidatedProject(opts: {
       previewUrl: preview.url,
       previewVerified: true,
       liveUrl,
+      destination,
       snapshotId: opts.snapshot?.id,
       artifactVersion: opts.snapshot?.version,
       persistedArtifactSha256: opts.snapshot?.integrity.sha256,
@@ -407,7 +442,7 @@ export async function deployValidatedProject(opts: {
       projectId: opts.projectId,
       kind: "deployment",
       artifactVersion: opts.snapshot?.version ?? null,
-      payload: { success: true, destination: "fly", ...certification },
+      payload: { success: true, ...certification },
     });
     return certification;
   }
@@ -440,6 +475,7 @@ export async function deployValidatedProject(opts: {
     previewUrl: preview.url,
     previewVerified: true,
     liveUrl,
+    destination,
     snapshotId: opts.snapshot?.id,
     artifactVersion: opts.snapshot?.version,
     persistedArtifactSha256: opts.snapshot?.integrity.sha256,
@@ -459,7 +495,7 @@ export async function deployValidatedProject(opts: {
     projectId: opts.projectId,
     kind: "deployment",
     artifactVersion: opts.snapshot?.version ?? null,
-    payload: { success: true, destination: "fly", ...certification },
+    payload: { success: true, ...certification },
   });
   return certification;
 }

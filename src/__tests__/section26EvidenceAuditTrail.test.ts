@@ -134,9 +134,15 @@ describe("Section 26 evidence and audit trail", () => {
     expect(projects).toContain("smokeTest: smoke");
     expect(worker).not.toContain("DEPLOY_MAX_ATTEMPTS");
     expect(worker).toContain("deploymentVerified: false");
-    expect(production).toContain(
-      'payload: { success: true, destination: "fly", ...certification }',
-    );
+    // Both browser and service-only certifications carry the customer destination.
+    expect(
+      production.match(
+        /const certification: ProductionCertification = \{[^}]*\bdestination,/g,
+      ),
+    ).toHaveLength(2);
+    expect(
+      production.match(/payload: \{ success: true, \.\.\.certification \}/g),
+    ).toHaveLength(2);
   });
 
   it("records shared component inventory without changing production or charging the customer", () => {

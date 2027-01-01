@@ -2,6 +2,14 @@
 
 This inventory defines what must be recoverable for AppForge to return to service after a severe incident. It intentionally records names, responsibilities, locations, and verification requirements — never secret values.
 
+## Customer-owned production deployment
+
+Keep production deployment paused during recovery. Restore the exact source revision, lockfile, project ownership records, artifact snapshots, deployment manifests and audit evidence together. The CI database fixture uses Docker Hub PostgreSQL 17 Alpine with the same health checks. It contains no customer data.
+
+Before resuming a deployment, reconcile the last recorded destination, provider status and artifact digest. Verify the current customer's authorization for the intended Vercel account and team. If authorization is missing or ownership is unclear, leave the operation pending and offer source export. Never substitute shared credentials or switch providers automatically. Keep tokens out of logs, manifests and backups of evidence.
+
+Re-run the isolated preview, then verify the deployed artifact and its health endpoints before recording success. Both browser and service-only evidence must carry the certified destination. A successful repair alone does not confirm a redeployment. If verification fails, keep the job retryable and retain the last verified release. Roll back only with customer authorization and recheck health. Reverting the code must not re-enable automatic Fly deployment.
+
 ## Source control
 
 System: GitHub repository `Anselm04/AppForge.`

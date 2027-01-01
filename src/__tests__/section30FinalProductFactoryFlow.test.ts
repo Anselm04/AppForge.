@@ -133,7 +133,10 @@ describe("#30 Final Product-Factory Flow", () => {
     const flow = readFileSync("src/lib/finalProductFactoryFlow.ts", "utf8");
 
     const preview = deploy.indexOf('destination: "preview"');
-    const production = deploy.indexOf('destination: "fly"', preview);
+    const production = deploy.indexOf(
+      "destination,\n    projectName: opts.projectName",
+      preview,
+    );
     expect(preview).toBeGreaterThan(-1);
     expect(production).toBeGreaterThan(preview);
     expect(deploy).toContain("verifyGeneratedPreview");
@@ -148,7 +151,9 @@ describe("#30 Final Product-Factory Flow", () => {
     const selfHealing = readFileSync("src/agents/selfHealing.ts", "utf8");
 
     expect(selfHealing).toContain("validateGeneratedBuild");
-    expect(selfHealing).toContain("const repairExecution = assessFactoryExecution(repairValidation)");
+    expect(selfHealing).toContain(
+      "const repairExecution = assessFactoryExecution(repairValidation)",
+    );
     expect(selfHealing).toContain("if (!repairExecution.verified)");
     expect(selfHealing).toContain("evaluateFinalProductFactoryFlow");
     expect(selfHealing).toContain("finalProductFactoryFlow.productionReady");
