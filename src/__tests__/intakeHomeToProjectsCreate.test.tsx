@@ -378,3 +378,112 @@ it("refuses create before reservations, project writes or enrichment when runtim
   expect(created).toHaveLength(previousProjects);
   expect(queued).toHaveLength(previousQueue);
 });
+
+
+/**
+ * Regression: the Home intake must be single-flight while the session check is
+ * pending. `startBuild` awaits `ensureFreshSession()` before the create
+ * mutation is marked pending, so two rapid submit attempts could both slip past
+ * the disabled control and start two builds — two projects, two queue jobs, two
+ * credit reservations and two navigations.
+ */
+describe("Home intake single-flight around the session check", () => {
+  const PROMPT = "Marketing website for my bakery";
+
+  function deferred<T>() {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>((res) => {
+      resolve = res;
+    });
+    return { promise, resolve };
+  }
+
+  async function renderAuthenticatedHome() {
+    renderHome();
+    fireEvent.change(screen.getByTestId("hero-app-idea-textarea"), {
+      target: { value: PROMPT },
+    });
+    const button = screen.getByTestId("home-generate-button");
+    await waitFor(() => expect(button).not.toBeDisabled());
+    return button;
+  }
+
+  it("starts exactly one build when two submit attempts race an unresolved session check", async () => {
+    const auth = await import("../lib/auth.js");
+    const db = await import("../db.js");
+    const session = deferred<{ accessToken: string } | null>();
+    vi.mocked(auth.ensureFreshSession).mockReturnValue(session.promise);
+
+    const button = await renderAuthenticatedHome();
+
+    // Two rapid submit attempts while the session check is still unresolved:
+    // a second click on the control and a direct form submission (the keyboard
+    // / programmatic submit path that bypasses a disabled button).
+    fireEvent.click(button);
+    fireEvent.submit(screen.getByTestId("build-prompt-form"));
+
+    // Nothing may be created, queued, charged or navigated while pending, and
+    // the second attempt must not start a second session check.
+    expect(vi.mocked(auth.ensureFreshSession)).toHaveBeenCalledTimes(1);
+    expect(created).toHaveLength(0);
+    expect(queued).toHaveLength(0);
+    expect(vi.mocked(db.deductCredits)).not.toHaveBeenCalled();
+    expect(navigateSpy).not.toHaveBeenCalled();
+
+    session.resolve({ accessToken: "token" });
+
+    await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith("/build/1"));
+    // Let any second, wrongly-started build settle before counting effects.
+    await new Promise((resolve) => setTimeout(resolve, 25));
+
+    expect(created).toHaveLength(1);
+    expect(queued).toHaveLength(1);
+    expect(vi.mocked(db.deductCredits)).toHaveBeenCalledTimes(1);
+    expect(navigateSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("clears busy, keeps the draft and allows a deliberate retry when the session check throws", async () => {
+    const auth = await import("../lib/auth.js");
+    const db = await import("../db.js");
+    vi.mocked(auth.ensureFreshSession).mockRejectedValueOnce(
+      new Error("session check failed"),
+    );
+
+    const button = await renderAuthenticatedHome();
+    fireEvent.click(button);
+
+    await waitFor(() =>
+      expect(vi.mocked(auth.ensureFreshSession)).toHaveBeenCalledTimes(1),
+    );
+    // The thrown session check must not create, queue, charge or navigate.
+    expect(created).toHaveLength(0);
+    expect(queued).toHaveLength(0);
+    expect(vi.mocked(db.deductCredits)).not.toHaveBeenCalled();
+    expect(navigateSpy).not.toHaveBeenCalled();
+
+    // Busy clears: the control is usable again and the entered draft survives.
+    await waitFor(() =>
+      expect(screen.getByTestId("home-generate-button")).not.toBeDisabled(),
+    );
+    expect(screen.getByTestId("hero-app-idea-textarea")).toHaveValue(PROMPT);
+    expect(vi.mocked(window.sessionStorage.setItem)).toHaveBeenCalledWith(
+      "appforge.promptDraft",
+      PROMPT,
+    );
+
+    // A deliberate retry now starts exactly one build, with no spurious charge
+    // or mutation left over from the failed attempt.
+    vi.mocked(auth.ensureFreshSession).mockResolvedValue({
+      accessToken: "token",
+    });
+    fireEvent.click(screen.getByTestId("home-generate-button"));
+
+    await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith("/build/1"));
+    await new Promise((resolve) => setTimeout(resolve, 25));
+
+    expect(created).toHaveLength(1);
+    expect(queued).toHaveLength(1);
+    expect(vi.mocked(db.deductCredits)).toHaveBeenCalledTimes(1);
+    expect(navigateSpy).toHaveBeenCalledTimes(1);
+  });
+});
