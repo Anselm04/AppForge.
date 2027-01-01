@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -11,10 +11,31 @@ import { trpc } from "../utils/trpc.js";
 import { Button } from "../design-system/Button.js";
 import { GlassCard } from "../design-system/GlassCard.js";
 import { Input } from "../design-system/Input.js";
+import { useLocale } from "../i18n/LocaleContext.js";
+import {
+  DEFAULT_LOCALE,
+  isLocaleCode,
+  LOCALES,
+  matchNavigatorLanguage,
+  type LocaleCode,
+} from "../i18n/locales.js";
+
+/**
+ * Map a stored account preference onto a registered locale option. Older
+ * records can hold a full tag ("mi-NZ") or a code the interface does not ship;
+ * the preference control must only ever offer options the language system
+ * actually registers.
+ */
+function toRegisteredLocale(value: string | null | undefined): LocaleCode {
+  if (!value) return DEFAULT_LOCALE;
+  if (isLocaleCode(value)) return value;
+  return matchNavigatorLanguage(value);
+}
 
 export function Account() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { setLocale } = useLocale();
   const { data: me } = useQuery({
     queryKey: ["auth", "me"],
     queryFn: () => trpc.auth.me.query(),
@@ -37,7 +58,13 @@ export function Account() {
   });
 
   const [name, setName] = useState("");
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState<LocaleCode>(DEFAULT_LOCALE);
+  // The language the customer picked that the server profile has not confirmed
+  // yet, so a stale profile response cannot overwrite a newer switch.
+  const pendingLanguageRef = useRef<LocaleCode | null>(null);
+  // The language the loaded profile reported, so a save can tell whether the
+  // customer actually changed it.
+  const profileLanguageRef = useRef<LocaleCode | null>(null);
   const [productComms, setProductComms] = useState(true);
   const [billingComms, setBillingComms] = useState(true);
   const [marketingComms, setMarketingComms] = useState(false);
@@ -68,8 +95,19 @@ export function Account() {
 
   useEffect(() => {
     if (!profile) return;
+    const savedLanguage = toRegisteredLocale(profile.preferences.language);
+    profileLanguageRef.current = savedLanguage;
     setName(profile.name ?? "");
-    setLanguage(profile.preferences.language);
+    // A stale profile response must not overwrite a language the customer has
+    // just picked. Once the server reports the picked language the override is
+    // confirmed and cleared.
+    if (
+      pendingLanguageRef.current === null ||
+      pendingLanguageRef.current === savedLanguage
+    ) {
+      pendingLanguageRef.current = null;
+      setLanguage(savedLanguage);
+    }
     setProductComms(profile.preferences.communications.product);
     setBillingComms(profile.preferences.communications.billing);
     setMarketingComms(profile.preferences.communications.marketing);
@@ -77,10 +115,17 @@ export function Account() {
     setHighContrast(profile.preferences.accessibility.highContrast);
   }, [profile]);
 
+  const chooseLanguage = (next: string) => {
+    if (!isLocaleCode(next)) return;
+    pendingLanguageRef.current = next;
+    setLanguage(next);
+  };
+
   const saveProfile = async (event: FormEvent) => {
     event.preventDefault();
     setProfilePending(true);
     setProfileMessage(null);
+    const languageChanged = language !== profileLanguageRef.current;
     try {
       await trpc.account.updateProfile.mutate({
         name,
@@ -94,6 +139,13 @@ export function Account() {
           accessibility: { reducedMotion, highContrast },
         },
       });
+      // Apply the saved language to the live interface only after the server
+      // accepted it. A failed save keeps the customer's selection in the form
+      // and leaves the current interface language untouched.
+      if (languageChanged) {
+        pendingLanguageRef.current = language;
+        setLocale(language);
+      }
       await queryClient.invalidateQueries({ queryKey: ["account", "profile"] });
       setProfileMessage("Account preferences saved.");
     } catch (error) {
@@ -285,13 +337,26 @@ export function Account() {
               onChange={(event) => setName(event.target.value)}
               maxLength={255}
             />
-            <Input
-              id="account-language"
-              label="Language code"
-              value={language}
-              onChange={(event) => setLanguage(event.target.value)}
-              placeholder="en or mi-NZ"
-            />
+            <div>
+              <label
+                htmlFor="account-language"
+                className="block text-sm font-medium text-forge-text-primary mb-2"
+              >
+                Language
+              </label>
+              <select
+                id="account-language"
+                className="forge-input w-full"
+                value={language}
+                onChange={(event) => chooseLanguage(event.target.value)}
+              >
+                {LOCALES.map((option) => (
+                  <option key={option.code} value={option.code} lang={option.code}>
+                    {option.nativeName} ({option.code})
+                  </option>
+                ))}
+              </select>
+            </div>
             <fieldset className="space-y-2">
               <legend className="font-medium">Communications</legend>
               <label className="block">
