@@ -38,29 +38,10 @@ function flagEnabled(v: string | undefined): boolean {
   return ["1", "true", "yes", "on"].includes((v ?? "").trim().toLowerCase());
 }
 
-const GROQ_DEFAULT =
-  truthy(process.env.GROQ_MODEL) || "llama-3.3-70b-versatile";
-const DEEPSEEK_DEFAULT = truthy(process.env.DEEPSEEK_MODEL) || "deepseek-chat";
-const GEMINI_DEFAULT = truthy(process.env.GEMINI_MODEL) || "gemini-2.0-flash";
-const OPENROUTER_FREE_DEFAULT =
-  truthy(process.env.OPENROUTER_MODEL) ||
-  "meta-llama/llama-3.3-70b-instruct:free";
-const CEREBRAS_DEFAULT = truthy(process.env.CEREBRAS_MODEL) || "llama-3.3-70b";
-const MISTRAL_DEFAULT =
-  truthy(process.env.MISTRAL_MODEL) || "mistral-small-latest";
-const TOGETHER_DEFAULT =
-  truthy(process.env.TOGETHER_MODEL) ||
-  "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo";
-const FIREWORKS_DEFAULT =
-  truthy(process.env.FIREWORKS_MODEL) ||
-  "accounts/fireworks/models/llama-v3p3-70b-instruct";
-const HF_DEFAULT =
-  truthy(process.env.HF_MODEL) || "Qwen/Qwen2.5-Coder-32B-Instruct";
-const OLLAMA_DEFAULT = truthy(process.env.OLLAMA_MODEL) || "qwen2.5-coder";
-const OPENAI_COMPAT_DEFAULT =
-  truthy(process.env.OPENAI_COMPAT_MODEL) ||
-  truthy(process.env.LLM_MODEL_DEFAULT) ||
-  "local-model";
+type ProviderEnv = Record<string, string | undefined>;
+
+export const LLM_PROVIDER_ENV_HINT =
+  "APPFORGE_AI_PROVIDERS with matching provider settings, or GROQ_API_KEY, DEEPSEEK_API_KEY, GEMINI_API_KEY/GOOGLE_API_KEY, OPENROUTER_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY, TOGETHER_API_KEY, FIREWORKS_API_KEY, HF_TOKEN/HUGGINGFACE_API_KEY, OLLAMA_BASE_URL/OLLAMA_ENABLED, OPENAI_COMPAT_BASE_URL, BUILT_IN_FORGE_API_KEY/FORGE_API_KEY, or OPENAI_API_KEY";
 
 /**
  * Build the ordered provider list from env. Missing keys/URLs are skipped.
@@ -79,10 +60,50 @@ const OPENAI_COMPAT_DEFAULT =
  * 10. Generic OpenAI-compatible server (vLLM, LM Studio, LocalAI, OpenWebUI)
  * 11. Built-in Forge / OpenAI last
  */
-export function listConfiguredLlmProviders(): LlmProvider[] {
+export function listConfiguredLlmProviders(
+  env: ProviderEnv = process.env,
+): LlmProvider[] {
+  const raw = env.APPFORGE_AI_PROVIDERS ?? env.APPFORGE_AI_PROVIDER;
+  const order = [
+    ...new Set(
+      (raw ?? "")
+        .split(",")
+        .map((id) => id.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  ];
+  // An explicit list is an allowlist. Never fall back to unrelated host credentials.
+  if (raw !== undefined && !order.length) return [];
+  // The local alias uses the existing compatible endpoint. Never forward a generic
+  // API key to another vendor or guess which endpoint owns it.
+  const key = (id: LlmProviderId, value: string | undefined) =>
+    truthy(value) ||
+    (order.includes(id)
+      ? truthy(env[`APPFORGE_AI_API_KEY_${id.toUpperCase()}`])
+      : "");
+  const GROQ_DEFAULT = truthy(env.GROQ_MODEL) || "llama-3.3-70b-versatile";
+  const DEEPSEEK_DEFAULT = truthy(env.DEEPSEEK_MODEL) || "deepseek-chat";
+  const GEMINI_DEFAULT = truthy(env.GEMINI_MODEL) || "gemini-2.0-flash";
+  const OPENROUTER_FREE_DEFAULT =
+    truthy(env.OPENROUTER_MODEL) || "meta-llama/llama-3.3-70b-instruct:free";
+  const CEREBRAS_DEFAULT = truthy(env.CEREBRAS_MODEL) || "llama-3.3-70b";
+  const MISTRAL_DEFAULT = truthy(env.MISTRAL_MODEL) || "mistral-small-latest";
+  const TOGETHER_DEFAULT =
+    truthy(env.TOGETHER_MODEL) ||
+    "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo";
+  const FIREWORKS_DEFAULT =
+    truthy(env.FIREWORKS_MODEL) ||
+    "accounts/fireworks/models/llama-v3p3-70b-instruct";
+  const HF_DEFAULT = truthy(env.HF_MODEL) || "Qwen/Qwen2.5-Coder-32B-Instruct";
+  const OLLAMA_DEFAULT = truthy(env.OLLAMA_MODEL) || "qwen2.5-coder";
+  const OPENAI_COMPAT_DEFAULT =
+    truthy(env.OPENAI_COMPAT_MODEL) ||
+    truthy(env.LLM_MODEL_DEFAULT) ||
+    "local-model";
+
   const providers: LlmProvider[] = [];
 
-  const groq = truthy(process.env.GROQ_API_KEY);
+  const groq = key("groq", env.GROQ_API_KEY);
   if (groq) {
     providers.push({
       id: "groq",
@@ -92,19 +113,18 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
     });
   }
 
-  const deepseek = truthy(process.env.DEEPSEEK_API_KEY);
+  const deepseek = key("deepseek", env.DEEPSEEK_API_KEY);
   if (deepseek) {
     providers.push({
       id: "deepseek",
-      baseUrl:
-        truthy(process.env.DEEPSEEK_BASE_URL) || "https://api.deepseek.com/v1",
+      baseUrl: truthy(env.DEEPSEEK_BASE_URL) || "https://api.deepseek.com/v1",
       apiKey: deepseek,
       defaultModel: DEEPSEEK_DEFAULT,
     });
   }
 
   const gemini =
-    truthy(process.env.GEMINI_API_KEY) || truthy(process.env.GOOGLE_API_KEY);
+    key("gemini", env.GEMINI_API_KEY) || truthy(env.GOOGLE_API_KEY);
   if (gemini) {
     providers.push({
       id: "gemini",
@@ -114,13 +134,11 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
     });
   }
 
-  const openrouter = truthy(process.env.OPENROUTER_API_KEY);
+  const openrouter = key("openrouter", env.OPENROUTER_API_KEY);
   if (openrouter) {
     const headers: Record<string, string> = {};
-    const referer =
-      truthy(process.env.OPENROUTER_HTTP_REFERER) ||
-      truthy(process.env.APP_URL);
-    const title = truthy(process.env.OPENROUTER_APP_TITLE) || "AppForge";
+    const referer = truthy(env.OPENROUTER_HTTP_REFERER) || truthy(env.APP_URL);
+    const title = truthy(env.OPENROUTER_APP_TITLE) || "AppForge";
     if (referer) headers["HTTP-Referer"] = referer;
     if (title) headers["X-Title"] = title;
     providers.push({
@@ -132,7 +150,7 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
     });
   }
 
-  const cerebras = truthy(process.env.CEREBRAS_API_KEY);
+  const cerebras = key("cerebras", env.CEREBRAS_API_KEY);
   if (cerebras) {
     providers.push({
       id: "cerebras",
@@ -142,7 +160,7 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
     });
   }
 
-  const mistral = truthy(process.env.MISTRAL_API_KEY);
+  const mistral = key("mistral", env.MISTRAL_API_KEY);
   if (mistral) {
     providers.push({
       id: "mistral",
@@ -152,7 +170,7 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
     });
   }
 
-  const together = truthy(process.env.TOGETHER_API_KEY);
+  const together = key("together", env.TOGETHER_API_KEY);
   if (together) {
     providers.push({
       id: "together",
@@ -162,7 +180,7 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
     });
   }
 
-  const fireworks = truthy(process.env.FIREWORKS_API_KEY);
+  const fireworks = key("fireworks", env.FIREWORKS_API_KEY);
   if (fireworks) {
     providers.push({
       id: "fireworks",
@@ -173,29 +191,31 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
   }
 
   const hf =
-    truthy(process.env.HF_TOKEN) || truthy(process.env.HUGGINGFACE_API_KEY);
+    truthy(env.HF_TOKEN) || key("huggingface", env.HUGGINGFACE_API_KEY);
   if (hf) {
     providers.push({
       id: "huggingface",
-      baseUrl:
-        truthy(process.env.HF_BASE_URL) || "https://router.huggingface.co/v1",
+      baseUrl: truthy(env.HF_BASE_URL) || "https://router.huggingface.co/v1",
       apiKey: hf,
       defaultModel: HF_DEFAULT,
     });
   }
 
   // Ollama: enable when URL/key/flag set (do not always hit localhost on Fly).
-  const ollamaUrl = truthy(process.env.OLLAMA_BASE_URL);
-  const ollamaKey = truthy(process.env.OLLAMA_API_KEY);
+  const ollamaUrl = truthy(env.OLLAMA_BASE_URL);
+  const ollamaKey = key("ollama", env.OLLAMA_API_KEY);
   const ollamaOn =
-    flagEnabled(process.env.OLLAMA_ENABLED) || !!ollamaUrl || !!ollamaKey;
+    order.includes("ollama") ||
+    flagEnabled(env.OLLAMA_ENABLED) ||
+    !!ollamaUrl ||
+    !!ollamaKey;
   if (ollamaOn) {
     providers.push({
       id: "ollama",
       baseUrl:
         ollamaUrl ||
         // Docker Desktop / Compose often need host.docker.internal
-        truthy(process.env.OLLAMA_DOCKER_URL) ||
+        truthy(env.OLLAMA_DOCKER_URL) ||
         "http://127.0.0.1:11434/v1",
       // Ollama ignores auth locally; send a placeholder Bearer if none set.
       apiKey: ollamaKey || "ollama",
@@ -204,8 +224,8 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
   }
 
   // Generic OpenAI-compatible server (vLLM, LM Studio, LocalAI, OpenWebUI, etc.)
-  const compatUrl = truthy(process.env.OPENAI_COMPAT_BASE_URL);
-  const compatKey = truthy(process.env.OPENAI_COMPAT_API_KEY);
+  const compatUrl = truthy(env.OPENAI_COMPAT_BASE_URL);
+  const compatKey = key("openai_compat", env.OPENAI_COMPAT_API_KEY);
   if (compatUrl) {
     providers.push({
       id: "openai_compat",
@@ -216,43 +236,47 @@ export function listConfiguredLlmProviders(): LlmProvider[] {
   }
 
   const forgeKey =
-    truthy(process.env.BUILT_IN_FORGE_API_KEY) ||
-    truthy(process.env.FORGE_API_KEY);
-  const forgeUrl = truthy(process.env.BUILT_IN_FORGE_API_URL);
+    truthy(env.BUILT_IN_FORGE_API_KEY) || key("forge", env.FORGE_API_KEY);
+  const forgeUrl = truthy(env.BUILT_IN_FORGE_API_URL);
   if (forgeKey) {
     providers.push({
       id: "forge",
       baseUrl: forgeUrl || "https://forge.manus.im/v1",
       apiKey: forgeKey,
-      defaultModel: truthy(process.env.LLM_MODEL_DEFAULT) || "gpt-4o-mini",
+      defaultModel: truthy(env.LLM_MODEL_DEFAULT) || "gpt-4o-mini",
     });
   }
 
-  const openai = truthy(process.env.OPENAI_API_KEY);
+  const openai = key("openai", env.OPENAI_API_KEY);
   if (openai) {
     providers.push({
       id: "openai",
-      baseUrl:
-        truthy(process.env.OPENAI_BASE_URL) || "https://api.openai.com/v1",
+      baseUrl: truthy(env.OPENAI_BASE_URL) || "https://api.openai.com/v1",
       apiKey: openai,
       defaultModel:
-        truthy(process.env.OPENAI_MODEL) ||
-        truthy(process.env.LLM_MODEL_DEFAULT) ||
+        truthy(env.OPENAI_MODEL) ||
+        truthy(env.LLM_MODEL_DEFAULT) ||
         "gpt-4o-mini",
     });
   }
 
-  return providers;
+  if (!order.length) return providers;
+  const result: LlmProvider[] = [];
+  for (const name of order) {
+    const id = name === "local" ? "openai_compat" : name;
+    const provider = providers.find((item) => item.id === id);
+    if (!provider || result.some((item) => item.id === id)) continue;
+    const model = truthy(env[`APPFORGE_AI_MODEL_${name.toUpperCase()}`]);
+    result.push(model ? { ...provider, defaultModel: model } : provider);
+  }
+  return result;
 }
-
-const PROVIDER_HINT =
-  "GROQ_API_KEY, DEEPSEEK_API_KEY, GEMINI_API_KEY (or GOOGLE_API_KEY), OPENROUTER_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY, TOGETHER_API_KEY, FIREWORKS_API_KEY, HF_TOKEN, OLLAMA_BASE_URL / OLLAMA_ENABLED, OPENAI_COMPAT_BASE_URL, BUILT_IN_FORGE_API_KEY, or OPENAI_API_KEY";
 
 export function assertAnyLlmProviderConfigured(): LlmProvider[] {
   const providers = listConfiguredLlmProviders();
   if (providers.length === 0) {
     throw new Error(
-      `No LLM providers configured. Set at least one of: ${PROVIDER_HINT}. Template/guaranteed-green apps will not be shipped as a substitute.`,
+      `No LLM providers configured. Set at least one of: ${LLM_PROVIDER_ENV_HINT}. Template/guaranteed-green apps will not be shipped as a substitute.`,
     );
   }
   return providers;

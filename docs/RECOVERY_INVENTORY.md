@@ -1211,3 +1211,7 @@ Reviewed with the workflow pin change on `engineering/compatible-dependency-pins
 - npm pins on this change are execa 10.2.1, Vitest and `@vitest/coverage-v8` 5.1.2, and `@types/node` 22.20.8. React 18.3.1, Stripe 14.25.0, Vite 8.3.7 and the semver overrides stay. Node 26 types, React 19 and Stripe 23 were not taken.
 - Fly production deployment, the capacity guard, owner MFA, backup workflows and break-glass access were not enabled or altered. No host was contacted and no production deploy was run.
 
+
+### Ordered provider selection
+
+Restore the API and worker with the same provider settings. When present, APPFORGE_AI_PROVIDERS is an ordered allowlist and takes precedence over APPFORGE_AI_PROVIDER. An explicit empty or wholly unavailable selection disables generation. A named Ollama entry enables the configured Ollama host or the loopback default. Use vendor-specific keys. Never copy a generic secret across vendors. Restore the last reviewed list and matching rate approvals before resuming builds. Removing both selectors restores automatic selection of all configured providers and may expand access. Reconcile outstanding spend reservations before retrying.
