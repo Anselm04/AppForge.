@@ -1,3 +1,4 @@
+import { usableTranslation } from "./translation.js";
 import { LOCALES, type LocaleCode } from "./locales.js";
 import enJson from "./data/en.json";
 type DeepString<T> = {
@@ -23,10 +24,7 @@ for (const { code } of LOCALES) {
 // keys, blank strings and missing interpolation variables cannot fill gaps.
 function usableKeys(source: unknown, target: unknown): number {
   if (typeof source === "string") {
-    if (typeof target !== "string" || !target.trim()) return 0;
-    const variables = (s: string) =>
-      [...new Set(s.match(/\{\w+\}/g))].sort().join(",");
-    return variables(source) === variables(target) ? 1 : 0;
+    return usableTranslation(source, target) ? 1 : 0;
   }
   if (
     !source ||
