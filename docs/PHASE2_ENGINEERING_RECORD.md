@@ -132,3 +132,9 @@ workspace.
 - No credential, secret or environment value read, logged or committed.
 - Nothing deployed or published; no DNS change.
 - TrillionAI Identity not integrated.
+
+## Customer recovery authorization boundary
+
+A server-owned authority must approve the tenant and project before starting billable repair work. Immediately before deployment it must authorize the immutable snapshot, return a short-lived customer credential for the same project and user, and attest to its exact digest. Both checks fail closed. No token is included in the task or failure record. The historical owner switch is still necessary and never sufficient.
+
+No resolver is wired at startup. Recovery remains off until the customer authorization store, ownership verification, paid repair reservation, revocation and rollback paths are independently approved and tested. A denied or expired authorization leaves the original incident retryable. This change does not deploy a service or enable Fly.

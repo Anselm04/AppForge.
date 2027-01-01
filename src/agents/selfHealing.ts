@@ -1,3 +1,8 @@
+import {
+  artifactCredential,
+  canStartRepair,
+  type RepairAuthority,
+} from "../services/repairPermission.js";
 import { logger } from "../_core/logger.js";
 import { ENV } from "../_core/env.js";
 import { db } from "../db.js";
@@ -148,7 +153,10 @@ export function hasEffectiveFileChange(
 }
 
 /** Detect an unhandled spike, claim it globally, and auto-repair it. */
-async function checkProjectForHealing(state: WatcherState) {
+async function checkProjectForHealing(
+  state: WatcherState,
+  authority: RepairAuthority,
+) {
   const issues = await fetchSentryIssues(state.projectId);
   state.lastCheckAt = new Date();
   if (issues.length === 0) return;
@@ -195,6 +203,7 @@ async function checkProjectForHealing(state: WatcherState) {
       state.userId,
       request,
       newIssues,
+      authority,
     );
 
     if (healed) {
@@ -211,6 +220,7 @@ async function createAutonomousFixTask(
   userId: number,
   request: string,
   sentryIssues: SentryIssue[],
+  authority: RepairAuthority,
 ): Promise<boolean> {
   const { getCurrentSnapshot, createSeniorDevTask } = await import("../db.js");
   const currentSnapshot = await getCurrentSnapshot(projectId);
@@ -223,6 +233,7 @@ async function createAutonomousFixTask(
     where: eq(schema.projects.id, projectId),
     columns: {
       id: true,
+      userId: true,
       title: true,
       description: true,
       techStack: true,
@@ -277,6 +288,14 @@ async function createAutonomousFixTask(
   }
   if (!project.requirementManifest) {
     logger.warn({ projectId }, "self_healing_missing_requirement_manifest");
+    return false;
+  }
+
+  if (
+    project.userId !== userId ||
+    !(await canStartRepair(authority, { projectId, userId }))
+  ) {
+    logger.info({ projectId }, "self_healing_customer_permission_missing");
     return false;
   }
 
@@ -427,7 +446,18 @@ async function createAutonomousFixTask(
     });
 
     // Deploy the exact immutable snapshot bytes that may become current.
+    const vercelAuthorization = await artifactCredential(authority, {
+      projectId,
+      userId,
+      snapshotId: persistedArtifact.snapshotId,
+      sha256: persistedArtifact.integrity.sha256,
+    });
+    if (!vercelAuthorization || !flyAutonomousRecoveryAuthorized()) {
+      throw new Error("Recovery lacks current customer deployment permission");
+    }
     const deployment = await deployValidatedProject({
+      destination: "vercel",
+      vercelAuthorization,
       projectId,
       projectName: project.title ?? `appforge-${projectId}`,
       files: persistedArtifact.files,
@@ -595,12 +625,15 @@ function topIssueTitle(issues: SentryIssue[]): string {
 }
 
 /** One cycle is exported so tests/operations can verify the persisted watch path. */
-export async function runSelfHealingCycle(): Promise<void> {
+export async function runSelfHealingCycle(
+  authority?: RepairAuthority,
+): Promise<void> {
+  if (!authority) return;
   if (!flyAutonomousRecoveryAuthorized()) return;
   await hydrateSelfHealingWatchlist();
   for (const state of watchedProjects.values()) {
     try {
-      await checkProjectForHealing(state);
+      await checkProjectForHealing(state, authority);
     } catch (err) {
       logger.error(
         { projectId: state.projectId, err },
@@ -611,9 +644,16 @@ export async function runSelfHealingCycle(): Promise<void> {
 }
 
 /** Main watcher loop — call from server.ts on startup. */
-export function startSelfHealingWatcher(intervalMs = 300_000) {
+export function startSelfHealingWatcher(
+  intervalMs = 300_000,
+  authority?: RepairAuthority,
+) {
   if (!flyAutonomousRecoveryAuthorized()) {
     logger.info("self_healing_watcher_disabled_disconnected_fly");
+    return () => {};
+  }
+  if (!authority) {
+    logger.info("self_healing_watcher_disabled_no_customer_authority");
     return () => {};
   }
   const { token, org, project } = sentryApiConfig();
@@ -640,8 +680,11 @@ export function startSelfHealingWatcher(intervalMs = 300_000) {
   );
 
   // Run once at startup so a restart does not create a full interval blind spot.
-  void runSelfHealingCycle();
-  const timer = setInterval(() => void runSelfHealingCycle(), intervalMs);
+  void runSelfHealingCycle(authority);
+  const timer = setInterval(
+    () => void runSelfHealingCycle(authority),
+    intervalMs,
+  );
   return () => clearInterval(timer);
 }
 
